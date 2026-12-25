@@ -234,7 +234,11 @@ export function AiVoiceCard() {
                                     />
                                 </motion.div>
 
-                                <motion.div variants={row} className="flex flex-wrap gap-x-6 gap-y-3">
+                                {/* In the same two columns as the rows around it; below each other where the first one does not fit. */}
+                                <motion.div
+                                    variants={row}
+                                    className="flex flex-wrap gap-x-6 gap-y-3 [&>*]:basis-[calc(50%-0.75rem)]"
+                                >
                                     <F0Choice />
                                     <Segmented
                                         label="Precision"

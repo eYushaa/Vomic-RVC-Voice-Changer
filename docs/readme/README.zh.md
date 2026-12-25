@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3>适用于 Windows 的实时变声器与人声效果</h3>
+<h3>适用于 Windows 的实时 AI 变声器（RVC）</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic 会在你说话的同时把你的声音变成另一种声音，可用于 Discord、游戏和直播。AI 音色（RVC）、35 种效果和降噪全部在你自己的电脑上运行，不会上传任何内容。
+**用任意 RVC 声音实时说话：加载模型，开口说话，约 40 毫秒后你的声音就会变成新的声音（RTX 3060）。**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+可用于 Discord、游戏和直播。内置 35 种效果、降噪和录音。一切都在你自己的电脑上运行，不会上传任何内容。
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ 功能
 
@@ -127,6 +129,9 @@ Vomic 会在你说话的同时把你的声音变成另一种声音，可用于 D
 5. 游戏：把麦克风设为 **CABLE Output**。如果游戏没有这个设置，请在 Windows 声音设置中把它设为默认麦克风。
 
 ### ⏺️ 录音
+
+<p align="center"><img src="../images/ai-recording.png" alt="录音" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="录音" width="80%"></p>
 

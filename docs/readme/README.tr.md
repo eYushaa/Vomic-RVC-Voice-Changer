@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3>Windows için gerçek zamanlı ses değiştirici ve ses efektleri</h3>
+<h3>Windows için gerçek zamanlı AI ses değiştirici (RVC)</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic, sen konuşurken sesini başka bir sese çevirir: Discord’da, oyunlarda, yayında. AI sesleri (RVC), 35 efekt ve gürültü filtresi tamamen kendi bilgisayarında çalışır. Hiçbir şey internete yüklenmez.
+**İstediğin RVC sesiyle canlı konuş: modeli yükle, konuşmaya başla, sesin yaklaşık 40 ms sonra yeni ses olarak çıksın (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtresi ve kayıt da içinde. Her şey kendi bilgisayarında çalışır, internete hiçbir şey yüklenmez.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ Özellikler
 
@@ -127,6 +129,9 @@ Vomic, sen konuşurken sesini başka bir sese çevirir: Discord’da, oyunlarda,
 5. Oyunlar: Mikrofon olarak **CABLE Output** seç. Oyunda böyle bir ayar yoksa Windows ses ayarlarından onu varsayılan mikrofon yap.
 
 ### ⏺️ Kayıt
+
+<p align="center"><img src="../images/ai-recording.png" alt="Kayıt" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="Kayıt" width="80%"></p>
 

@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3>Echtzeit-Stimmverzerrer und Stimmeffekte für Windows</h3>
+<h3>KI-Stimmverzerrer in Echtzeit (RVC) für Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic verwandelt deine Stimme in eine andere, während du sprichst: in Discord, in Spielen, im Stream. KI-Stimmen (RVC), 35 Effekte und ein Rauschfilter laufen vollständig auf deinem eigenen Computer. Nichts wird hochgeladen.
+**Sprich live mit jeder RVC-Stimme: Modell laden, sprechen, und deine Stimme kommt rund 40 ms später als die neue heraus (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+Für Discord, Spiele und Streams. 35 Effekte, ein Rauschfilter und eine Aufnahmefunktion sind eingebaut. Alles läuft auf deinem eigenen Computer, nichts wird hochgeladen.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ Funktionen
 
@@ -127,6 +129,9 @@ Vomic verwandelt deine Stimme in eine andere, während du sprichst: in Discord, 
 5. Spiele: Wähle **CABLE Output** als Mikrofon. Gibt es diese Einstellung nicht, lege es in den Windows-Soundeinstellungen als Standardmikrofon fest.
 
 ### ⏺️ Aufnehmen
+
+<p align="center"><img src="../images/ai-recording.png" alt="Aufnehmen" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="Aufnehmen" width="80%"></p>
 

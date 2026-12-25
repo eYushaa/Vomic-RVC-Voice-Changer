@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3 dir="rtl">تغییر صدای هم‌زمان و جلوه‌های صوتی برای Windows</h3>
+<h3 dir="rtl">تغییردهندهٔ صدای هوش مصنوعی هم‌زمان (RVC) برای Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -12,9 +12,11 @@
 
 <div dir="rtl">
 
-‏Vomic هنگام صحبت، صدای شما را به صدایی دیگر تبدیل می‌کند: در Discord، در بازی‌ها و در پخش زنده. صداهای هوش مصنوعی (RVC)، ۳۵ جلوه و فیلتر نویز همگی روی رایانهٔ خودتان اجرا می‌شوند. هیچ چیزی بارگذاری نمی‌شود.
+**با هر صدای RVC زنده صحبت کنید: مدل را بارگذاری کنید و حرف بزنید؛ صدای شما حدود ۴۰ میلی‌ثانیه بعد با صدای جدید پخش می‌شود (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+در Discord، بازی‌ها و پخش زنده از آن استفاده کنید. ۳۵ جلوه، فیلتر نویز و ضبط صدا هم دارد. همه‌چیز روی رایانهٔ خودتان اجرا می‌شود و چیزی در اینترنت بارگذاری نمی‌شود.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ امکانات
 
@@ -129,6 +131,9 @@
 5. در بازی‌ها: میکروفون را **CABLE Output** بگذارید. اگر بازی چنین تنظیمی ندارد، آن را در تنظیمات صدای Windows میکروفون پیش‌فرض کنید.
 
 ### ⏺️ ضبط
+
+<p align="center"><img src="../images/ai-recording.png" alt="ضبط" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="ضبط" width="80%"></p>
 

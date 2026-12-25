@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3>Windows 用リアルタイムボイスチェンジャー＆ボイスエフェクト</h3>
+<h3>Windows 向けリアルタイム AI ボイスチェンジャー（RVC）</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic は、話しているそばから声を別の声に変えます。Discord でも、ゲームでも、配信でも使えます。AI ボイス（RVC）、35 種類のエフェクト、ノイズフィルターはすべて自分のパソコンの中で動き、何もアップロードされません。
+**好きな RVC の声でリアルタイムに話せます。モデルを読み込んで話すだけで、約 40 ms 後に新しい声になって出力されます（RTX 3060）。**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+Discord、ゲーム、配信で使えます。35 種類のエフェクト、ノイズフィルター、録音機能も内蔵。すべて自分のパソコン上で動作し、何もアップロードされません。
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ 特長
 
@@ -127,6 +129,9 @@ Vomic は、話しているそばから声を別の声に変えます。Discord 
 5. ゲーム：マイクに **CABLE Output** を選びます。設定がない場合は、Windows のサウンド設定で既定のマイクにします。
 
 ### ⏺️ 録音
+
+<p align="center"><img src="../images/ai-recording.png" alt="録音" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="録音" width="80%"></p>
 

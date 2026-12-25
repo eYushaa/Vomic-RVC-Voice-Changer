@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3 dir="rtl">مغيّر صوت في الوقت الفعلي ومؤثرات صوتية لنظام Windows</h3>
+<h3 dir="rtl">مغيّر صوت بالذكاء الاصطناعي في الوقت الفعلي (RVC) لنظام Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -12,9 +12,11 @@
 
 <div dir="rtl">
 
-يحوّل Vomic صوتك إلى صوت آخر أثناء حديثك: في Discord وفي الألعاب وفي البث المباشر. أصوات الذكاء الاصطناعي (RVC) و35 مؤثرًا ومرشّح الضوضاء تعمل كلها على حاسوبك. لا يُرفع أي شيء إلى الإنترنت.
+**تحدّث مباشرةً بأي صوت RVC: حمّل نموذجًا وابدأ الكلام، فيخرج صوتك بالصوت الجديد بعد نحو 40 مللي ثانية (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+استخدمه في Discord وفي الألعاب وفي البث المباشر. يضم 35 مؤثرًا ومرشّحًا للضوضاء وتسجيلًا. يعمل كل شيء على حاسوبك، ولا يُرفع أي شيء إلى الإنترنت.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ المزايا
 
@@ -129,6 +131,9 @@
 5. في الألعاب: اختر **CABLE Output** ميكروفونًا. وإن لم يوجد هذا الإعداد فاجعله الميكروفون الافتراضي في إعدادات الصوت في Windows.
 
 ### ⏺️ التسجيل
+
+<p align="center"><img src="../images/ai-recording.png" alt="التسجيل" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="التسجيل" width="80%"></p>
 

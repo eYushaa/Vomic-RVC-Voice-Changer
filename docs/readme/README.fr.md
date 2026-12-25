@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3>Modificateur de voix en temps réel et effets vocaux pour Windows</h3>
+<h3>Modificateur de voix IA en temps réel (RVC) pour Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic transforme votre voix pendant que vous parlez : sur Discord, en jeu, en stream. Les voix IA (RVC), 35 effets et un filtre antibruit fonctionnent entièrement sur votre ordinateur. Rien n’est envoyé en ligne.
+**Parlez en direct avec n’importe quelle voix RVC : chargez un modèle, parlez, et votre voix ressort transformée environ 40 ms plus tard (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+Utilisez-le sur Discord, en jeu et en stream. 35 effets, un filtre antibruit et l’enregistrement sont inclus. Tout fonctionne sur votre ordinateur, rien n’est envoyé en ligne.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ Fonctionnalités
 
@@ -127,6 +129,9 @@ Vomic transforme votre voix pendant que vous parlez : sur Discord, en jeu, en st
 5. Jeux : choisissez **CABLE Output** comme micro. Si le jeu n’a pas ce réglage, définissez-le comme micro par défaut dans les paramètres son de Windows.
 
 ### ⏺️ Enregistrer
+
+<p align="center"><img src="../images/ai-recording.png" alt="Enregistrer" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="Enregistrer" width="80%"></p>
 

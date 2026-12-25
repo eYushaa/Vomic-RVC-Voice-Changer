@@ -2,7 +2,7 @@
 
 <img src="../images/hero.svg" alt="Vomic" width="100%">
 
-<h3 dir="rtl">משנה קול בזמן אמת ואפקטים קוליים ל־Windows</h3>
+<h3 dir="rtl">משנה קול AI בזמן אמת (RVC) ל־Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -12,9 +12,11 @@
 
 <div dir="rtl">
 
-‏Vomic הופכת את הקול שלכם לקול אחר תוך כדי דיבור: ב־Discord, במשחקים ובשידור חי. קולות AI (RVC), 35 אפקטים ומסנן רעשים פועלים כולם על המחשב שלכם. שום דבר לא מועלה לרשת.
+**דברו בשידור חי בכל קול RVC: טענו מודל, התחילו לדבר, והקול שלכם יוצא כקול החדש כעבור כ־40 אלפיות שנייה (RTX 3060).**
 
-<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+מתאים ל־Discord, למשחקים ולשידורים. כולל 35 אפקטים, מסנן רעשים והקלטה. הכול פועל במחשב שלכם, ושום דבר לא מועלה לאינטרנט.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"><br><img src="../images/effect-deep.png" alt="Deep Voice" width="46%"><img src="../images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ תכונות
 
@@ -129,6 +131,9 @@
 5. במשחקים: בחרו **CABLE Output** כמיקרופון. אם אין הגדרה כזו, קבעו אותו כמיקרופון ברירת המחדל בהגדרות הקול של Windows.
 
 ### ⏺️ הקלטה
+
+<p align="center"><img src="../images/ai-recording.png" alt="הקלטה" width="80%"></p>
+
 
 <p align="center"><img src="../images/recordings.png" alt="הקלטה" width="80%"></p>
 

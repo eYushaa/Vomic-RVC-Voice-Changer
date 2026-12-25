@@ -2,7 +2,7 @@
 
 <img src="docs/images/hero.svg" alt="Vomic" width="100%">
 
-<h3>Real-time voice changer and voice effects for Windows</h3>
+<h3>Real-time AI voice changer (RVC) for Windows</h3>
 
 <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="docs/RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
 
@@ -10,9 +10,11 @@
 
 </div>
 
-Vomic turns your voice into another one while you speak: in Discord, in games, on stream. AI voices (RVC), 35 effects and a noise filter run entirely on your own computer. Nothing is uploaded.
+**Speak live with any RVC voice: load a model, talk, and your voice comes out as the new one about 40 ms later (RTX 3060).**
 
-<p align="center"><img src="docs/images/screenshot.png" alt="Vomic" width="92%"></p>
+Use it in Discord, in games and on stream. 35 effects, a noise filter and recording are built in. Everything runs on your own computer and nothing is uploaded.
+
+<p align="center"><img src="docs/images/screenshot.png" alt="Vomic" width="92%"><br><img src="docs/images/effect-deep.png" alt="Deep Voice" width="46%"><img src="docs/images/effect-warm.png" alt="Warm Voice" width="46%"></p>
 
 ## ✨ Features
 
@@ -127,6 +129,9 @@ Vomic turns your voice into another one while you speak: in Discord, in games, o
 5. Games: choose **CABLE Output** as the microphone. If the game has no such setting, make it the default microphone in the Windows sound settings.
 
 ### ⏺️ Recording
+
+<p align="center"><img src="docs/images/ai-recording.png" alt="Recording" width="80%"></p>
+
 
 <p align="center"><img src="docs/images/recordings.png" alt="Recording" width="80%"></p>
 
