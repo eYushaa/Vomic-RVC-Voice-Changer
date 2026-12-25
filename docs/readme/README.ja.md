@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../images/hero.svg" alt="Vomic" width="100%">
+
+<h3>Windows 用リアルタイムボイスチェンジャー＆ボイスエフェクト</h3>
+
+<a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
+
+<a href="../../README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh.md">中文</a> · <b>日本語</b> · <a href="README.he.md">עברית</a> · <a href="README.ar.md">العربية</a> · <a href="README.fa.md">فارسی</a>
+
+</div>
+
+Vomic は、話しているそばから声を別の声に変えます。Discord でも、ゲームでも、配信でも使えます。AI ボイス（RVC）、35 種類のエフェクト、ノイズフィルターはすべて自分のパソコンの中で動き、何もアップロードされません。
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+
+## ✨ 特長
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>🎭 AI ボイス</h3>RVC v1 / v2 のモデルを読み込んで、その声でリアルタイムに話せます。RTX 3060 なら遅れは約 40 ミリ秒です。</td>
+<td width="50%" valign="top"><h3>🎛️ 35 種類のエフェクトとツール</h3>ラジオ、ロボット、大聖堂、ヘリウム、イコライザー、コンプレッサーなど。AI ボイスにも重ねられます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🔇 ノイズフィルター</h3>声を変える前に、ニューラルネットワークがファンやキーボードの音、ノイズを取り除きます。</td>
+<td width="50%" valign="top"><h3>🎧 仮想マイク</h3>VB-CABLE を通して、新しい声を Discord や OBS、ゲームに送れます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>⏺️ 録音</h3>変換後の声、元の声、またはその両方を WAV で録音できます。</td>
+<td width="50%" valign="top"><h3>🔌 <a href="../API.md">ローカル API</a></h3>ボット、ゲーム、配信用コントローラーから、HTTP と WebSocket で声の切り替え、リアルタイム再生、ファイル変換ができます。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🪟 トレイに常駐</h3>ウィンドウを閉じても、声の変換は続きます。</td>
+<td width="50%" valign="top"><h3>🔒 プライバシー</h3>アカウントもクラウドも不要。録音とモデルは自分のパソコンに残ります。</td>
+</tr>
+</table>
+
+## ⚡ Vomic と w-okada
+
+[w-okada/voice-changer](https://github.com/w-okada/voice-changer) は、よく知られたオープンソースのリアルタイムボイスチェンジャーです。RTX 3060 を載せた同じパソコンで、同じ音声モデルを使って両方を動かしました。
+
+**まとめ：** このグラフィックボードでは、Vomic のほうが遅れが少なく、リアルタイムの音もきれいです。w-okada は対応ハードウェアがずっと多く、ダウンロードもはるかに小さく済みます。
+
+<p align="center"><b>マイクから仮想ケーブルまでの遅延（短いほど良い）</b><br><img src="../images/latency.svg" alt="マイクから仮想ケーブルまでの遅延（短いほど良い）" width="92%"></p>
+
+| RTX 3060 | Vomic<br>10 ミリ秒チャンク | w-okada v3<br>20 ミリ秒チャンク | w-okada v3<br>80 ミリ秒チャンク (既定) |
+| :-- | :-: | :-: | :-: |
+| 合計の遅延（ミリ秒） | **39–42** | ≈ 71 | ≈ 175 |
+| 1 チャンクの変換（ミリ秒） | **6** | 14 | 28 |
+| 音質の評価（0–10） | **8.5** | 5.9 | 6.3 |
+| 聞き間違えた単語（85 語中） | **2** | 5 | 2 |
+| 長い録音：音質の評価（0–10） | **9.0** | 5.4 | 7.0 |
+| 長い録音：聞き間違えた単語（341 語中） | **1** | 14 | 7 |
+| 長い録音：間に合わなかったチャンク | **0 / 10954** | 6 / 5547 | 0 / 1386 |
+
+### 機能の比較
+
+| | Vomic | w-okada v3 |
+| :-- | :-- | :-- |
+| **リアルタイム AI ボイスの動作環境** | NVIDIA のグラフィックボード | DirectX 12 対応のグラフィックボード、Apple シリコン、または CPU のみ |
+| **OS** | Windows 10 / 11 | Windows、macOS、Linux |
+| **RVC モデル** | v1 と v2 | v2 |
+| **ピッチ検出** | RMVPE、FCPE、CREPE、Harvest | RMVPE |
+| **RTX 3060 で間に合う最短のチャンク** | 10 ミリ秒 | 20 ミリ秒 |
+| **ノイズ対策** | ニューラルノイズフィルター | ノイズゲート、ハイパス、ローパス |
+| **ボイスエフェクト** | 35 種類、AI ボイスにも使用可 | — |
+| **録音** | ✅ | — |
+| **他のプログラム向け API** | ✅ | ✅ |
+| **別の端末のブラウザーから使用** | — | ✅ |
+| **画面の言語** | 英語 | 14 言語 |
+| **ダウンロード** | 39 MB、AI ボイス用に別途 3.3 GB | 11 MB、別途 360 MB |
+| **ライセンス** | MIT | MIT |
+
+<sub>「—」は、そのプログラムのドキュメントに記載がないことを表します。</sub>
+
+<details>
+<summary><b>測定方法</b></summary>
+
+- パソコン：RTX 3060 と Ryzen 5 5600X、2026 年 12 月。w-okada 3.0.3 は DirectML で動かしました。どちらも RMVPE を使い、インデックスは使っていません。
+- 仮想ケーブル自体の遅延は含みません。w-okada の値は、より速い排他モードのものです。ノイズフィルターを入れると、Vomic の遅延は約 52 ミリ秒になります。
+- 音質は、どちらのプログラムかを知らされていない AI（Gemini）が評価しました。短い録音 3 本と 109 秒の録音 1 本、声は合計 2 種類です。小規模なテストです。
+- 1 秒のチャンクでは w-okada は 8.3 点で、エンジン自体は優秀です。差が出るのは短いチャンクで、Vomic はそのために専用に学習したネットワークを使っています。
+- グラフィックボードなしの場合、w-okada は 80 ミリ秒分の音を 62 ミリ秒で変換します。Vomic は 287 ミリ秒かかり、リアルタイムには間に合いません。
+- この測定は Vomic プロジェクト自身によるものです。両方を試して、自分の耳で確かめてください。
+
+</details>
+
+## 🚀 インストール
+
+1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) から `Vomic_2.0.0_x64-setup.exe` をダウンロードして実行します。管理者権限は不要です。署名のないファイルなので、Windows が警告を出すことがあります。
+2. Vomic を起動します。短いツアーが使い方を案内します。
+
+## 📖 使い方
+
+### 🎙️ はじめに
+
+1. 左下でマイクを選んで話してください。レベルバーが動けば準備完了です。
+2. 一覧からエフェクトをクリックすると、すぐに効きます。**Intensity** で強さを、**Advanced** で細かい設定を変えられます。
+3. 自分の声を聞くには、ヘッドホンをつけて右下のヘッドホンのアイコンをクリックします。
+4. ファンやキーボード、部屋の音が入るときは **Noise filter** をオンにします。強さを低めにすると、声が最も自然に残ります。
+
+### 🎭 AI ボイスで話す
+
+<p align="center"><img src="../images/ai-voice.png" alt="AI ボイスで話す" width="80%"></p>
+
+1. AI ボイスを使うには、**AI Voice** カードを開き、**Set up AI Voice** を一度クリックします。NVIDIA のグラフィックボードでは約 3.3 GB をダウンロードします。
+2. **Add voice (.pth)** をクリックして RVC モデルを選びます。隣に `.index` ファイルがあれば、Vomic が自動で見つけます。
+3. カードのスイッチをオンにして話します。声が何ミリ秒遅れているかがカードに表示されます。
+4. 自然に聞こえるまで **Pitch** を調整します。一覧のエフェクトを重ねることもできます。
+
+| 設定 | はたらき |
+| :-- | :-- |
+| **Pitch** | 半音単位です。低い声から高い声へは +12 前後、逆は −12 前後を試してください。 |
+| **Likeness** | モデルが学習した声に音を近づけます。`.index` ファイルが必要です。 |
+| **Chunk** | 10 が最も遅れの少ない設定です。声が途切れるときは 20 か 40 を選びます。 |
+| **Pitch detection (F0)** | RMVPE が最も正確で、FCPE はグラフィックボードへの負担が最小です。Harvest と CREPE は長いチャンク専用です。 |
+| **Precision** | FP16 のほうが速く、音は同じです。 |
+| **Protect consonants** | 息や「s」「t」のような音を自然に保ちます。`.index` ファイルと一緒に使います。 |
+| **Look-ahead** | 大きくするとなめらかになりますが、遅れも増えます。 |
+
+### 🎧 Discord・OBS・ゲーム
+
+1. [VB-CABLE](https://vb-audio.com/Cable/) をインストールし、パソコンを再起動します。
+2. Vomic の右下で、出力に **CABLE Input** を選びます。
+3. Discord：*ユーザー設定 → 音声・ビデオ → 入力デバイス →* **CABLE Output**。変換した声が崩れることがあるため、ノイズ抑制はオフにします。
+4. OBS：*音声入力キャプチャ*を追加し、**CABLE Output** を選びます。
+5. ゲーム：マイクに **CABLE Output** を選びます。設定がない場合は、Windows のサウンド設定で既定のマイクにします。
+
+### ⏺️ 録音
+
+<p align="center"><img src="../images/recordings.png" alt="録音" width="80%"></p>
+
+- 赤いボタンをクリックすると始まり、もう一度クリックすると止まります。
+- **Recordings** では、録音の再生、名前の変更、お気に入り、トリミング、書き出し、削除ができます。
+- 元の声も残すには、*Settings → Recording* で **Also keep original** をオンにします。
+
+### 🎛️ 自分だけのエフェクトを作る
+
+<p align="center"><img src="../images/voice-lab.png" alt="自分だけのエフェクトを作る" width="80%"></p>
+
+1. **Voice Lab** を開き、**New preset** をクリックします。
+2. **Add module** でエコー、ピッチ、イコライザーなどの部品を追加します。矢印で順番を変えられます。
+3. **Original** と **Processed** を切り替えて、話しながら聞き比べられます。
+
+### ⌨️ ショートカット
+
+| | |
+| :-- | :-- |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> | マイクをミュート |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | 録音の開始・停止 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | 録音の一時停止・再開 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | 自分の声を聞く：オン / オフ |
+| <kbd>Ctrl</kbd>+<kbd>]</kbd> | 次のエフェクト |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | プッシュトゥトーク |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | 設定を開く |
+
+*Settings → Shortcuts* で変更できます。
+
+### 🩹 うまく動かないとき
+
+- **相手に声が届かない。** Vomic の出力は **CABLE Input**、相手のプログラムのマイクは **CABLE Output** にします。
+- **レベルバーが動かない。** Windows の*設定 → プライバシーとセキュリティ → マイク*で、デスクトップアプリのアクセスを許可します。
+- **AI ボイスが途切れる。** チャンクを長くし、精度を FP16 にして、グラフィックボードを使う他のプログラムを閉じます。
+- **エコーが聞こえる。** ヘッドホンを使うか、自分の声を聞く機能をオフにします。
+- **閉じても Vomic が動いている。** 仕様です。時計の横のアイコンを右クリックし、**Quit** を選びます。
+
+## 🤝 責任ある利用を
+
+本人の同意なしに実在の人物の声をまねたり、変えた声で人をだましたりしないでください。音声モデルにはそれぞれ利用規約があります。
+
+## 📄 ライセンス
+
+[MIT](../../LICENSE)。ノイズフィルターは [DPDFNet](https://github.com/ceva-ip/DPDFNet)（Apache 2.0）をもとにしています。

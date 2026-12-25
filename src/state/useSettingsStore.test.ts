@@ -1,0 +1,35 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const saved = vi.hoisted(() => ({ rvc: {} as Record<string, unknown> }));
+vi.mock("@/core/audio/tauri-bridge", () => ({
+    isTauri: () => true,
+    bridge: {
+        getSettings: vi.fn(async () => JSON.stringify({ ai: { rvc: saved.rvc } })),
+        putSettings: vi.fn(async () => undefined),
+    },
+}));
+
+import { useSettingsStore } from "./useSettingsStore";
+
+const load = async (chunkMs: number, crossfadeMs: number) => {
+    saved.rvc = { chunkMs, crossfadeMs };
+    await useSettingsStore.getState().load();
+    return useSettingsStore.getState().settings.ai.rvc.crossfadeMs;
+};
+
+describe("saved look-ahead", () => {
+    beforeEach(() => localStorage.clear());
+
+    it("gets shorter once, and may be made longer again", async () => {
+        expect(await load(10, 18)).toBe(8);
+        expect(await load(10, 18)).toBe(18);
+    });
+
+    it("gets shorter for 20 ms chunks too", async () => {
+        expect(await load(20, 40)).toBe(18);
+    });
+
+    it("stays when it was chosen by hand", async () => {
+        expect(await load(10, 30)).toBe(30);
+    });
+});

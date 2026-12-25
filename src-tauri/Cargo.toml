@@ -1,0 +1,101 @@
+# Vomic native backend.
+#
+# Default build is CPU-only and must compile on a plain Windows box (no CUDA,
+# no DirectML). GPU-only dependencies sit behind the optional `cuda` feature.
+[package]
+name = "vomic"
+version = "2.0.0"
+description = "Vomic — microphone & voice-effects native backend"
+authors = ["Vomic"]
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+repository = "https://github.com/eYushaa/Vomic-RVC-Voice-Changer"
+default-run = "vomic"
+
+# Tauri 2 wants a lib with these crate types so the mobile + desktop entry
+# points can share one implementation.
+[lib]
+name = "vomic_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[target."cfg(windows)".dependencies]
+winreg = "0.56"         # installed Python interpreters
+# Low-latency playback; the version cpal already uses.
+windows = { version = "0.54", features = [
+    "Win32_Foundation", "Win32_Media_Audio", "Win32_Security", "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage", "Win32_System_Threading", "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem", "Win32_Devices_FunctionDiscovery",
+] }
+
+[dependencies]
+# --- Tauri core + plugins --------------------------------------------------
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-os = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+
+# --- serde / error / logging ----------------------------------------------
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+
+# --- concurrency / realtime plumbing --------------------------------------
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+rtrb = "0.2"            # lock-free SPSC ring for the RT audio path
+once_cell = "1"
+
+# --- audio ----------------------------------------------------------------
+cpal = "0.15"
+rustfft = "6"
+rubato = "0.15"
+hound = "3.5"
+symphonia = { version = "0.5", default-features = false, features = [
+    "flac", "ogg", "vorbis", "mp3", "pcm", "isomp4", "aac",
+] }
+
+# --- persistence ----------------------------------------------------------
+rusqlite = { version = "0.31", features = ["bundled"] }
+directories = "5"
+
+# --- crypto / ids / misc --------------------------------------------------
+sha2 = "0.10"
+hex = "0.4"
+uuid = { version = "1", features = ["v4"] }
+rand = "0.8"
+semver = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# --- system probe ---------------------------------------------------------
+sysinfo = "0.31"
+
+# --- async (sidecar / IO only, never the audio thread) --------------------
+tokio = { version = "1", features = [
+    "rt-multi-thread", "macros", "fs", "process", "io-util", "sync", "time", "net",
+] }
+
+# --- GPU (optional) -------------------------------------------------------
+nvml-wrapper = { version = "0.10", optional = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+
+[features]
+default = []
+cuda = ["nvml-wrapper"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

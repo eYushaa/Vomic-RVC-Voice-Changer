@@ -1,0 +1,1 @@
+export { VoiceLabView } from "./VoiceLabView";

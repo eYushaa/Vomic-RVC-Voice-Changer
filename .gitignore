@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+/dist/
+dist-ssr/
+/build/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vomic local runtime data (never commit user recordings/models)
+/.runtime/
+/recordings/
+/models/
+/rvcmodels/
+*.pth
+*.index
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Parts that are not in the public source
+src-tauri/private/
+src/private/
+
+# Tools
+.claude/
+.pytest_cache/

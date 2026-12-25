@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../images/hero.svg" alt="Vomic" width="100%">
+
+<h3>Echtzeit-Stimmverzerrer und Stimmeffekte für Windows</h3>
+
+<a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
+
+<a href="../../README.md">English</a> · <a href="README.tr.md">Türkçe</a> · <b>Deutsch</b> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.he.md">עברית</a> · <a href="README.ar.md">العربية</a> · <a href="README.fa.md">فارسی</a>
+
+</div>
+
+Vomic verwandelt deine Stimme in eine andere, während du sprichst: in Discord, in Spielen, im Stream. KI-Stimmen (RVC), 35 Effekte und ein Rauschfilter laufen vollständig auf deinem eigenen Computer. Nichts wird hochgeladen.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+
+## ✨ Funktionen
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>🎭 KI-Stimmen</h3>Lade ein beliebiges RVC-Modell (v1 oder v2) und sprich live damit. Auf einer RTX 3060 liegt der Ton nur etwa 40 ms hinter dir.</td>
+<td width="50%" valign="top"><h3>🎛️ 35 Effekte und Werkzeuge</h3>Radio, Roboter, Kathedrale, Helium, Equalizer, Kompressor und mehr. Sie wirken auch auf die KI-Stimme.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🔇 Rauschfilter</h3>Ein neuronales Netz entfernt Lüfter, Tastatur und Rauschen, bevor deine Stimme verändert wird.</td>
+<td width="50%" valign="top"><h3>🎧 Virtuelles Mikrofon</h3>Schicke die neue Stimme über VB-CABLE an Discord, OBS oder Spiele.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>⏺️ Aufnahme</h3>Nimm die veränderte Stimme, das Original oder beides als WAV auf.</td>
+<td width="50%" valign="top"><h3>🔌 <a href="../API.md">Lokale API</a></h3>Bots, Spiele und Stream Decks können über HTTP und WebSocket Stimmen wechseln, live mithören und Dateien umwandeln.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🪟 Bleibt im Infobereich</h3>Schließe das Fenster, deine Stimme läuft weiter.</td>
+<td width="50%" valign="top"><h3>🔒 Privat</h3>Kein Konto, keine Cloud. Aufnahmen und Modelle bleiben auf deinem Computer.</td>
+</tr>
+</table>
+
+## ⚡ Vomic und w-okada
+
+[w-okada/voice-changer](https://github.com/w-okada/voice-changer) ist ein bekannter quelloffener Echtzeit-Stimmverzerrer. Wir haben beide Programme auf demselben Computer mit einer RTX 3060 und mit denselben Stimmmodellen getestet.
+
+**Kurz gesagt:** Auf dieser Karte antwortet Vomic schneller und klingt live sauberer. w-okada läuft auf deutlich mehr Hardware und ist ein viel kleinerer Download.
+
+<p align="center"><b>Verzögerung vom Mikrofon bis zum virtuellen Kabel (kürzer ist besser)</b><br><img src="../images/latency.svg" alt="Verzögerung vom Mikrofon bis zum virtuellen Kabel (kürzer ist besser)" width="92%"></p>
+
+| RTX 3060 | Vomic<br>10-ms-Blöcke | w-okada v3<br>20-ms-Blöcke | w-okada v3<br>80-ms-Blöcke (Standard) |
+| :-- | :-: | :-: | :-: |
+| Gesamte Verzögerung (ms) | **39–42** | ≈ 71 | ≈ 175 |
+| Umwandlung eines Blocks (ms) | **6** | 14 | 28 |
+| Klangnote (0–10) | **8,5** | 5,9 | 6,3 |
+| Falsch verstandene Wörter (von 85) | **2** | 5 | 2 |
+| Lange Aufnahme: Klangnote (0–10) | **9,0** | 5,4 | 7,0 |
+| Lange Aufnahme: falsch verstandene Wörter (von 341) | **1** | 14 | 7 |
+| Lange Aufnahme: zu spät fertige Blöcke | **0 / 10954** | 6 / 5547 | 0 / 1386 |
+
+### Was sie bieten
+
+| | Vomic | w-okada v3 |
+| :-- | :-- | :-- |
+| **KI-Stimme live läuft auf** | NVIDIA-Grafikkarten | Jeder DirectX-12-Grafikkarte, Apple Silicon oder nur dem Prozessor |
+| **Systeme** | Windows 10 / 11 | Windows, macOS, Linux |
+| **RVC-Modelle** | v1 und v2 | v2 |
+| **Tonhöhenerkennung** | RMVPE, FCPE, CREPE, Harvest | RMVPE |
+| **Kürzester Block, bei dem eine RTX 3060 mithält** | 10 ms | 20 ms |
+| **Gegen Störgeräusche** | Neuronaler Rauschfilter | Noise Gate, Hoch- und Tiefpassfilter |
+| **Stimmeffekte** | 35, auch auf der KI-Stimme | — |
+| **Aufnahme** | ✅ | — |
+| **API für andere Programme** | ✅ | ✅ |
+| **Nutzung im Browser eines anderen Geräts** | — | ✅ |
+| **Sprachen der Oberfläche** | Englisch | 14 Sprachen |
+| **Download** | 39 MB, dazu 3,3 GB für KI-Stimmen | 11 MB, dazu 360 MB |
+| **Lizenz** | MIT | MIT |
+
+<sub>„—“ bedeutet, dass die Dokumentation des Programms es nicht erwähnt.</sub>
+
+<details>
+<summary><b>So haben wir gemessen</b></summary>
+
+- Computer: RTX 3060 und Ryzen 5 5600X, Dezember 2026. w-okada 3.0.3 lief mit DirectML. Beide nutzten RMVPE und keinen Index.
+- Die eigene Verzögerung des virtuellen Kabels ist nicht enthalten. Die Werte von w-okada gelten für den schnelleren Exklusivmodus. Mit Rauschfilter braucht Vomic etwa 52 ms.
+- Den Klang bewertete eine KI (Gemini), die nicht wusste, welches Programm sie hörte: drei kurze Aufnahmen und eine von 109 Sekunden, mit insgesamt zwei Stimmen. Das ist ein kleiner Test.
+- Mit Blöcken von 1 Sekunde erreichte w-okada 8,3, seine Engine ist also gut. Der Unterschied entsteht bei kurzen Blöcken, für die Vomic eigens trainierte Netze nutzt.
+- Ohne Grafikkarte wandelt w-okada 80 ms Ton in 62 ms um. Vomic braucht 287 ms, das ist für den Livebetrieb zu langsam.
+- Diese Messungen stammen vom Vomic-Projekt selbst. Probiere beide aus und vertraue deinen eigenen Ohren.
+
+</details>
+
+## 🚀 Installation
+
+1. Lade `Vomic_2.0.0_x64-setup.exe` unter [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) herunter und starte die Datei. Administratorrechte sind nicht nötig. Die Datei ist nicht signiert, daher kann Windows eine Warnung anzeigen.
+2. Starte Vomic. Eine kurze Tour zeigt dir alles Wichtige.
+
+## 📖 So benutzt du es
+
+### 🎙️ Erste Schritte
+
+1. Wähle unten links dein Mikrofon und sprich. Die Pegelanzeige sollte sich bewegen.
+2. Klicke in der Liste auf einen Effekt, er wirkt sofort. **Intensity** bestimmt die Stärke, **Advanced** öffnet die Details.
+3. Um dich selbst zu hören, setze Kopfhörer auf und klicke unten rechts auf das Kopfhörersymbol.
+4. Schalte **Noise filter** ein, wenn Lüfter, Tastatur oder Raumgeräusche zu hören sind. Eine niedrige Stärke lässt deine Stimme am natürlichsten.
+
+### 🎭 Mit einer KI-Stimme sprechen
+
+<p align="center"><img src="../images/ai-voice.png" alt="Mit einer KI-Stimme sprechen" width="80%"></p>
+
+1. Für KI-Stimmen öffnest du die Karte **AI Voice** und klickst einmal auf **Set up AI Voice**. Mit einer NVIDIA-Karte werden etwa 3,3 GB geladen.
+2. Klicke auf **Add voice (.pth)** und wähle ein RVC-Modell. Liegt eine `.index`-Datei daneben, findet Vomic sie von selbst.
+3. Schalte die Karte ein und sprich. Sie zeigt an, wie viele Millisekunden die Stimme hinter dir liegt.
+4. Ändere **Pitch**, bis die Stimme natürlich klingt. Darüber kannst du jeden Effekt aus der Liste legen.
+
+| Einstellung | Wirkung |
+| :-- | :-- |
+| **Pitch** | In Halbtönen. Von tief zu hoch etwa +12, umgekehrt etwa −12 ausprobieren. |
+| **Likeness** | Bringt den Klang näher an die Stimme, mit der das Modell trainiert wurde. Braucht eine `.index`-Datei. |
+| **Chunk** | 10 hat die geringste Verzögerung. Stockt die Stimme, nimm 20 oder 40. |
+| **Pitch detection (F0)** | RMVPE ist am genauesten, FCPE belastet die Grafikkarte am wenigsten. Harvest und CREPE eignen sich nur für lange Blöcke. |
+| **Precision** | FP16 ist schneller und klingt gleich. |
+| **Protect consonants** | Hält Atem und Laute wie „s“ und „t“ natürlich. Wirkt zusammen mit einer `.index`-Datei. |
+| **Look-ahead** | Mehr klingt glatter, erhöht aber die Verzögerung. |
+
+### 🎧 Discord, OBS und Spiele
+
+1. Installiere [VB-CABLE](https://vb-audio.com/Cable/) und starte den Computer neu.
+2. Wähle in Vomic unten rechts **CABLE Input** als Ausgang.
+3. Discord: *Benutzereinstellungen → Sprache & Video → Eingabegerät →* **CABLE Output**. Schalte dort die Rauschunterdrückung aus, sie kann veränderte Stimmen beschädigen.
+4. OBS: Füge eine Quelle *Audioeingabeaufnahme* hinzu und wähle **CABLE Output**.
+5. Spiele: Wähle **CABLE Output** als Mikrofon. Gibt es diese Einstellung nicht, lege es in den Windows-Soundeinstellungen als Standardmikrofon fest.
+
+### ⏺️ Aufnehmen
+
+<p align="center"><img src="../images/recordings.png" alt="Aufnehmen" width="80%"></p>
+
+- Klicke zum Starten auf den roten Knopf und zum Beenden noch einmal.
+- Unter **Recordings** kannst du Aufnahmen abspielen, umbenennen, markieren, kürzen, exportieren und löschen.
+- Soll auch deine unveränderte Stimme gespeichert werden, schalte unter *Settings → Recording* **Also keep original** ein.
+
+### 🎛️ Eigene Effekte bauen
+
+<p align="center"><img src="../images/voice-lab.png" alt="Eigene Effekte bauen" width="80%"></p>
+
+1. Öffne **Voice Lab** und klicke auf **New preset**.
+2. Mit **Add module** fügst du Bausteine wie Echo, Tonhöhe oder Equalizer hinzu. Die Pfeile ändern die Reihenfolge.
+3. Mit **Original** und **Processed** vergleichst du beides beim Sprechen.
+
+### ⌨️ Tastenkürzel
+
+| | |
+| :-- | :-- |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> | Mikrofon stummschalten |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Aufnahme starten oder beenden |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Aufnahme pausieren oder fortsetzen |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Mithören ein / aus |
+| <kbd>Ctrl</kbd>+<kbd>]</kbd> | Nächster Effekt |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Push-to-Talk |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | Einstellungen öffnen |
+
+Ändern kannst du sie unter *Settings → Shortcuts*.
+
+### 🩹 Wenn etwas nicht klappt
+
+- **Niemand hört mich.** Der Ausgang in Vomic muss **CABLE Input** sein und das Mikrofon im anderen Programm **CABLE Output**.
+- **Die Pegelanzeige bewegt sich nicht.** Erlaube Desktop-Apps in Windows den Zugriff unter *Einstellungen → Datenschutz und Sicherheit → Mikrofon*.
+- **Die KI-Stimme stockt.** Wähle einen längeren Block (Chunk), stelle die Genauigkeit auf FP16 und schließe andere Programme, die die Grafikkarte nutzen.
+- **Ich höre ein Echo.** Benutze Kopfhörer oder schalte das Mithören aus.
+- **Vomic läuft nach dem Schließen weiter.** Das ist Absicht. Klicke mit der rechten Maustaste auf das Symbol neben der Uhr und wähle **Quit**.
+
+## 🤝 Verantwortungsvoll nutzen
+
+Ahme keine echten Personen ohne deren Einwilligung nach und täusche niemanden mit einer veränderten Stimme. Für jedes Stimmmodell gelten eigene Nutzungsbedingungen.
+
+## 📄 Lizenz
+
+[MIT](../../LICENSE). Der Rauschfilter basiert auf [DPDFNet](https://github.com/ceva-ip/DPDFNet) (Apache 2.0).

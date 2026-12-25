@@ -1,0 +1,195 @@
+import { useCallback, useEffect, useState } from "react";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { bridge, isTauri, subscribe } from "@/core/audio/tauri-bridge";
+import { VOMIC_EVENTS, type ModelLoadProgress, type RvcSidecarStatus } from "@/core/audio/types";
+import type { PerfPreset, RvcModel, RvcSettings } from "@/core/effects/types";
+import { useAppStore } from "@/state/useAppStore";
+import { useLibraryStore } from "@/state/useLibraryStore";
+import { useSettingsStore } from "@/state/useSettingsStore";
+import { useSetupStore } from "@/state/useSetupStore";
+import { latestOnly } from "@/lib/latest";
+
+export function describeError(err: unknown): string {
+    if (err instanceof Error) return err.message;
+    if (err && typeof err === "object" && "message" in err) return String(err.message);
+    return String(err);
+}
+
+const applyRvcSettings = latestOnly((settings: RvcSettings) => bridge.rvcUpdateSettings(settings));
+
+/**
+ * Change AI voice settings: stored, and applied to the running voice. A new
+ * precision, device or priority only takes effect in a freshly loaded model, so a loaded
+ * one is loaded again.
+ */
+export function updateRvcSettings(change: Partial<RvcSettings>, perfPreset?: PerfPreset): void {
+    const store = useSettingsStore.getState();
+    const before = store.settings.ai.rvc;
+    const next = { ...before, ...change };
+    store.patch({ ai: { rvc: next, ...(perfPreset ? { perfPreset } : {}) } });
+    if (!isTauri()) return;
+    const loaded = useLibraryStore.getState().models.find((m) => m.loaded);
+    const reload = next.precision !== before.precision || next.device !== before.device
+        || next.gpuFirst !== before.gpuFirst;
+    void (async () => {
+        await applyRvcSettings(next);
+        if (loaded && reload) await loadRvcModel(loaded.id);
+    })().catch((err) =>
+        useAppStore.getState().pushToast({ kind: "error", message: describeError(err) }),
+    );
+}
+
+/**
+ * Settings that go with a chunk length. The look-ahead (`crossfadeMs`) decides
+ * how robotic the voice is, but every millisecond of it is delay. Chunks up to
+ * 20 ms are chosen for the quickest answer and get little. They only keep up
+ * with FP16 and a pitch method that runs on the graphics card.
+ */
+export function chunkSettings(chunkMs: number): Partial<RvcSettings> {
+    if (chunkMs > 20) return { chunkMs, crossfadeMs: 60 };
+    const fcpe = useSettingsStore.getState().settings.ai.rvc.f0Method === "fcpe";
+    return { chunkMs, crossfadeMs: chunkMs < 20 ? 8 : 18, precision: "fp16", f0Method: fcpe ? "fcpe" : "rmvpe" };
+}
+
+/** Put the AI voice in front of the effects, or take it out. */
+export function setRvcEnabled(enabled: boolean): void {
+    useSettingsStore.getState().patch({ ai: { rvcEnabled: enabled } });
+    if (isTauri()) void bridge.rvcSetEnabled(enabled).catch(() => undefined);
+}
+
+/** Load a model and remember it as the one to use next time. */
+export async function loadRvcModel(id: string): Promise<void> {
+    await bridge.rvcLoadModel(id);
+    const library = useLibraryStore.getState();
+    for (const m of library.models) library.updateModel(m.id, { loaded: m.id === id });
+    useSettingsStore.getState().patch({ ai: { rvcModelId: id } });
+}
+
+/** The model to load without being asked: the one used last. */
+export function preferredModel(models: RvcModel[]): RvcModel | undefined {
+    const last = useSettingsStore.getState().settings.ai.rvcModelId;
+    return models.find((m) => m.id === last) ?? models[0];
+}
+
+/** Models, sidecar state and the actions on them, for the AI voice controls. */
+export function useRvc() {
+    const models = useLibraryStore((s) => s.models);
+    const pushToast = useAppStore((s) => s.pushToast);
+    const [status, setStatus] = useState<RvcSidecarStatus | null>(null);
+    const [statusFailed, setStatusFailed] = useState(false);
+    const [busyId, setBusyId] = useState<string | null>(null);
+    const [importing, setImporting] = useState(false);
+    const [progress, setProgress] = useState<ModelLoadProgress | null>(null);
+    const [inferenceMs, setInferenceMs] = useState<number | null>(null);
+
+    const fail = useCallback(
+        (err: unknown) => pushToast({ kind: "error", message: describeError(err) }),
+        [pushToast],
+    );
+
+    const refresh = useCallback(async () => {
+        if (!isTauri()) return;
+        const [next, list] = await Promise.all([
+            bridge.rvcSidecarStatus().catch(() => null),
+            bridge.rvcListModels().catch(() => null),
+        ]);
+        if (next) setStatus(next);
+        setStatusFailed(!next);
+        if (list) useLibraryStore.getState().setModels(list);
+    }, []);
+
+    // Again after a set-up, which brings the interpreter.
+    const settingUp = useSetupStore((s) => s.running);
+    useEffect(() => {
+        if (settingUp) return;
+        void refresh();
+        void useSetupStore.getState().check();
+        if (!isTauri()) return;
+        const subscriptions = [
+            subscribe(VOMIC_EVENTS.model, (p) => {
+                // The backend's last word may be "warming 100 %".
+                const done = p.phase === "ready" || (p.phase === "warming" && p.progress >= 1);
+                setProgress(done ? null : p);
+                if (done) void refresh();
+            }),
+            subscribe(VOMIC_EVENTS.perf, (p) => setInferenceMs(p.inferenceMs ?? null)),
+        ];
+        return () => subscriptions.forEach((s) => void s.then((off) => off()));
+    }, [refresh, settingUp]);
+
+    const load = useCallback(
+        async (model: RvcModel) => {
+            if (!isTauri()) return;
+            setBusyId(model.id);
+            setProgress({ modelId: model.id, progress: 0.02, phase: "loading", message: "Starting…" });
+            try {
+                await useSettingsStore.getState().save();
+                await loadRvcModel(model.id);
+            } catch (err) {
+                fail(err);
+            } finally {
+                setBusyId(null);
+                setProgress(null);
+                void refresh();
+            }
+        },
+        [fail, refresh],
+    );
+
+    const unload = useCallback(
+        async (model: RvcModel) => {
+            setBusyId(model.id);
+            await bridge.rvcUnloadModel(model.id).catch(fail);
+            setBusyId(null);
+            void refresh();
+        },
+        [fail, refresh],
+    );
+
+    const remove = useCallback(
+        async (model: RvcModel) => {
+            setBusyId(model.id);
+            await bridge.rvcDeleteModel(model.id).catch(fail);
+            setBusyId(null);
+            void refresh();
+        },
+        [fail, refresh],
+    );
+
+    const importModel = useCallback(async () => {
+        const picked = await openDialog({
+            title: "Import RVC voice model (.pth / .safetensors)",
+            multiple: false,
+            directory: false,
+            filters: [{ name: "RVC checkpoint", extensions: ["pth", "pt", "safetensors"] }],
+        }).catch(() => null);
+        if (typeof picked !== "string" || !picked) return;
+        setImporting(true);
+        try {
+            const imported = await bridge.rvcImportModel(picked);
+            pushToast({ kind: "success", message: `Imported "${imported.name}".` });
+            await refresh();
+        } catch (err) {
+            fail(err);
+        } finally {
+            setImporting(false);
+        }
+    }, [fail, pushToast, refresh]);
+
+    return {
+        models,
+        loaded: models.find((m) => m.loaded),
+        status,
+        setStatus,
+        statusFailed,
+        busyId,
+        importing,
+        progress,
+        inferenceMs,
+        refresh,
+        load,
+        unload,
+        remove,
+        importModel,
+    };
+}

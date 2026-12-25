@@ -1,0 +1,33 @@
+# Builds the Windows installer from this source and publishes it.
+# Runs when a version tag such as v2.0.0 is pushed.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:windows
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          installer="src-tauri/target/release/bundle/nsis/Vomic_${version}_x64-setup.exe"
+          test -f "$installer"
+          gh release create "$GITHUB_REF_NAME" "$installer" --verify-tag --title "Vomic $version" --notes-file .github/RELEASE_NOTES.md

@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../images/hero.svg" alt="Vomic" width="100%">
+
+<h3>Windows için gerçek zamanlı ses değiştirici ve ses efektleri</h3>
+
+<a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/github/v/release/eYushaa/Vomic-RVC-Voice-Changer?style=for-the-badge&labelColor=23231f&color=f0513f" alt="Release"></a> <a href="https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-d99a6c?style=for-the-badge&labelColor=23231f" alt="Windows 10 / 11"></a> <a href="../RVC_INTEGRATION.md"><img src="https://img.shields.io/badge/RVC-v1%20%2F%20v2-d99a6c?style=for-the-badge&labelColor=23231f" alt="RVC v1 / v2"></a> <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-76746b?style=for-the-badge&labelColor=23231f" alt="License MIT"></a>
+
+<a href="../../README.md">English</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.he.md">עברית</a> · <a href="README.ar.md">العربية</a> · <a href="README.fa.md">فارسی</a>
+
+</div>
+
+Vomic, sen konuşurken sesini başka bir sese çevirir: Discord’da, oyunlarda, yayında. AI sesleri (RVC), 35 efekt ve gürültü filtresi tamamen kendi bilgisayarında çalışır. Hiçbir şey internete yüklenmez.
+
+<p align="center"><img src="../images/screenshot.png" alt="Vomic" width="92%"></p>
+
+## ✨ Özellikler
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>🎭 AI sesleri</h3>İstediğin RVC v1 veya v2 modelini yükle ve canlı konuş. RTX 3060’ta ses seni yalnızca yaklaşık 40 ms geriden takip eder.</td>
+<td width="50%" valign="top"><h3>🎛️ 35 efekt ve araç</h3>Radyo, robot, katedral, helyum, ekolayzer, kompresör ve fazlası. AI sesinin üzerinde de çalışırlar.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🔇 Gürültü filtresi</h3>Bir sinir ağı, sesin değiştirilmeden önce fan, klavye ve cızırtı seslerini temizler.</td>
+<td width="50%" valign="top"><h3>🎧 Sanal mikrofon</h3>Yeni sesini VB-CABLE ile Discord’a, OBS’e veya oyunlara gönder.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>⏺️ Kayıt</h3>Değişen sesi, orijinal sesini ya da ikisini birden WAV olarak kaydet.</td>
+<td width="50%" valign="top"><h3>🔌 <a href="../API.md">Yerel API</a></h3>Botlar, oyunlar ve yayın panelleri HTTP ve WebSocket ile ses değiştirebilir, canlı dinleyebilir ve dosya çevirebilir.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🪟 Tepside çalışır</h3>Pencereyi kapat, sesin çalışmaya devam etsin.</td>
+<td width="50%" valign="top"><h3>🔒 Gizli</h3>Hesap yok, bulut yok. Kayıtların ve modellerin bilgisayarında kalır.</td>
+</tr>
+</table>
+
+## ⚡ Vomic ve w-okada
+
+[w-okada/voice-changer](https://github.com/w-okada/voice-changer), açık kaynaklı, tanınmış bir gerçek zamanlı ses değiştiricidir. İki programı RTX 3060’lı aynı bilgisayarda, aynı ses modelleriyle çalıştırdık.
+
+**Kısaca:** Bu kartta Vomic daha az gecikiyor ve canlıda daha temiz ses veriyor. w-okada ise çok daha fazla donanımda çalışıyor ve indirmesi çok daha küçük.
+
+<p align="center"><b>Mikrofondan sanal kabloya gecikme (kısa olan daha iyi)</b><br><img src="../images/latency.svg" alt="Mikrofondan sanal kabloya gecikme (kısa olan daha iyi)" width="92%"></p>
+
+| RTX 3060 | Vomic<br>10 ms’lik parçalar | w-okada v3<br>20 ms’lik parçalar | w-okada v3<br>80 ms’lik parçalar (varsayılan) |
+| :-- | :-: | :-: | :-: |
+| Toplam gecikme (ms) | **39–42** | ≈ 71 | ≈ 175 |
+| Bir parçayı çevirme (ms) | **6** | 14 | 28 |
+| Ses puanı (0–10) | **8,5** | 5,9 | 6,3 |
+| Yanlış anlaşılan kelime (85’te) | **2** | 5 | 2 |
+| Uzun kayıt: ses puanı (0–10) | **9,0** | 5,4 | 7,0 |
+| Uzun kayıt: yanlış anlaşılan kelime (341’de) | **1** | 14 | 7 |
+| Uzun kayıt: geç kalan parça | **0 / 10954** | 6 / 5547 | 0 / 1386 |
+
+### Neler sunuyorlar
+
+| | Vomic | w-okada v3 |
+| :-- | :-- | :-- |
+| **Canlı AI sesi neyle çalışır** | NVIDIA ekran kartları | DirectX 12 destekli her ekran kartı, Apple silicon veya yalnızca işlemci |
+| **Sistemler** | Windows 10 / 11 | Windows, macOS, Linux |
+| **RVC modelleri** | v1 ve v2 | v2 |
+| **Perde algılama** | RMVPE, FCPE, CREPE, Harvest | RMVPE |
+| **RTX 3060’ın yetişebildiği en kısa parça** | 10 ms | 20 ms |
+| **Gürültüye karşı** | Sinir ağlı gürültü filtresi | Gürültü kapısı, yüksek ve alçak geçiren filtre |
+| **Ses efektleri** | 35, AI sesinde de çalışır | — |
+| **Kayıt** | ✅ | — |
+| **Diğer programlar için API** | ✅ | ✅ |
+| **Başka cihazdaki tarayıcıdan kullanım** | — | ✅ |
+| **Arayüz dilleri** | İngilizce | 14 dil |
+| **İndirme** | 39 MB, AI sesleri için ayrıca 3,3 GB | 11 MB, ayrıca 360 MB |
+| **Lisans** | MIT | MIT |
+
+<sub>“—”, programın belgelerinde bu özellikten söz edilmediği anlamına gelir.</sub>
+
+<details>
+<summary><b>Nasıl ölçtük</b></summary>
+
+- Bilgisayar: RTX 3060 ve Ryzen 5 5600X, Aralık 2026. w-okada 3.0.3 DirectML ile çalıştı. İkisinde de RMVPE vardı, index kapalıydı.
+- Sanal kablonun kendi gecikmesi dahil değil. w-okada değerleri daha hızlı olan özel (exclusive) modu içindir. Gürültü filtresi açıkken Vomic’in gecikmesi yaklaşık 52 ms.
+- Sesleri, hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini) puanladı: üç kısa kayıt ve 109 saniyelik bir kayıt, toplam iki ses modeli. Yani küçük bir test.
+- w-okada 1 saniyelik parçalarla 8,3 aldı, yani motoru iyi. Fark kısa parçalarda ortaya çıkıyor; Vomic bunlar için özel eğitilmiş ağlar kullanıyor.
+- Ekran kartı olmadan w-okada 80 ms’lik sesi 62 ms’de çeviriyor. Vomic 287 ms istiyor, bu da canlı kullanım için fazla yavaş.
+- Bu ölçümleri Vomic projesinin kendisi yaptı. İkisini de dene ve kendi kulağına güven.
+
+</details>
+
+## 🚀 Kurulum
+
+1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) sayfasından `Vomic_2.0.0_x64-setup.exe` dosyasını indirip çalıştır. Yönetici izni istemez. Dosya imzalı olmadığı için Windows uyarı gösterebilir.
+2. Vomic’i aç. Kısa bir tur sana uygulamayı gösterir.
+
+## 📖 Nasıl kullanılır
+
+### 🎙️ İlk adımlar
+
+1. Sol alttan mikrofonunu seç ve konuş. Seviye çubuğu hareket etmeli.
+2. Listeden bir efekte tıkla, hemen çalışır. **Intensity** efektin gücünü ayarlar, **Advanced** ayrıntılarını açar.
+3. Kendini duymak için kulaklığını tak ve sağ alttaki kulaklık simgesine tıkla.
+4. Fan, klavye veya oda gürültüsü duyuluyorsa **Noise filter**’ı aç. Düşük güç, sesini en doğal hâliyle korur.
+
+### 🎭 AI sesiyle konuşma
+
+<p align="center"><img src="../images/ai-voice.png" alt="AI sesiyle konuşma" width="80%"></p>
+
+1. AI sesleri için **AI Voice** kartını aç ve bir kez **Set up AI Voice** düğmesine bas. NVIDIA kartla yaklaşık 3,3 GB indirir.
+2. **Add voice (.pth)** düğmesine basıp bir RVC modeli seç. Yanında `.index` dosyası varsa Vomic onu kendisi bulur.
+3. Karttaki anahtarı aç ve konuş. Kart, sesin seni kaç milisaniye geriden takip ettiğini gösterir.
+4. Ses doğal gelene kadar **Pitch** ayarını değiştir. Üzerine listeden istediğin efekti ekleyebilirsin.
+
+| Ayar | Ne yapar |
+| :-- | :-- |
+| **Pitch** | Yarım ton cinsindendir. Kalın sesten ince sese geçerken +12, tersinde −12 civarını dene. |
+| **Likeness** | Sesi, modelin eğitildiği sese yaklaştırır. `.index` dosyası gerekir. |
+| **Chunk** | En az gecikme 10’dadır. Ses takılırsa 20 veya 40 seç. |
+| **Pitch detection (F0)** | RMVPE en doğru sonucu verir, FCPE ekran kartını en az yorar. Harvest ve CREPE yalnızca uzun parçalar içindir. |
+| **Precision** | FP16 daha hızlıdır ve ses aynıdır. |
+| **Protect consonants** | Nefesleri ve “s”, “t” gibi sesleri doğal tutar. `.index` dosyasıyla birlikte çalışır. |
+| **Look-ahead** | Artırınca ses daha pürüzsüz olur ama gecikme de artar. |
+
+### 🎧 Discord, OBS ve oyunlar
+
+1. [VB-CABLE](https://vb-audio.com/Cable/) kur ve bilgisayarı yeniden başlat.
+2. Vomic’te sağ alttan çıkış olarak **CABLE Input** seç.
+3. Discord: *Kullanıcı Ayarları → Ses ve Görüntü → Giriş Aygıtı →* **CABLE Output**. Oradaki gürültü engellemeyi kapat, değiştirilmiş sesi bozabilir.
+4. OBS: *Ses Girişi Yakalama* kaynağı ekle ve **CABLE Output** seç.
+5. Oyunlar: Mikrofon olarak **CABLE Output** seç. Oyunda böyle bir ayar yoksa Windows ses ayarlarından onu varsayılan mikrofon yap.
+
+### ⏺️ Kayıt
+
+<p align="center"><img src="../images/recordings.png" alt="Kayıt" width="80%"></p>
+
+- Başlatmak için kırmızı düğmeye bas, durdurmak için bir daha bas.
+- **Recordings** sayfasında kayıtlarını dinleyebilir, yeniden adlandırabilir, yıldızlayabilir, kırpabilir, dışa aktarabilir ve silebilirsin.
+- Değiştirilmemiş sesini de saklamak için *Settings → Recording* altında **Also keep original** seçeneğini aç.
+
+### 🎛️ Kendi efektini yapma
+
+<p align="center"><img src="../images/voice-lab.png" alt="Kendi efektini yapma" width="80%"></p>
+
+1. **Voice Lab**’ı aç ve **New preset** düğmesine bas.
+2. **Add module** ile yankı, perde veya ekolayzer gibi parçalar ekle. Oklar sıralarını değiştirir.
+3. **Original** ve **Processed** ile konuşurken ikisini karşılaştır.
+
+### ⌨️ Kısayollar
+
+| | |
+| :-- | :-- |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> | Mikrofonu sustur |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | Kaydı başlat veya durdur |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | Kaydı duraklat veya sürdür |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Kendini duymayı aç / kapat |
+| <kbd>Ctrl</kbd>+<kbd>]</kbd> | Sonraki efekt |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Bas konuş |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | Ayarları aç |
+
+*Settings → Shortcuts* altından değiştirebilirsin.
+
+### 🩹 Bir şey çalışmazsa
+
+- **Kimse beni duymuyor.** Vomic’in çıkışı **CABLE Input**, diğer programın mikrofonu **CABLE Output** olmalı.
+- **Seviye çubuğu hareket etmiyor.** Windows’ta *Ayarlar → Gizlilik ve güvenlik → Mikrofon* altından masaüstü uygulamalarına mikrofon izni ver.
+- **AI sesi takılıyor.** Daha uzun bir chunk seç, hassasiyeti FP16 yap ve ekran kartını kullanan diğer programları kapat.
+- **Yankı duyuyorum.** Kulaklık kullan veya kendini duymayı kapat.
+- **Kapattığım hâlde Vomic çalışıyor.** Bu bilerek böyle. Saatin yanındaki simgesine sağ tıklayıp **Quit** seç.
+
+## 🤝 Sorumlu kullan
+
+Gerçek kişileri izinleri olmadan taklit etme ve değiştirilmiş sesi kimseyi kandırmak için kullanma. Her ses modelinin kendi kullanım koşulları vardır.
+
+## 📄 Lisans
+
+[MIT](../../LICENSE). Gürültü filtresi [DPDFNet](https://github.com/ceva-ip/DPDFNet) tabanlıdır (Apache 2.0).

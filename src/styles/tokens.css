@@ -1,0 +1,182 @@
+/* ============================================================================
+   Vomic — central design tokens
+   Single source of truth for colour, spacing, typography, motion and radii.
+   Every component consumes these; no component hard-codes a raw hex value.
+   ========================================================================= */
+
+:root {
+    /* ---- Typography -------------------------------------------------------- */
+    /* Geist is shipped when present, with a carefully ordered geometric-sans
+     fallback chain so the app still looks right on a bare Windows box. */
+    --vm-font-sans: "Geist", "Inter", "Manrope", "Segoe UI Variable",
+        "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --vm-font-mono: "Geist Mono", "SF Mono", "Cascadia Mono", "JetBrains Mono",
+        "Roboto Mono", Consolas, "Courier New", monospace;
+
+    --vm-fs-wordmark: 33px;
+    --vm-fs-display: 44px;
+    --vm-fs-heading: 30px;
+    --vm-fs-effect: 16px;
+    --vm-fs-nav: 15px;
+    --vm-fs-body: 14.5px;
+    --vm-fs-desc: 14px;
+    --vm-fs-tech: 13px;
+    --vm-fs-micro: 12.5px;
+    --vm-fs-timer: 21px;
+
+    --vm-lh-tight: 1.05;
+    --vm-lh-snug: 1.2;
+    --vm-lh-normal: 1.5;
+
+    --vm-track-wordmark: -0.055em;
+    --vm-track-display: -0.035em;
+    --vm-track-heading: -0.025em;
+    --vm-track-normal: -0.008em;
+    --vm-track-label: 0.14em;
+    --vm-track-tech: 0.06em;
+
+    /* ---- Spacing scale ----------------------------------------------------- */
+    --vm-space-1: 4px;
+    --vm-space-2: 8px;
+    --vm-space-3: 12px;
+    --vm-space-4: 16px;
+    --vm-space-5: 20px;
+    --vm-space-6: 24px;
+    --vm-space-7: 32px;
+    --vm-space-8: 40px;
+    --vm-space-9: 56px;
+    --vm-space-10: 72px;
+
+    /* Generous outer margin — the canvas should breathe. */
+    --vm-margin: clamp(22px, 2.6vw, 40px);
+
+    /* ---- Radii ------------------------------------------------------------- */
+    --vm-radius-strip: 13px;
+    --vm-radius-pill: 999px;
+    --vm-radius-surface: 18px;
+    --vm-radius-control: 10px;
+    --vm-radius-small: 7px;
+
+    /* ---- Motion ------------------------------------------------------------ */
+    --vm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --vm-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --vm-dur-select: 440ms;
+    --vm-dur-hover: 180ms;
+    --vm-dur-color: 380ms;
+    --vm-dur-quick: 110ms;
+
+    /* ---- Layout ------------------------------------------------------------ */
+    --vm-titlebar-h: 52px;
+    --vm-bottom-h: 84px;
+    --vm-strip-h: 52px;
+    --vm-strip-gap: 9px;
+
+    --vm-z-bg: 0;
+    --vm-z-content: 1;
+    --vm-z-ambient: 2;
+    --vm-z-overlay: 50;
+    --vm-z-tour: 60;
+    --vm-z-splash: 90;
+}
+
+/* ---------------------------------------------------------------------------
+   Light theme — the canonical Vomic identity: a warm, soft off-white canvas.
+   ------------------------------------------------------------------------ */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    --vm-canvas: #f7f6f2;
+    --vm-canvas-alt: #f3f2ed;
+    --vm-surface: #faf9f6;
+    --vm-surface-raised: #fffefb;
+
+    --vm-ink: #191917;
+    --vm-ink-2: #85837c;
+    --vm-ink-3: #aaa79e;
+
+    --vm-line: rgba(30, 30, 25, 0.07);
+    --vm-line-strong: rgba(30, 30, 25, 0.12);
+
+    --vm-strip: rgba(210, 207, 197, 0.42);
+    --vm-strip-hover: rgba(200, 197, 187, 0.6);
+    --vm-strip-ink: #232320;
+    --vm-strip-ink-2: #6f6d66;
+    --vm-strip-icon: rgba(35, 35, 32, 0.62);
+
+    --vm-rec: #e0433f;
+
+    --vm-shadow-lift: 0 1px 2px rgba(30, 30, 25, 0.03);
+
+    /* Fine-grain material texture — nearly imperceptible, adds physicality. */
+    --vm-grain-opacity: 0.028;
+    --vm-ambient-opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme — a premium studio-workstation feel. Never pure black.
+   ------------------------------------------------------------------------ */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --vm-canvas: #151513;
+    --vm-canvas-alt: #1b1b19;
+    --vm-surface: #1e1e1c;
+    --vm-surface-raised: #232320;
+
+    --vm-ink: #f5f4ef;
+    --vm-ink-2: #92928a;
+    --vm-ink-3: #6d6d66;
+
+    --vm-line: rgba(255, 255, 245, 0.08);
+    --vm-line-strong: rgba(255, 255, 245, 0.16);
+
+    --vm-strip: rgba(255, 255, 245, 0.07);
+    --vm-strip-hover: rgba(255, 255, 245, 0.12);
+    --vm-strip-ink: #f2f1ec;
+    --vm-strip-ink-2: #a3a39b;
+    --vm-strip-icon: rgba(245, 244, 239, 0.66);
+
+    --vm-rec: #f0554f;
+
+    --vm-shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+    --vm-grain-opacity: 0.05;
+    --vm-ambient-opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   Accent plumbing. --vm-accent-rgb is set at runtime by the theme controller
+   from the active effect's signature colour. --vm-accent-ink is computed
+   automatically for text placed on top of the accent.
+   ------------------------------------------------------------------------ */
+:root {
+    --vm-accent: #343432;
+    --vm-accent-rgb: 52 52 50;
+    --vm-accent-ink: #f7f6f2;
+    --vm-accent-soft: rgb(var(--vm-accent-rgb) / 0.14);
+    --vm-accent-softer: rgb(var(--vm-accent-rgb) / 0.07);
+    --vm-accent-line: rgb(var(--vm-accent-rgb) / 0.32);
+
+    /* Fine-grain material texture. An inline fractal-noise SVG used as a
+       repeating background so the canvas reads as a physical surface rather
+       than a flat digital fill. The grain layers in global.css consume this. */
+    --vm-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reduced-motion respects the OS preference and the in-app override. */
+:root[data-reduced-motion="true"] {
+    --vm-dur-select: 1ms;
+    --vm-dur-hover: 1ms;
+    --vm-dur-color: 1ms;
+    --vm-dur-quick: 1ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-reduced-motion="false"]) {
+        --vm-dur-select: 1ms;
+        --vm-dur-hover: 1ms;
+        --vm-dur-color: 1ms;
+        --vm-dur-quick: 1ms;
+    }
+}

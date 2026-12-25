@@ -1,0 +1,73 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "Vomic",
+    "version": "2.0.0",
+    "identifier": "com.vomic.app",
+    "build": {
+        "frontendDist": "../dist",
+        "devUrl": "http://localhost:1420",
+        "beforeDevCommand": "npm run dev",
+        "beforeBuildCommand": "npm run build"
+    },
+    "app": {
+        "windows": [
+            {
+                "label": "main",
+                "title": "Vomic",
+                "width": 1280,
+                "height": 800,
+                "minWidth": 960,
+                "minHeight": 640,
+                "decorations": false,
+                "transparent": false,
+                "resizable": true,
+                "center": true,
+                "visible": true
+            }
+        ],
+        "security": {
+            "csp": "default-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost http://localhost:1420; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420; media-src 'self' asset: http://asset.localhost blob:; script-src 'self'"
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": [
+            "nsis"
+        ],
+        "category": "Music",
+        "shortDescription": "Microphone & voice effects",
+        "longDescription": "Vomic — a premium microphone and voice-effects studio.",
+        "icon": [
+            "icons/32x32.png",
+            "icons/128x128.png",
+            "icons/128x128@2x.png",
+            "icons/icon.icns",
+            "icons/icon.ico"
+        ],
+        "resources": {
+            "../python/rvc_service.py": "python/rvc_service.py",
+            "../python/requirements.lock": "python/requirements.lock",
+            "../python/vomic_rvc/*.py": "python/vomic_rvc/",
+            "../python/vomic_rvc/_vendor/*.py": "python/vomic_rvc/_vendor/",
+            "../python/vomic_rvc/assets/*": "python/vomic_rvc/assets/"
+        },
+        "windows": {
+            "webviewInstallMode": {
+                "type": "embedBootstrapper",
+                "silent": true
+            },
+            "nsis": {
+                "installMode": "currentUser",
+                "languages": [
+                    "English",
+                    "Turkish"
+                ]
+            }
+        }
+    },
+    "plugins": {
+        "shell": {
+            "open": false
+        }
+    }
+}

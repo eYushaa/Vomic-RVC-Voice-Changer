@@ -1,0 +1,22 @@
+# The voice service, installed by hand (the app's "Set up AI Voice" button does
+# the same with the exact versions of requirements.lock).
+#
+# Install PyTorch first, from https://pytorch.org for the graphics card:
+#   uv venv --python 3.12 python/.venv
+#   uv pip install --python python/.venv torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install --python python/.venv -r python/requirements.txt
+#   uv pip install --python python/.venv --no-deps torchfcpe==0.0.4
+#
+# Vomic finds python/.venv by itself.
+torch>=2.6            # torch.load is safe by default from here on
+numpy>=1.26
+scipy>=1.13
+safetensors           # .safetensors voices
+
+# --- optional pitch methods: uncomment to offer them in the app -------------
+# pyworld             # harvest
+# torchcrepe          # crepe
+
+# --- tests and scripts/convert_file.py --------------------------------------
+pytest
+soundfile
