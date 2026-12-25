@@ -39,7 +39,7 @@
 
 ## ⚡ مقارنة بين Vomic وw-okada
 
-[w-okada/voice-changer](https://github.com/w-okada/voice-changer) برنامج معروف مفتوح المصدر لتغيير الصوت في الوقت الفعلي. شغّلنا البرنامجين على الحاسوب نفسه المزوّد ببطاقة RTX 3060 وبنماذج الصوت نفسها.
+‏[w-okada/voice-changer](https://github.com/w-okada/voice-changer) برنامج معروف مفتوح المصدر لتغيير الصوت في الوقت الفعلي. شغّلنا البرنامجين على الحاسوب نفسه المزوّد ببطاقة RTX 3060 وبنماذج الصوت نفسها.
 
 **باختصار:** على هذه البطاقة يتأخر Vomic أقل وصوته المباشر أنقى. أما w-okada فيعمل على عتاد أكثر بكثير، وحجم تنزيله أصغر بكثير.
 
@@ -172,6 +172,6 @@
 
 ## 📄 الرخصة
 
-[MIT](../../LICENSE). مرشّح الضوضاء مبني على [DPDFNet](https://github.com/ceva-ip/DPDFNet) (Apache 2.0).
+‏[MIT](../../LICENSE). مرشّح الضوضاء مبني على [DPDFNet](https://github.com/ceva-ip/DPDFNet) (Apache 2.0).
 
 </div>
