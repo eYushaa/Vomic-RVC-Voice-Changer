@@ -41,7 +41,10 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 </tr>
 </table>
 
-## 📊 بنچمارک واقعی
+<details open>
+<summary><h2>📊 بنچمارک واقعی</h2></summary>
+
+برای تجربه‌ای راحت‌تر، از [صفحهٔ ما](https://vomic-rvc.github.io/#benchmark) دیدن کنید.
 
 برنامه‌های Vomic و [w-okada v3](https://github.com/w-okada/voice-changer) همان ۲۰ ضبط را روی همان RTX 3060 تبدیل کردند: ده زبان، در هر کدام یک صدای مرد و یک صدای زن، هر کدام ۱۵ ثانیه و با سرعت گفتار.
 
@@ -60,28 +63,106 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ### 🔊 گوش کنید
 
-| | جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
-| :-- | :-- | :-: | :-: | :-: |
-| **English** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/en_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/en_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_f_o80.mp3) |
-| **Türkçe** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/tr_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/tr_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_f_o80.mp3) |
-| **Deutsch** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/de_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/de_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_f_o80.mp3) |
-| **Français** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/fr_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/fr_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_f_o80.mp3) |
-| **Русский** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/ru_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/ru_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_f_o80.mp3) |
-| **中文** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/zh_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/zh_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_f_o80.mp3) |
-| **Español** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/es_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/es_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_f_o80.mp3) |
-| **עברית** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/he_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/he_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_f_o80.mp3) |
-| **فارسی** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/fa_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/fa_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_f_o80.mp3) |
-| **العربية** | مرد ← زن | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
-|  | زن ← مرد | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+<details open>
+<summary><b>‏English</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/en_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/en_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/en_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/en_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/en_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/en_f_o80.mp3) |
+
+</details>
+
+<details open>
+<summary><b>‏Türkçe</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/tr_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/tr_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/tr_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/tr_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/tr_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/tr_f_o80.mp3) |
+
+</details>
+
+<details open>
+<summary><b>‏Deutsch</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/de_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/de_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/de_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/de_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/de_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/de_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>‏Français</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/fr_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/fr_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fr_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fr_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fr_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fr_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>‏Русский</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/ru_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/ru_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ru_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ru_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ru_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ru_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>中文</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/zh_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/zh_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/zh_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/zh_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/zh_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/zh_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>‏Español</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/es_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/es_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/es_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/es_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/es_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/es_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>עברית</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/he_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/he_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/he_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/he_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/he_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/he_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>فارسی</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/fa_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/fa_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/fa_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/fa_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/fa_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/fa_f_o80.mp3) |
+
+</details>
+
+<details>
+<summary><b>العربية</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
+
 
 هر عدد طول قطعه به میلی‌ثانیه است و صدا را باز می‌کند. Vomic با FP16 کار کرد. w-okada روی این کارت فقط با FP32 کار می‌کند. متن‌ها را Fish Audio S3 خواند.
 
@@ -96,6 +177,8 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 **هوش مصنوعی شنونده:** Gemini 4 Neon، سطح تفکر: بالا (high)
 
 **تاریخ آزمایش:** ۲۶ دسامبر ۲۰۲۶
+
+</details>
 
 ## ⚡ مقایسهٔ Vomic و w-okada
 
