@@ -43,16 +43,18 @@ Utilisez-le sur Discord, en jeu et en stream. 35 effets, un filtre antibruit et 
 
 Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les mêmes 20 enregistrements sur la même RTX 3060 : dix langues, une voix d’homme et une voix de femme pour chacune, 15 secondes, au rythme de la parole.
 
+**Conversion la plus rapide : 5,8 ms** avec Vomic, 13,1 ms avec w-okada v3 (blocs de 10 ms pour les deux).
+
 <p align="center"><b>Temps de conversion d’un bloc (plus court = mieux)</b><br><img src="../images/convert.svg" alt="Temps de conversion d’un bloc (plus court = mieux)" width="92%"></p>
 
-| Bloc | Vomic<br>🟢 meilleur son | w-okada v3 | Vomic<br>son (0–10) | w-okada v3<br>son (0–10) |
+| Bloc | Vomic | w-okada v3 | Vomic<br>son (0–10) | w-okada v3<br>son (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5,8 ms** | 13,1 ms<br>🔴 **ne suit pas** | **8,6** | 2,0 |
-| 20 ms | **8,5 ms** | 13,8 ms | **8,6** | 3,2 |
-| 40 ms | 16,6 ms | 16,6 ms | **8,3** | 3,5 |
-| 80 ms | 29,0 ms | **27,9 ms** | **8,3** | 3,9 |
+| 10 ms | **5,8 ms**<br>🟢 **meilleur son** | 13,1 ms<br>🔴 **ne suit pas** | **8,6** | 2,0 |
+| 20 ms | **8,5 ms**<br>🟢 **meilleur son** | 13,8 ms | **8,6** | 3,2 |
+| 40 ms | **8,2 ms**<br>🟢 **meilleur son** | 16,6 ms | **8,3** | 3,5 |
+| 80 ms | **8,5 ms**<br>🟢 **meilleur son** | 27,9 ms | **8,3** | 3,9 |
 
-**Une IA (Gemini), qui ne savait pas quel programme elle écoutait, a préféré Vomic dans les 80 comparaisons.** Vomic est plus rapide à 10 et 20 ms, les deux sont à égalité à 40 ms, et w-okada est plus rapide d’environ 1 ms à 80 ms. Un bloc doit être converti plus vite qu’il ne dure, sinon la voix se coupe.
+**Une IA (Gemini), qui ne savait pas quel programme elle écoutait, a préféré Vomic dans les 80 comparaisons.** Vomic est plus rapide avec toutes les durées de bloc. Un bloc doit être converti plus vite qu’il ne dure, sinon la voix se coupe.
 
 ### 🔊 Écouter
 

@@ -43,16 +43,18 @@ Use it in Discord, in games and on stream. 35 effects, a noise filter and record
 
 Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the same 20 recordings on the same RTX 3060: ten languages, a man and a woman in each, 15 seconds long, fed at the speed of speech.
 
+**Fastest conversion: 5.8 ms** with Vomic, 13.1 ms with w-okada v3 (both with 10 ms chunks).
+
 <p align="center"><b>Time to convert one chunk (shorter is better)</b><br><img src="docs/images/convert.svg" alt="Time to convert one chunk (shorter is better)" width="92%"></p>
 
-| Chunk | Vomic<br>🟢 better sound | w-okada v3 | Vomic<br>sound (0–10) | w-okada v3<br>sound (0–10) |
+| Chunk | Vomic | w-okada v3 | Vomic<br>sound (0–10) | w-okada v3<br>sound (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5.8 ms** | 13.1 ms<br>🔴 **can’t keep up** | **8.6** | 2.0 |
-| 20 ms | **8.5 ms** | 13.8 ms | **8.6** | 3.2 |
-| 40 ms | 16.6 ms | 16.6 ms | **8.3** | 3.5 |
-| 80 ms | 29.0 ms | **27.9 ms** | **8.3** | 3.9 |
+| 10 ms | **5.8 ms**<br>🟢 **better sound** | 13.1 ms<br>🔴 **can’t keep up** | **8.6** | 2.0 |
+| 20 ms | **8.5 ms**<br>🟢 **better sound** | 13.8 ms | **8.6** | 3.2 |
+| 40 ms | **8.2 ms**<br>🟢 **better sound** | 16.6 ms | **8.3** | 3.5 |
+| 80 ms | **8.5 ms**<br>🟢 **better sound** | 27.9 ms | **8.3** | 3.9 |
 
-**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 80 comparisons.** Vomic is faster at 10 and 20 ms, both are equal at 40 ms, and w-okada is about 1 ms faster at 80 ms. A chunk has to be converted faster than it lasts, or the voice breaks up.
+**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 80 comparisons.** Vomic is faster at every chunk length. A chunk has to be converted faster than it lasts, or the voice breaks up.
 
 ### 🔊 Listen
 

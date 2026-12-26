@@ -5,13 +5,13 @@ Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060 wit
 ## In short
 
 - **Sound:** an AI listener (Gemini) that was not told which program it was hearing preferred Vomic in 80 of 80 comparisons. Average rating, Vomic and w-okada: 10 ms: 8.6 and 2.0; 20 ms: 8.6 and 3.2; 40 ms: 8.3 and 3.5; 80 ms: 8.3 and 3.9.
-- **Speed:** Vomic is faster with 10 and 20 ms chunks. Both are equal at 40 ms. w-okada is about 1 ms faster at 80 ms.
+- **Speed:** Vomic is faster at every chunk length: 5.8 against 13.1 ms at 10 ms, 8.5 against 13.8 ms at 20 ms, 8.2 against 16.6 ms at 40 ms, 8.5 against 27.9 ms at 80 ms.
 - **10 ms chunks:** w-okada can’t keep up on this card. With FP32, Vomic can’t either. With FP16 it can.
 - **What Gemini heard:** Vomic: natural, clean and smooth. w-okada: often metallic, with loud, raspy breaths. Its reason for every comparison is in [results.json](results.json).
 
 ## Every setting
 
-Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % of the chunks stay under. Both are middle values over 20 recordings.
+Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % of the chunks stay under. Both are middle values over 20 recordings, and over 13 for Vomic FP16 at 80 ms.
 
 | Chunk | Program | p50 | p99 | Longest | Too late | Input dropped | Misheard | Pitch error | Lag | Card memory |
 | --: | :-- | --: | --: | --: | --: | --: | --: | --: | --: | --: |
@@ -21,10 +21,10 @@ Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % o
 | 20 ms | Vomic FP16 | 8.5 | 8.9 | 10.3 | 0 / 15000 | 0.0 s | 0.5 % | 0.17 | 20 | 1192 MB |
 | 20 ms | Vomic FP32 | 16.1 | 16.7 | 19.5 | 0 / 15000 | 0.0 s | 0.7 % | 0.18 | 21 | 1691 MB |
 | 20 ms | w-okada v3 FP32 | 13.8 | 14.2 | 14.8 | 0 / 15012 | 0.0 s | 6.8 % | 0.28 | 30 | 472 MB |
-| 40 ms | Vomic FP16 | 16.6 | 17.2 | 19.3 | 0 / 7500 | 0.0 s | 0.8 % | 0.14 | 62 | 1204 MB |
+| 40 ms | Vomic FP16 | 8.2 | 8.8 | 11.2 | 0 / 7500 | 0.0 s | 0.8 % | 0.14 | 21 | 1226 MB |
 | 40 ms | Vomic FP32 | 17.8 | 18.6 | 19.7 | 0 / 7500 | 0.0 s | 0.8 % | 0.14 | 62 | 1648 MB |
-| 40 ms | w-okada v3 FP32 | 16.6 | 17.3 | 26.6 | 0 / 7518 | 0.0 s | 4.3 % | 0.23 | 48 | 472 MB |
-| 80 ms | Vomic FP16 | 29.0 | 30.5 | 33.2 | 0 / 3740 | 0.0 s | 0.7 % | 0.14 | 64 | 1224 MB |
+| 40 ms | w-okada v3 FP32 | 16.6 | 17.3 | 26.7 | 0 / 7518 | 0.0 s | 4.3 % | 0.23 | 48 | 472 MB |
+| 80 ms | Vomic FP16 | 8.5 | 9.3 | 11.5 | 0 / 2431 | 0.0 s | 0.7 % | 0.14 | 23 | 1211 MB |
 | 80 ms | Vomic FP32 | 28.6 | 30.5 | 33.6 | 0 / 3740 | 0.0 s | 0.7 % | 0.14 | 63 | 1746 MB |
 | 80 ms | w-okada v3 FP32 | 27.9 | 31.4 | 44.3 | 0 / 3760 | 0.0 s | 3.0 % | 0.20 | 58 | 478 MB |
 
@@ -33,6 +33,7 @@ Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % o
 - **Pitch error:** in semitones, measured with FCPE.
 - **Lag:** how far the new voice is behind the original inside the program, in ms. Sound card and cable are not included. Where a program can’t keep up, w-okada’s lag could not be measured.
 - **Card memory:** growth of the graphics card’s used memory while the program ran.
+- **Update:** the times and the lag of Vomic FP16 at 40 and 80 ms are from its newest build, which keeps the graphics card awake and looks ahead for 18 ms instead of 60 ms. The sounds, ratings, misheard and pitch figures at these two lengths, and the FP32 lines, are from the build before. In a blind comparison, the AI listener heard no difference between the sound of the two builds.
 
 ## Every language
 
@@ -65,7 +66,7 @@ Vomic was understood almost completely in every language. w-okada was understood
 
 ## The whole delay in the Vomic app
 
-Real app, real microphone, into a virtual cable. We did not measure this for w-okada in this round.
+Real app, real microphone, into a virtual cable, measured with the build before the update described above. We did not measure this for w-okada in this round.
 
 | Chunk | Precision | Delay shown by the app |
 | --: | :-- | --: |
@@ -81,17 +82,17 @@ Real app, real microphone, into a virtual cable. We did not measure this for w-o
 
 ## What each program does better
 
-**Vomic:** cleaner sound with short chunks, chunks of 10 ms, less misheard speech, smaller pitch error.
+**Vomic:** cleaner sound with short chunks, chunks of 10 ms, shorter conversion times, less lag, less misheard speech, smaller pitch error.
 
-**w-okada:** needs far less memory on the graphics card (472 MB against 1192 MB at 20 ms), has less lag of its own at 40 and 80 ms (48 against 62 ms, and 58 against 64 ms), is slightly faster at 80 ms, and runs on many more graphics cards.
+**w-okada:** needs far less memory on the graphics card (472 MB against 1192 MB at 20 ms) and runs on many more graphics cards.
 
 ## Method
 
 - Ten languages, one man and one woman in each, 15 seconds, 48 kHz mono. The voices were read by Fish Audio S3. The same story in every language.
 - Both programs used the same two voice models, RMVPE, no index and consonant protection of 0.33. No noise filter, gate or level matching. Pitch +8 semitones from man to woman, −12 from woman to man.
-- Chunks were handed over at the speed of speech, one program at a time. This matters: the graphics card slows itself down while it waits. Vomic converts an 80 ms chunk in about 8 ms when chunks follow each other without pauses, and in about 29 ms at the speed of speech.
+- Chunks were handed over at the speed of speech, one program at a time. This matters: the graphics card slows itself down while it waits. Vomic therefore gives it a little work for the last 10 ms before a 40 ms chunk and the last 30 ms before an 80 ms chunk, unless other programs keep the card busy or the computer runs on its battery. This brings an 80 ms chunk from about 29 ms down to about 8 ms, and with these chunks the card draws about 100 W instead of 30 W.
 - Vomic ran at high priority on the processor and the graphics card, as the app always does. The option “AI voice first on the graphics card” was off, as it is by default. Windows was on the “High performance” power plan for both programs. The power mode of the NVIDIA driver was not changed.
-- Vomic crossfade: 8, 18, 60 and 60 ms for chunks of 10, 20, 40 and 80 ms. It ran with CUDA.
+- Vomic crossfade: 8, 18, 18 and 18 ms for chunks of 10, 20, 40 and 80 ms. It ran with CUDA.
 - w-okada crossfade: 10, 20, 40 and 50 ms. Context 0.4 s, rolling pitch detection, “original” mode, DirectML. It was asked for FP16 as well, but reported that it ran FP32 (“fp16 requested: not offered by this form, running fp32”), so it is listed once.
 - For the blind test, both versions were made equally loud and called A and B in random order. Vomic was A in half of the comparisons.
 

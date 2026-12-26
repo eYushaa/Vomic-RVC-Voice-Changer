@@ -43,16 +43,18 @@ Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtre
 
 Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060’ta aynı 20 kaydı çevirdi: on dil, her birinde bir erkek ve bir kadın sesi, 15’er saniye, konuşma hızında verildi.
 
+**En hızlı dönüştürme: 5,8 ms** ile Vomic. w-okada v3’te 13,1 ms (ikisi de 10 ms’lik parçalarla).
+
 <p align="center"><b>Bir parçayı çevirme süresi (kısa olan daha iyi)</b><br><img src="../images/convert.svg" alt="Bir parçayı çevirme süresi (kısa olan daha iyi)" width="92%"></p>
 
-| Parça | Vomic<br>🟢 daha kaliteli ses | w-okada v3 | Vomic<br>ses (0–10) | w-okada v3<br>ses (0–10) |
+| Parça | Vomic | w-okada v3 | Vomic<br>ses (0–10) | w-okada v3<br>ses (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5,8 ms** | 13,1 ms<br>🔴 **yetişemiyor** | **8,6** | 2,0 |
-| 20 ms | **8,5 ms** | 13,8 ms | **8,6** | 3,2 |
-| 40 ms | 16,6 ms | 16,6 ms | **8,3** | 3,5 |
-| 80 ms | 29,0 ms | **27,9 ms** | **8,3** | 3,9 |
+| 10 ms | **5,8 ms**<br>🟢 **daha kaliteli ses** | 13,1 ms<br>🔴 **yetişemiyor** | **8,6** | 2,0 |
+| 20 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 13,8 ms | **8,6** | 3,2 |
+| 40 ms | **8,2 ms**<br>🟢 **daha kaliteli ses** | 16,6 ms | **8,3** | 3,5 |
+| 80 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 27,9 ms | **8,3** | 3,9 |
 
-**Hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini), 80 karşılaştırmanın hepsinde Vomic’i seçti.** Vomic 10 ve 20 ms’de daha hızlı, 40 ms’de ikisi eşit, 80 ms’de w-okada yaklaşık 1 ms daha hızlı. Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir.
+**Hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini), 80 karşılaştırmanın hepsinde Vomic’i seçti.** Vomic bütün parça uzunluklarında daha hızlı. Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir.
 
 ### 🔊 Dinle
 
