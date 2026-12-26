@@ -12,6 +12,10 @@ Bug fixes and an easier way to add AI voices.
 
 - **Add voice** opens a window where you choose the model, index, name and icon. **Edit** changes the index, name and icon later.
 
+### Removed
+
+- The **Anonymous usage data** switch. It never did anything: Vomic does not send usage data.
+
 ### Coming soon
 
 Options that had no effect yet are now locked: DirectML, FLAC, MP3 and OGG recording, lossy quality, sample rate and buffer size.

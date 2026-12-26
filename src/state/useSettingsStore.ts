@@ -89,9 +89,6 @@ export interface AppSettings {
         recordProcessed: boolean;
     };
     shortcuts: ShortcutBinding[];
-    privacy: {
-        dataCollection: boolean;
-    };
     /** Local server for other programs. */
     server: {
         enabled: boolean;
@@ -165,9 +162,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
         recordProcessed: true,
     },
     shortcuts: DEFAULT_SHORTCUTS,
-    privacy: {
-        dataCollection: false,
-    },
     server: { enabled: false, port: 7755, key: "" },
 };
 

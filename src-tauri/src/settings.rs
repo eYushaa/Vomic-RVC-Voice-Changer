@@ -169,12 +169,6 @@ impl Default for RecordingSettings {
     }
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PrivacySettings {
-    pub data_collection: bool,
-}
-
 /// The local server for other programs (see `api.rs`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -199,7 +193,6 @@ pub struct Settings {
     pub ai: AiSettings,
     pub recording: RecordingSettings,
     pub shortcuts: Vec<ShortcutBinding>,
-    pub privacy: PrivacySettings,
     #[serde(default)]
     pub server: ServerSettings,
 }
@@ -212,7 +205,6 @@ impl Default for Settings {
             ai: AiSettings::default(),
             recording: RecordingSettings::default(),
             shortcuts: default_audio_shortcuts(),
-            privacy: PrivacySettings::default(),
             server: ServerSettings::default(),
         }
     }
@@ -356,4 +348,26 @@ pub fn inference_device_supported(dev: InferenceDevice) -> bool {
 #[allow(dead_code)]
 pub fn precision_is_valid(p: Precision) -> bool {
     matches!(p, Precision::Fp16 | Precision::Fp32)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Older files still name a choice that is gone.
+    #[test]
+    fn an_older_settings_file_is_still_read() {
+        let dir = std::env::temp_dir().join(format!("vomic-test-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut old = serde_json::to_value(Settings::default()).unwrap();
+        old["privacy"] = serde_json::json!({ "dataCollection": true });
+        old["ai"]["rvc"]["transpose"] = 7.into();
+        std::fs::write(dir.join("settings.json"), old.to_string()).unwrap();
+
+        let store = SettingsStore::load(&dir).unwrap();
+        assert_eq!(store.snapshot().ai.rvc.transpose, 7.0);
+        store.mutate(|_| {}).unwrap();
+        assert!(!std::fs::read_to_string(dir.join("settings.json")).unwrap().contains("dataCollection"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

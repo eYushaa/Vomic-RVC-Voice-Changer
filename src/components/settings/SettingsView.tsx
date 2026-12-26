@@ -632,20 +632,12 @@ function ShortcutsTab() {
 /* --------------------------------------------------------------- privacy */
 
 function PrivacyTab() {
-    const settings = useSettingsStore((s) => s.settings);
-    const patch = useSettingsStore((s) => s.patch);
     const reset = useSettingsStore((s) => s.reset);
     const pushToast = useAppStore((s) => s.pushToast);
     const [confirmClear, setConfirmClear] = useState(false);
 
     return (
         <Panel title="Privacy" description="Data and microphone transparency.">
-            <Toggle
-                label="Anonymous usage data"
-                description="Share non-identifying diagnostics. Off by default."
-                checked={settings.privacy.dataCollection}
-                onChange={(v) => patch({ privacy: { dataCollection: v } })}
-            />
             <Field label="Clear microphone status" hint="Resets any cached device permission state.">
                 <button
                     className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-3 py-1.5 text-ink-2 no-drag"
