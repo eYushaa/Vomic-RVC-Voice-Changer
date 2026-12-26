@@ -89,6 +89,8 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **بطاقة الاختبار:** NVIDIA GeForce RTX 3060، الإصدار المزوّد بذاكرة VRAM سعتها 12 GB.
 
+**الإصدار المُختبَر:** w-okada v3.0.3، وهو أحدث إصدار في يوم الاختبار (26 ديسمبر 2026).
+
 ## ⚡ مقارنة بين Vomic وw-okada
 
 ‏[w-okada/voice-changer](https://github.com/w-okada/voice-changer) برنامج معروف مفتوح المصدر لتغيير الصوت في الوقت الفعلي. شغّلنا البرنامجين على الحاسوب نفسه المزوّد ببطاقة RTX 3060 وبنماذج الصوت نفسها.

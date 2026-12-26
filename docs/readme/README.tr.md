@@ -87,6 +87,8 @@ Her sayı ms olarak parça uzunluğudur ve sesi açar. Vomic FP16 ile çalışt�
 
 **Test kartı:** NVIDIA GeForce RTX 3060, 12 GB VRAM’li sürüm.
 
+**Test edilen sürüm:** w-okada, test günündeki (26 Aralık 2026) en son sürümü olan v3.0.3 ile test edilmiştir.
+
 ## ⚡ Vomic ve w-okada
 
 [w-okada/voice-changer](https://github.com/w-okada/voice-changer), açık kaynaklı, tanınmış bir gerçek zamanlı ses değiştiricidir. İki programı RTX 3060’lı aynı bilgisayarda, aynı ses modelleriyle çalıştırdık.

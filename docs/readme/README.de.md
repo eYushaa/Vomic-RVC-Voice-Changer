@@ -87,6 +87,8 @@ Jede Zahl ist eine Blocklänge in ms und öffnet die Aufnahme. Vomic lief mit FP
 
 **Testkarte:** NVIDIA GeForce RTX 3060 in der Version mit 12 GB VRAM.
 
+**Getestete Version:** w-okada v3.0.3, die neueste Version am Tag des Tests (26. Dezember 2026).
+
 ## ⚡ Vomic und w-okada
 
 [w-okada/voice-changer](https://github.com/w-okada/voice-changer) ist ein bekannter quelloffener Echtzeit-Stimmverzerrer. Wir haben beide Programme auf demselben Computer mit einer RTX 3060 und mit denselben Stimmmodellen getestet.

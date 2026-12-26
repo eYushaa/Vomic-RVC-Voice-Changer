@@ -1,6 +1,6 @@
 # Benchmark: Vomic 2.0.0 and w-okada v3.0.3
 
-Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060 with 12 GB of VRAM, Ryzen 5 5600X, Windows 11. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
+Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060 with 12 GB of VRAM, Ryzen 5 5600X, Windows 11. w-okada v3.0.3 was its newest version on that day. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
 
 ## In short
 

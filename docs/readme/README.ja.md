@@ -87,6 +87,8 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 
 **テストに使ったカード：** NVIDIA GeForce RTX 3060、VRAM 12 GB 版。
 
+**テストしたバージョン：** w-okada v3.0.3（テスト当日の 2026 年 12 月 26 日時点の最新版）。
+
 ## ⚡ Vomic と w-okada
 
 [w-okada/voice-changer](https://github.com/w-okada/voice-changer) は、よく知られたオープンソースのリアルタイムボイスチェンジャーです。RTX 3060 を載せた同じパソコンで、同じ音声モデルを使って両方を動かしました。

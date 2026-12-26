@@ -87,6 +87,8 @@ Each number is a chunk length in ms and opens the sound. Vomic ran FP16. w-okada
 
 **Test card:** NVIDIA GeForce RTX 3060, the version with 12 GB of VRAM.
 
+**Tested version:** w-okada v3.0.3, its newest version on the day of the test (26 December 2026).
+
 ## ⚡ Vomic and w-okada
 
 [w-okada/voice-changer](https://github.com/w-okada/voice-changer) is a well-known open-source real-time voice changer. We ran both programs on the same computer with an RTX 3060, using the same voice models.
