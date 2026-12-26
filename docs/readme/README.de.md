@@ -62,6 +62,8 @@ Vomic und [w-okada v3](https://github.com/w-okada/voice-changer) haben auf derse
 <details>
 <summary><h3>🔊 Anhören</h3></summary>
 
+Jede Zahl ist eine Blocklänge in ms und öffnet die Aufnahme.
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic und [w-okada v3](https://github.com/w-okada/voice-changer) haben auf derse
 
 </details>
 
-
-Jede Zahl ist eine Blocklänge in ms und öffnet die Aufnahme. Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat Fish Audio S3 gesprochen.
+Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat Fish Audio S3 gesprochen.
 
 [Alle Zahlen, die Methode und die Tondateien (Englisch)](../benchmark/README.md)
 

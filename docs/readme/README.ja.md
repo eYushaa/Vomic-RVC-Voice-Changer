@@ -62,6 +62,8 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 <details>
 <summary><h3>🔊 聴く</h3></summary>
 
+数字はチャンクの長さ（ミリ秒）で、クリックすると音声が開きます。
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 
 </details>
 
-
-数字はチャンクの長さ（ミリ秒）で、クリックすると音声が開きます。Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 でのみ動きます。文章は Fish Audio S3 が読み上げました。
+Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 でのみ動きます。文章は Fish Audio S3 が読み上げました。
 
 [すべての数値、測定方法、音声ファイル（英語）](../benchmark/README.md)
 

@@ -64,6 +64,8 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <details>
 <summary><h3>🔊 استمع</h3></summary>
 
+كل رقم هو طول المقطع بالمللي ثانية ويفتح الصوت.
+
 <details open>
 <summary><b>‏English</b></summary>
 
@@ -166,8 +168,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 </details>
 
-
-كل رقم هو طول المقطع بالمللي ثانية ويفتح الصوت. عمل Vomic بدقة FP16. لا يعمل w-okada على هذه البطاقة إلا بدقة FP32. قرأ النصوص Fish Audio S3.
+عمل Vomic بدقة FP16. لا يعمل w-okada على هذه البطاقة إلا بدقة FP32. قرأ النصوص Fish Audio S3.
 
 [كل الأرقام والطريقة وملفات الصوت (بالإنجليزية)](../benchmark/README.md)
 

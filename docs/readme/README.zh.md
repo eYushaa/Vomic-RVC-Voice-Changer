@@ -62,6 +62,8 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 <details>
 <summary><h3>🔊 试听</h3></summary>
 
+每个数字是以毫秒为单位的分块长度，点击即可打开声音。
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 
 </details>
 
-
-每个数字是以毫秒为单位的分块长度，点击即可打开声音。Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 Fish Audio S3 朗读。
+Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 Fish Audio S3 朗读。
 
 [全部数据、方法和音频文件（英文）](../benchmark/README.md)
 

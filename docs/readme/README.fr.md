@@ -62,6 +62,8 @@ Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les
 <details>
 <summary><h3>🔊 Écouter</h3></summary>
 
+Chaque nombre est une durée de bloc en ms et ouvre le son.
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les
 
 </details>
 
-
-Chaque nombre est une durée de bloc en ms et ouvre le son. Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les textes ont été lus par Fish Audio S3.
+Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les textes ont été lus par Fish Audio S3.
 
 [Tous les chiffres, la méthode et les fichiers audio (en anglais)](../benchmark/README.md)
 

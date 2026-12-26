@@ -62,6 +62,8 @@ Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060�
 <details>
 <summary><h3>🔊 Dinle</h3></summary>
 
+Her sayı ms olarak parça uzunluğudur ve sesi açar.
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060�
 
 </details>
 
-
-Her sayı ms olarak parça uzunluğudur ve sesi açar. Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinleri Fish Audio S3 okudu.
+Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinleri Fish Audio S3 okudu.
 
 [Bütün sayılar, yöntem ve ses dosyaları (İngilizce)](../benchmark/README.md)
 

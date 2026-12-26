@@ -62,6 +62,8 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 <details>
 <summary><h3>🔊 Послушать</h3></summary>
 
+Каждое число — длина блока в мс, по нему открывается звук.
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 
 </details>
 
-
-Каждое число — длина блока в мс, по нему открывается звук. Vomic работал в FP16. w-okada на этой карте работает только в FP32. Тексты прочитал Fish Audio S3.
+Vomic работал в FP16. w-okada на этой карте работает только в FP32. Тексты прочитал Fish Audio S3.
 
 [Все числа, метод и звуковые файлы (на английском)](../benchmark/README.md)
 

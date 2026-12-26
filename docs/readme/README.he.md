@@ -64,6 +64,8 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <details>
 <summary><h3>🔊 להאזנה</h3></summary>
 
+כל מספר הוא אורך מקטע באלפיות שנייה ופותח את ההקלטה.
+
 <details open>
 <summary><b>‏English</b></summary>
 
@@ -166,8 +168,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 </details>
 
-
-כל מספר הוא אורך מקטע באלפיות שנייה ופותח את ההקלטה. Vomic פעל ב‑FP16. w-okada פועל בכרטיס הזה רק ב‑FP32. את הטקסטים הקריא Fish Audio S3.
+‏Vomic פעל ב‑FP16. w-okada פועל בכרטיס הזה רק ב‑FP32. את הטקסטים הקריא Fish Audio S3.
 
 [כל המספרים, השיטה וקובצי הקול (באנגלית)](../benchmark/README.md)
 

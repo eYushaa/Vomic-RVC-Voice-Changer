@@ -64,6 +64,8 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <details>
 <summary><h3>🔊 گوش کنید</h3></summary>
 
+هر عدد طول قطعه به میلی‌ثانیه است و صدا را باز می‌کند.
+
 <details open>
 <summary><b>‏English</b></summary>
 
@@ -166,8 +168,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 </details>
 
-
-هر عدد طول قطعه به میلی‌ثانیه است و صدا را باز می‌کند. Vomic با FP16 کار کرد. w-okada روی این کارت فقط با FP32 کار می‌کند. متن‌ها را Fish Audio S3 خواند.
+‏Vomic با FP16 کار کرد. w-okada روی این کارت فقط با FP32 کار می‌کند. متن‌ها را Fish Audio S3 خواند.
 
 [همهٔ اعداد، روش و فایل‌های صدا (به انگلیسی)](../benchmark/README.md)
 

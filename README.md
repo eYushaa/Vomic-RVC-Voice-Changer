@@ -62,6 +62,8 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 <details>
 <summary><h3>🔊 Listen</h3></summary>
 
+Each number is a chunk length in ms and opens the sound.
+
 <details open>
 <summary><b>English</b></summary>
 
@@ -164,8 +166,7 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 
 </details>
 
-
-Each number is a chunk length in ms and opens the sound. Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fish Audio S3.
+Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fish Audio S3.
 
 [All numbers, the method and the sound files](docs/benchmark/README.md)
 
