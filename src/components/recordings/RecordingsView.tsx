@@ -269,7 +269,7 @@ function Waveform({ peaks, accent, playing }: { peaks: number[]; accent: string;
 }
 
 function ExportDialog({ recording, onClose }: { recording: RecordingMeta; onClose: () => void }) {
-    const [format, setFormat] = useState<RecordingMeta["format"]>(recording.format);
+    const [format, setFormat] = useState<RecordingMeta["format"]>("wav");
     const [bitDepth, setBitDepth] = useState(recording.bitDepth);
     const [sampleRate, setSampleRate] = useState(recording.sampleRate);
     const pushToast = useAppStore((s) => s.pushToast);
@@ -333,16 +333,15 @@ function ExportDialog({ recording, onClose }: { recording: RecordingMeta; onClos
                     onChange={(v) => setFormat(v)}
                     options={[
                         { value: "wav", label: "WAV" },
-                        { value: "flac", label: "FLAC" },
-                        { value: "mp3", label: "MP3" },
-                        { value: "ogg", label: "OGG" },
+                        { value: "flac", label: "FLAC", soon: true },
+                        { value: "mp3", label: "MP3", soon: true },
+                        { value: "ogg", label: "OGG", soon: true },
                     ]}
                 />
                 <Segmented
                     label="Bit depth"
                     value={bitDepth}
                     onChange={(v) => setBitDepth(v as 16 | 24 | 32)}
-                    disabled={format !== "wav" && format !== "flac"}
                     options={[
                         { value: 16, label: "16" },
                         { value: 24, label: "24" },

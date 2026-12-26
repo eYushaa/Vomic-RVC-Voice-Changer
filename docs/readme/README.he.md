@@ -235,7 +235,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ## 🚀 התקנה
 
-1. הורידו את `Vomic_2.0.0_x64-setup.exe` מעמוד [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) והפעילו אותו. אין צורך בהרשאות מנהל. הקובץ אינו חתום, ולכן Windows עשויה להציג אזהרה.
+1. הורידו את `Vomic_2.0.1_x64-setup.exe` מעמוד [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) והפעילו אותו. אין צורך בהרשאות מנהל. הקובץ אינו חתום, ולכן Windows עשויה להציג אזהרה.
 2. הפעילו את Vomic. סיור קצר יראה לכם את הדרך.
 
 ## 📖 איך משתמשים
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <p align="center"><img src="../images/ai-voice.png" alt="לדבר בקול AI" width="80%"></p>
 
 1. לקולות AI פתחו את הכרטיס **AI Voice** ולחצו פעם אחת על **Set up AI Voice**. עם כרטיס NVIDIA יורדים כ־3.3 ג״ב.
-2. לחצו על **Add voice (.pth)** ובחרו מודל RVC. אם יש לידו קובץ `.index`, ‏Vomic תמצא אותו לבד.
+2. לחצו על **Add voice** ובחרו מודל RVC. אם יש לידו קובץ `.index`, ‏Vomic תמצא אותו לבד.
 3. הדליקו את המתג בכרטיס ודברו. הכרטיס מראה בכמה אלפיות שנייה הקול מאחר אחריכם.
 4. שנו את **Pitch** עד שהקול נשמע טבעי. אפשר להוסיף מעליו כל אפקט מהרשימה.
 

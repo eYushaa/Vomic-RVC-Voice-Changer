@@ -104,7 +104,9 @@ parameters.
 | `trimRecording(id, start, end)` | `trim_recording` | `RecordingMeta` |
 | `exportRecording(id, format, bitDepth, sampleRate)` | `export_recording` | `string` (path) |
 | `setOutputFormat(...)` | `set_output_format` | — |
-| `rvcImportModel(path)` | `rvc_import_model` | `RvcModel` |
+| `rvcFindIndex(path)` | `rvc_find_index` | `string \| null` |
+| `rvcImportModel(path, look)` | `rvc_import_model` | `RvcModel` |
+| `rvcUpdateModel(id, look)` | `rvc_update_model` | `RvcModel` |
 | `rvcListModels` | `rvc_list_models` | `RvcModel[]` |
 | `rvcLoadModel(id)` | `rvc_load_model` | — (progress on `vomic://model`) |
 | `rvcUnloadModel(id)` | `rvc_unload_model` | — |

@@ -30,6 +30,14 @@ function shorterLookAhead({ chunkMs, crossfadeMs }: RvcSettings): Partial<RvcSet
     return {};
 }
 
+/** Saved choices that are locked for now ("Coming soon") go back to what works. */
+function unlocked(settings: AppSettings): AppSettings {
+    return merge(settings, {
+        ai: { rvc: settings.ai.rvc.device === "directml" ? { device: "auto" } : {} },
+        recording: { format: "wav" },
+    });
+}
+
 export interface ShortcutBinding {
     id: string;
     label: string;
@@ -227,7 +235,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     };
 
     return {
-        settings: merge(DEFAULT_SETTINGS, initial),
+        settings: unlocked(merge(DEFAULT_SETTINGS, initial)),
 
         patch: (patch) => commit(merge(get().settings, patch)),
         replace: (settings) => commit(settings),
@@ -240,7 +248,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
             try {
                 const raw = await bridge.getSettings();
                 if (raw) {
-                    const settings = merge(DEFAULT_SETTINGS, JSON.parse(raw) as AppSettings);
+                    const settings = unlocked(merge(DEFAULT_SETTINGS, JSON.parse(raw) as AppSettings));
                     commit(merge(settings, { ai: { rvc: shorterLookAhead(settings.ai.rvc) } }));
                 }
             } catch {

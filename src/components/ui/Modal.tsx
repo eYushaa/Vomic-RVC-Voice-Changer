@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { overlayTransition, spring } from "@/design/motion";
 import { IconClose } from "@/components/icons";
 
@@ -24,7 +25,8 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
         return () => window.removeEventListener("keydown", onKey);
     }, [open, onClose]);
 
-    return (
+    // In the page itself: inside a view, the bottom bar would lie on top of it.
+    return createPortal(
         <AnimatePresence>
             {open && (
                 <motion.div
@@ -43,7 +45,7 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
                         role="dialog"
                         aria-modal="true"
                         aria-label={title}
-                        className="relative w-full overflow-hidden rounded-[var(--vm-radius-surface)] border border-[var(--vm-line)]"
+                        className="relative flex max-h-full w-full flex-col overflow-hidden rounded-[var(--vm-radius-surface)] border border-[var(--vm-line)]"
                         style={{ maxWidth: width, background: "var(--vm-surface-raised)", boxShadow: "0 24px 60px rgba(0,0,0,0.24)" }}
                         initial={{ opacity: 0, scale: 0.97, y: 8 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -61,7 +63,7 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
                                 </button>
                             </div>
                         )}
-                        <div className="px-5 py-4">{children}</div>
+                        <div className="min-h-0 overflow-y-auto px-5 py-4">{children}</div>
                         {footer && (
                             <div className="flex justify-end gap-2 border-t border-[var(--vm-line)] px-5 py-3.5">
                                 {footer}
@@ -70,6 +72,7 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
                     </motion.div>
                 </motion.div>
             )}
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body,
     );
 }

@@ -233,7 +233,7 @@ Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 
 
 ## 🚀 安装
 
-1. 从 [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) 下载 `Vomic_2.0.0_x64-setup.exe` 并运行，不需要管理员权限。该文件没有数字签名，Windows 可能会显示警告。
+1. 从 [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) 下载 `Vomic_2.0.1_x64-setup.exe` 并运行，不需要管理员权限。该文件没有数字签名，Windows 可能会显示警告。
 2. 启动 Vomic，简短的引导会带你熟悉界面。
 
 ## 📖 使用方法
@@ -250,7 +250,7 @@ Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 
 <p align="center"><img src="../images/ai-voice.png" alt="用 AI 音色说话" width="80%"></p>
 
 1. 要使用 AI 音色，请打开 **AI Voice** 卡片，点击一次 **Set up AI Voice**。使用 NVIDIA 显卡时会下载约 3.3 GB。
-2. 点击 **Add voice (.pth)**，选择一个 RVC 模型。如果旁边有 `.index` 文件，Vomic 会自动找到它。
+2. 点击 **Add voice**，选择一个 RVC 模型。如果旁边有 `.index` 文件，Vomic 会自动找到它。
 3. 打开卡片上的开关并说话。卡片会显示声音比你晚多少毫秒。
 4. 调整 **Pitch**，直到声音自然为止。你还可以叠加列表中的任意效果。
 

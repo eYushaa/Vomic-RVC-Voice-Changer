@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
 import { formatValue } from "@/lib/format";
+import { Soon } from "./Soon";
 
 export interface SliderProps {
     value: number;
@@ -11,6 +12,8 @@ export interface SliderProps {
     digits?: number;
     label?: string;
     disabled?: boolean;
+    /** Does nothing yet: locked, and marked as such. */
+    soon?: boolean;
     onChange: (value: number) => void;
     /** Called once when the drag ends (commit point for the DSP engine). */
     onCommit?: (value: number) => void;
@@ -32,6 +35,7 @@ export function Slider({
     digits = 2,
     label,
     disabled,
+    soon,
     onChange,
     onCommit,
     className,
@@ -50,7 +54,11 @@ export function Slider({
             {(label || unit) && (
                 <div className="flex items-baseline justify-between">
                     {label && <span className="vomic-label">{label}</span>}
-                    <span className="vomic-tech text-ink-2">{formatValue(displayValue, digits, unit)}</span>
+                    {soon ? (
+                        <Soon />
+                    ) : (
+                        <span className="vomic-tech text-ink-2">{formatValue(displayValue, digits, unit)}</span>
+                    )}
                 </div>
             )}
             <input
@@ -61,7 +69,7 @@ export function Slider({
                 max={max}
                 step={step}
                 value={value}
-                disabled={disabled}
+                disabled={disabled || soon}
                 aria-label={ariaLabel ?? label}
                 onChange={(e) => onChange(Number(e.target.value))}
                 onPointerUp={commit}

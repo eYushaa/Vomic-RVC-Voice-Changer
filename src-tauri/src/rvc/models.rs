@@ -91,6 +91,44 @@ pub fn sniff_format(path: &Path) -> String {
     }
 }
 
+/// Whether a file can serve as a retrieval index, judged by the head every
+/// FAISS index starts with: a type beginning with `I`, dimensions, vector count.
+///
+/// RVC also leaves a `trained_….index` behind that holds no vectors. It looks
+/// right by name and would silently do nothing.
+pub fn check_index(path: &Path) -> Result<()> {
+    use std::io::Read;
+    let mut head = [0u8; 16];
+    let whole = std::fs::File::open(path)?.read_exact(&mut head).is_ok();
+    let dim = i32::from_le_bytes([head[4], head[5], head[6], head[7]]);
+    if !whole || head[0] != b'I' || !(1..=65_536).contains(&dim) {
+        return Err(VomicError::Rvc("This is not an RVC index file.".into()));
+    }
+    if head[8..16] == [0; 8] {
+        return Err(VomicError::Rvc(
+            "This index is empty. Choose the one whose name starts with added_.".into(),
+        ));
+    }
+    Ok(())
+}
+
+/// Copy an index next to the model it belongs to. The name stays readable,
+/// and an index that is being replaced is not overwritten.
+pub fn store_index(id: &str, index_path: &Path, models_dir: &Path) -> Result<String> {
+    check_index(index_path)?;
+    let stem: String = index_path
+        .file_stem()
+        .map(|s| s.to_string_lossy().chars().take(80).collect())
+        .unwrap_or_default();
+    let mut dest = models_dir.join(format!("{id}-{stem}.index"));
+    if dest.exists() {
+        let unique = uuid::Uuid::new_v4().simple().to_string();
+        dest = models_dir.join(format!("{id}-{stem}-{}.index", &unique[..6]));
+    }
+    std::fs::copy(index_path, &dest)?;
+    Ok(dest.to_string_lossy().to_string())
+}
+
 /// Import a `.pth` (and optional `.index`) into the models directory.
 ///
 /// Returns the [`RvcModel`] row that should be persisted by the caller.
@@ -115,6 +153,9 @@ pub fn import(
             "unsupported checkpoint extension: .{ext} (expected .pth/.pt)"
         )));
     }
+    if let Some(index) = index_path {
+        check_index(index)?; // before a large checkpoint is copied for nothing
+    }
     std::fs::create_dir_all(models_dir)?;
 
     let id = uuid::Uuid::new_v4().to_string();
@@ -127,16 +168,9 @@ pub fn import(
     std::fs::copy(model_path, &dest_model)?;
     let sha256 = sha256_file(&dest_model)?;
 
-    let dest_index = if let Some(idx) = index_path {
-        if idx.exists() {
-            let dest = models_dir.join(format!("{id}.index"));
-            std::fs::copy(idx, &dest)?;
-            Some(dest.to_string_lossy().to_string())
-        } else {
-            None
-        }
-    } else {
-        None
+    let dest_index = match index_path {
+        Some(index) => Some(store_index(&id, index, models_dir)?),
+        None => None,
     };
 
     let now = util::now_iso();
@@ -191,6 +225,42 @@ mod tests {
         assert_eq!(m.sample_rate, 40000);
         assert!(!m.sha256.is_empty());
         assert!(Path::new(&m.model_path).exists());
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    /// The head of a FAISS index: type, dimensions, vector count.
+    fn index_bytes(kind: &[u8; 4], total: i64) -> Vec<u8> {
+        [&kind[..], &768i32.to_le_bytes(), &total.to_le_bytes(), &[0; 32]].concat()
+    }
+
+    #[test]
+    fn stores_a_chosen_index_and_refuses_useless_ones() {
+        let tmp = std::env::temp_dir().join(format!("vomic-test-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&tmp).unwrap();
+        let (src, models) = (tmp.join("voice.pth"), tmp.join("models"));
+        std::fs::write(&src, b"x").unwrap();
+        let index = |name: &str, bytes: &[u8]| {
+            let path = tmp.join(name);
+            std::fs::write(&path, bytes).unwrap();
+            path
+        };
+        let good = index("added_other name.index", &index_bytes(b"IwFl", 9));
+        let empty = index("trained_voice.index", &index_bytes(b"IwFl", 0));
+        let text = index("notes.index", b"this is only a text file");
+
+        let model = import(&src, Some(&good), &models, None).unwrap();
+        let stored = model.index_path.unwrap();
+        assert!(stored.ends_with("-added_other name.index"));
+        assert_eq!(std::fs::read(&stored).unwrap(), std::fs::read(&good).unwrap());
+        // The same name again leaves the first file alone.
+        let second = store_index(&model.id, &good, &models).unwrap();
+        assert!(second != stored && Path::new(&second).exists());
+
+        let before = std::fs::read_dir(&models).unwrap().count();
+        assert!(import(&src, Some(&empty), &models, None).unwrap_err().to_string().contains("added_"));
+        assert!(import(&src, Some(&text), &models, None).is_err());
+        assert!(import(&src, Some(&tmp.join("gone.index")), &models, None).is_err());
+        assert_eq!(std::fs::read_dir(&models).unwrap().count(), before);
         let _ = std::fs::remove_dir_all(&tmp);
     }
 

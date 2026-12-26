@@ -36,6 +36,22 @@ describe("SettingsView and Hotkeys", () => {
         expect(useSettingsStore.getState().settings.ai.rvc.precision).toBe("fp32");
     });
 
+    it("locks what does nothing yet", () => {
+        render(<SettingsView />);
+        expect(screen.getByRole("radio", { name: "96k" }).hasAttribute("disabled")).toBe(true);
+
+        fireEvent.click(screen.getByRole("button", { name: "AI & Performance" }));
+        fireEvent.click(screen.getByRole("radio", { name: "DirectML" }));
+        expect(useSettingsStore.getState().settings.ai.rvc.device).toBe("auto");
+        fireEvent.click(screen.getByRole("radio", { name: "CPU" }));
+        expect(useSettingsStore.getState().settings.ai.rvc.device).toBe("cpu");
+
+        fireEvent.click(screen.getByRole("button", { name: "Recording" }));
+        fireEvent.click(screen.getByRole("radio", { name: "MP3" }));
+        expect(useSettingsStore.getState().settings.recording.format).toBe("wav");
+        expect(screen.getAllByText("Coming soon").length).toBeGreaterThan(0);
+    });
+
     // Listing devices is slow, and each answer draws the page again: that once
     // went round in circles for as long as the page was open.
     it("asks for the audio devices once, not again with every change", async () => {

@@ -42,3 +42,14 @@ describe("saved look-ahead", () => {
         expect(await load(10, 30)).toBe(30);
     });
 });
+
+describe("saved choices that are locked now", () => {
+    it("go back to what works", async () => {
+        saved.rvc = { device: "directml" };
+        await useSettingsStore.getState().load();
+        expect(useSettingsStore.getState().settings.ai.rvc.device).toBe("auto");
+        saved.rvc = { device: "cpu" };
+        await useSettingsStore.getState().load();
+        expect(useSettingsStore.getState().settings.ai.rvc.device).toBe("cpu");
+    });
+});

@@ -233,7 +233,7 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 
 ## 🚀 Installation
 
-1. Download `Vomic_2.0.0_x64-setup.exe` from [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) and run it. It needs no administrator rights. The file is not signed, so Windows may show a warning.
+1. Download `Vomic_2.0.1_x64-setup.exe` from [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) and run it. It needs no administrator rights. The file is not signed, so Windows may show a warning.
 2. Start Vomic. A short tour shows you around.
 
 ## 📖 How to use it
@@ -250,7 +250,7 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 <p align="center"><img src="docs/images/ai-voice.png" alt="Speaking with an AI voice" width="80%"></p>
 
 1. For AI voices, open the **AI Voice** card and click **Set up AI Voice** once. This downloads about 3.3 GB with an NVIDIA card.
-2. Click **Add voice (.pth)** and choose an RVC model. If an `.index` file lies next to it, Vomic finds it by itself.
+2. Click **Add voice** and choose an RVC model. If an `.index` file lies next to it, Vomic finds it by itself.
 3. Turn on the switch on the card and speak. The card shows how many milliseconds the voice is behind you.
 4. Set **Pitch** until the voice sounds natural. You can put any effect from the list on top.
 

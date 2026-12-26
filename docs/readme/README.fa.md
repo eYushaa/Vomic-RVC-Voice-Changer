@@ -235,7 +235,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ## 🚀 نصب
 
-1. فایل `Vomic_2.0.0_x64-setup.exe` را از صفحهٔ [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) دانلود و اجرا کنید. به دسترسی مدیر نیاز ندارد. فایل امضا نشده است، پس ممکن است Windows هشدار نشان دهد.
+1. فایل `Vomic_2.0.1_x64-setup.exe` را از صفحهٔ [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) دانلود و اجرا کنید. به دسترسی مدیر نیاز ندارد. فایل امضا نشده است، پس ممکن است Windows هشدار نشان دهد.
 2. ‏Vomic را اجرا کنید. یک راهنمای کوتاه بخش‌های برنامه را نشان می‌دهد.
 
 ## 📖 روش استفاده
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <p align="center"><img src="../images/ai-voice.png" alt="صحبت با صدای هوش مصنوعی" width="80%"></p>
 
 1. برای صداهای هوش مصنوعی، کارت **AI Voice** را باز کنید و یک بار روی **Set up AI Voice** کلیک کنید. با کارت NVIDIA حدود ۳٫۳ گیگابایت دانلود می‌شود.
-2. روی **Add voice (.pth)** کلیک کنید و یک مدل RVC انتخاب کنید. اگر فایل `.index` کنار آن باشد، Vomic خودش آن را پیدا می‌کند.
+2. روی **Add voice** کلیک کنید و یک مدل RVC انتخاب کنید. اگر فایل `.index` کنار آن باشد، Vomic خودش آن را پیدا می‌کند.
 3. کلید روی کارت را روشن کنید و صحبت کنید. کارت نشان می‌دهد صدا چند میلی‌ثانیه از شما عقب‌تر است.
 4. ‏**Pitch** را آن‌قدر تغییر دهید تا صدا طبیعی شود. می‌توانید هر جلوه‌ای از فهرست را هم روی آن بگذارید.
 

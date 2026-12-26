@@ -233,7 +233,7 @@ Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 で
 
 ## 🚀 インストール
 
-1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) から `Vomic_2.0.0_x64-setup.exe` をダウンロードして実行します。管理者権限は不要です。署名のないファイルなので、Windows が警告を出すことがあります。
+1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) から `Vomic_2.0.1_x64-setup.exe` をダウンロードして実行します。管理者権限は不要です。署名のないファイルなので、Windows が警告を出すことがあります。
 2. Vomic を起動します。短いツアーが使い方を案内します。
 
 ## 📖 使い方
@@ -250,7 +250,7 @@ Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 で
 <p align="center"><img src="../images/ai-voice.png" alt="AI ボイスで話す" width="80%"></p>
 
 1. AI ボイスを使うには、**AI Voice** カードを開き、**Set up AI Voice** を一度クリックします。NVIDIA のグラフィックボードでは約 3.3 GB をダウンロードします。
-2. **Add voice (.pth)** をクリックして RVC モデルを選びます。隣に `.index` ファイルがあれば、Vomic が自動で見つけます。
+2. **Add voice** をクリックして RVC モデルを選びます。隣に `.index` ファイルがあれば、Vomic が自動で見つけます。
 3. カードのスイッチをオンにして話します。声が何ミリ秒遅れているかがカードに表示されます。
 4. 自然に聞こえるまで **Pitch** を調整します。一覧のエフェクトを重ねることもできます。
 

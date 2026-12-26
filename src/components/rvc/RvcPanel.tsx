@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { EffIcon } from "@/components/icons";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
+import type { RvcModel } from "@/core/effects/types";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useAppStore } from "@/state/useAppStore";
 import { needsSetup, useSetupStore } from "@/state/useSetupStore";
 import { AiSetup } from "./AiSetup";
 import { LoadProgress } from "./LoadProgress";
+import { VoiceDialog } from "./VoiceDialog";
 import { describeError, useRvc } from "./useRvc";
 
 /** Windows Store / Python install-manager `python.exe` launchers live under `WindowsApps`. */
@@ -19,10 +22,12 @@ export function RvcPanel() {
     const patch = useSettingsStore((s) => s.patch);
     const pushToast = useAppStore((s) => s.pushToast);
     const {
-        models, status, setStatus, statusFailed, busyId, importing, progress, inferenceMs,
-        refresh, load, unload, remove, importModel,
+        models, status, setStatus, statusFailed, busyId, progress, inferenceMs,
+        refresh, load, unload, remove, saveVoice,
     } = useRvc();
     const [pinging, setPinging] = useState(false);
+    // The voice being changed, null to add one, undefined while the dialog is closed.
+    const [editing, setEditing] = useState<RvcModel | null>();
     const setup = useSetupStore(needsSetup);
 
     // The path shows at once; PyTorch and CUDA are checked behind it.
@@ -159,12 +164,12 @@ export function RvcPanel() {
                     </button>
                     <button
                         type="button"
-                        disabled={importing || !isTauri()}
-                        onClick={() => void importModel()}
+                        disabled={!isTauri()}
+                        onClick={() => setEditing(null)}
                         className="rounded-[var(--vm-radius-pill)] px-3 py-1 text-[var(--vm-accent-ink)] no-drag disabled:opacity-50"
                         style={{ background: "var(--vm-accent)", fontSize: "var(--vm-fs-micro)" }}
                     >
-                        {importing ? "Importing..." : "Import model"}
+                        Add voice
                     </button>
                 </div>
             </div>
@@ -221,8 +226,7 @@ export function RvcPanel() {
 
             {models.length === 0 ? (
                 <div className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                    No RVC models imported yet. Import a <code>.pth</code> checkpoint (with optional{" "}
-                    <code>.index</code>) to convert your voice live.
+                    No voices yet
                 </div>
             ) : (
                 <div className="flex max-h-[180px] flex-col gap-1.5 overflow-y-auto pr-1">
@@ -237,6 +241,7 @@ export function RvcPanel() {
                             >
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5">
+                                        <EffIcon name={m.icon} width={14} height={14} className="shrink-0 text-ink-2" />
                                         <span className="truncate font-medium text-ink" style={{ fontSize: "var(--vm-fs-desc)" }}>
                                             {m.name}
                                         </span>
@@ -266,6 +271,16 @@ export function RvcPanel() {
                                     <button
                                         type="button"
                                         disabled={isBusy}
+                                        aria-label={`Edit ${m.name}`}
+                                        onClick={() => setEditing(m)}
+                                        className="rounded-[var(--vm-radius-pill)] px-2 py-1 text-ink-2 hover:text-ink no-drag disabled:opacity-50"
+                                        style={{ fontSize: "var(--vm-fs-micro)" }}
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={isBusy}
                                         aria-label={`Delete ${m.name}`}
                                         onClick={() => void remove(m)}
                                         className="rounded-[var(--vm-radius-pill)] px-2 py-1 text-ink-3 hover:text-[var(--vm-rec)] no-drag disabled:opacity-50"
@@ -278,6 +293,13 @@ export function RvcPanel() {
                         );
                     })}
                 </div>
+            )}
+            {editing !== undefined && (
+                <VoiceDialog
+                    voice={editing}
+                    onClose={() => setEditing(undefined)}
+                    onSave={(look, modelPath) => saveVoice(editing, look, modelPath)}
+                />
             )}
         </div>
     );

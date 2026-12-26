@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { bridge, isTauri, subscribe } from "@/core/audio/tauri-bridge";
 import { VOMIC_EVENTS, type ModelLoadProgress, type RvcSidecarStatus } from "@/core/audio/types";
-import type { PerfPreset, RvcModel, RvcSettings } from "@/core/effects/types";
+import type { PerfPreset, RvcModel, RvcSettings, VoiceLook } from "@/core/effects/types";
 import { useAppStore } from "@/state/useAppStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
@@ -78,7 +77,6 @@ export function useRvc() {
     const [status, setStatus] = useState<RvcSidecarStatus | null>(null);
     const [statusFailed, setStatusFailed] = useState(false);
     const [busyId, setBusyId] = useState<string | null>(null);
-    const [importing, setImporting] = useState(false);
     const [progress, setProgress] = useState<ModelLoadProgress | null>(null);
     const [inferenceMs, setInferenceMs] = useState<number | null>(null);
 
@@ -107,6 +105,8 @@ export function useRvc() {
         if (!isTauri()) return;
         const subscriptions = [
             subscribe(VOMIC_EVENTS.model, (p) => {
+                // The voice still loads without it, so this would go by unseen.
+                if (p.message?.startsWith("index ignored")) fail(p.message.replace("index ignored", "Index not used"));
                 // The backend's last word may be "warming 100 %".
                 const done = p.phase === "ready" || (p.phase === "warming" && p.progress >= 1);
                 setProgress(done ? null : p);
@@ -115,7 +115,7 @@ export function useRvc() {
             subscribe(VOMIC_EVENTS.perf, (p) => setInferenceMs(p.inferenceMs ?? null)),
         ];
         return () => subscriptions.forEach((s) => void s.then((off) => off()));
-    }, [refresh, settingUp]);
+    }, [fail, refresh, settingUp]);
 
     const load = useCallback(
         async (model: RvcModel) => {
@@ -156,25 +156,28 @@ export function useRvc() {
         [fail, refresh],
     );
 
-    const importModel = useCallback(async () => {
-        const picked = await openDialog({
-            title: "Import RVC voice model (.pth / .safetensors)",
-            multiple: false,
-            directory: false,
-            filters: [{ name: "RVC checkpoint", extensions: ["pth", "pt", "safetensors"] }],
-        }).catch(() => null);
-        if (typeof picked !== "string" || !picked) return;
-        setImporting(true);
-        try {
-            const imported = await bridge.rvcImportModel(picked);
-            pushToast({ kind: "success", message: `Imported "${imported.name}".` });
-            await refresh();
-        } catch (err) {
-            fail(err);
-        } finally {
-            setImporting(false);
-        }
-    }, [fail, pushToast, refresh]);
+    /** Add a voice (`modelPath`) or change one that is there. */
+    const saveVoice = useCallback(
+        async (voice: RvcModel | null, look: VoiceLook, modelPath: string | null): Promise<boolean> => {
+            try {
+                if (voice) {
+                    const saved = await bridge.rvcUpdateModel(voice.id, look);
+                    useLibraryStore.getState().updateModel(voice.id, saved);
+                    // A running voice reads its index only when it is loaded.
+                    if (saved.loaded && saved.indexPath !== voice.indexPath) void load(saved);
+                } else if (modelPath) {
+                    const added = await bridge.rvcImportModel(modelPath, look);
+                    pushToast({ kind: "success", message: `Added "${added.name}".` });
+                }
+                await refresh();
+                return true;
+            } catch (err) {
+                fail(err);
+                return false;
+            }
+        },
+        [fail, load, pushToast, refresh],
+    );
 
     return {
         models,
@@ -183,13 +186,12 @@ export function useRvc() {
         setStatus,
         statusFailed,
         busyId,
-        importing,
         progress,
         inferenceMs,
         refresh,
         load,
         unload,
         remove,
-        importModel,
+        saveVoice,
     };
 }

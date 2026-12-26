@@ -69,12 +69,12 @@ which requires the Rust `cuda` feature to read VRAM via NVML.
 
 ## 3. Importing models
 
-You supply a `.pth` checkpoint (and optionally a sibling `.index`). Vomic's
+You choose a `.pth` checkpoint, optionally its `.index`, a name and an icon. Vomic's
 importer does **not** execute or unpickle the file:
 
-1. `rvc_import_model(path)` validates the extension (`.pth`/`.pt`/`.bin`).
-2. It copies the checkpoint into `app_data_dir/models/<id>-<stem>.pth`, and a
-   sibling `.index` (if present) to `app_data_dir/models/<id>.index`.
+1. `rvc_import_model(path, indexPath, name, icon)` validates the extension (`.pth`/`.pt`/`.bin`).
+2. It copies the checkpoint into `app_data_dir/models/<id>-<stem>.pth`, and the
+   chosen `.index` to `app_data_dir/models/<id>-<index name>.index`.
 3. It computes the **SHA-256** and sniffs the *declared* format & sample rate
    from the filename (`48k`/`40k`/…) or a non-executing header scan.
 4. It stores a row in the `models` table and returns an `RvcModel`.
@@ -86,7 +86,7 @@ user action (`rvc_load_model`).
 default), 48 kHz or 32 kHz. `.safetensors` checkpoints are also accepted by the
 loader (they contain no pickle).
 
-**Indices:** the `.index` of the model is picked up automatically when it lies
+**Indices:** the `.index` of the model is filled in automatically when it lies
 next to the checkpoint: `<model>.index`, or any index whose name contains the
 model name, such as `added_IVF1186_Flat_nprobe_1_<model>_v2.index`. It enables
 feature retrieval (controlled by `indexRate`). The flat formats RVC writes are
@@ -424,7 +424,8 @@ frame schema, and that a missing model returns a clean error.
   PyTorch has no INT8 convolutions on CUDA. Measured on an RTX 3060, 8-bit
   weights unpacked to FP16 make a layer 2 to 4 times slower, and INT8
   throughout ruins the voice.
-- **DirectML is non-functional here** (no provider shipped); it degrades to CPU
+- **DirectML is non-functional here** (no provider shipped) and locked in the
+  settings as "Coming soon"; asked for over the protocol, it degrades to CPU
   with a stated reason.
 - **GPU telemetry** needs the Rust `cuda` feature (`cargo build --features cuda`).
 - **Passthrough performs no conversion** by design.

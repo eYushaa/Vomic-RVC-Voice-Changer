@@ -33,7 +33,9 @@
  *      start/end in milliseconds
  *  export_recording(id, format, bitDepth, sampleRate) -> string (new path)
  *  set_output_format(format, bitDepth, sampleRate)    -> void
- *  rvc_import_model(path)                -> RvcModel
+ *  rvc_find_index(path)                  -> string | null (index next to a checkpoint)
+ *  rvc_import_model(path, indexPath, name, icon) -> RvcModel
+ *  rvc_update_model(id, indexPath, name, icon)   -> RvcModel
  *  rvc_list_models()                     -> RvcModel[]
  *  rvc_load_model(id)                    -> void   (progress via `vomic://model`)
  *  rvc_unload_model(id)                  -> void
@@ -90,7 +92,7 @@ import type {
     PerfStats,
 } from "./types";
 import { VOMIC_EVENTS } from "./types";
-import type { ChainModule, RvcModel, RvcSettings } from "@/core/effects/types";
+import type { ChainModule, RvcModel, RvcSettings, VoiceLook } from "@/core/effects/types";
 
 /** True when the bundle is running inside the Tauri webview. */
 export const isTauri = (): boolean =>
@@ -191,8 +193,12 @@ export const bridge = {
         sampleRate: number,
     ): Promise<void> => call("set_output_format", { format, bitDepth, sampleRate }),
 
-    rvcImportModel: (path: string): Promise<RvcModel> =>
-        call("rvc_import_model", { path }),
+    /** The `.index` lying next to a checkpoint, if it belongs to it. */
+    rvcFindIndex: (path: string): Promise<string | null> => call("rvc_find_index", { path }),
+    rvcImportModel: (path: string, look: VoiceLook): Promise<RvcModel> =>
+        call("rvc_import_model", { path, ...look }),
+    rvcUpdateModel: (id: string, look: VoiceLook): Promise<RvcModel> =>
+        call("rvc_update_model", { id, ...look }),
     rvcListModels: (): Promise<RvcModel[]> => call("rvc_list_models"),
     rvcLoadModel: (id: string): Promise<void> => call("rvc_load_model", { id }),
     rvcUnloadModel: (id: string): Promise<void> => call("rvc_unload_model", { id }),

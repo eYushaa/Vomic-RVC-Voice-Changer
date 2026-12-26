@@ -233,7 +233,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 
 ## 🚀 Kurulum
 
-1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) sayfasından `Vomic_2.0.0_x64-setup.exe` dosyasını indirip çalıştır. Yönetici izni istemez. Dosya imzalı olmadığı için Windows uyarı gösterebilir.
+1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) sayfasından `Vomic_2.0.1_x64-setup.exe` dosyasını indirip çalıştır. Yönetici izni istemez. Dosya imzalı olmadığı için Windows uyarı gösterebilir.
 2. Vomic’i aç. Kısa bir tur sana uygulamayı gösterir.
 
 ## 📖 Nasıl kullanılır
@@ -250,7 +250,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 <p align="center"><img src="../images/ai-voice.png" alt="AI sesiyle konuşma" width="80%"></p>
 
 1. AI sesleri için **AI Voice** kartını aç ve bir kez **Set up AI Voice** düğmesine bas. NVIDIA kartla yaklaşık 3,3 GB indirir.
-2. **Add voice (.pth)** düğmesine basıp bir RVC modeli seç. Yanında `.index` dosyası varsa Vomic onu kendisi bulur.
+2. **Add voice** düğmesine basıp bir RVC modeli seç. Yanında `.index` dosyası varsa Vomic onu kendisi bulur.
 3. Karttaki anahtarı aç ve konuş. Kart, sesin seni kaç milisaniye geriden takip ettiğini gösterir.
 4. Ses doğal gelene kadar **Pitch** ayarını değiştir. Üzerine listeden istediğin efekti ekleyebilirsin.
 

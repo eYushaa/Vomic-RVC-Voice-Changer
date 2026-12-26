@@ -3,6 +3,7 @@ import { AnimatePresence, motion, type Variants } from "motion/react";
 import { EffIcon, IconChevron } from "@/components/icons";
 import { Segmented, Slider, Toggle } from "@/components/ui";
 import { isTauri } from "@/core/audio/tauri-bridge";
+import type { RvcModel } from "@/core/effects/types";
 import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { needsSetup, useSetupStore } from "@/state/useSetupStore";
@@ -10,6 +11,7 @@ import { NOISE_CHOICES, chooseNoise, noiseChoice, useNoiseFilter } from "@/compo
 import { AiSetup } from "./AiSetup";
 import { F0Choice } from "./F0Choice";
 import { LoadProgress } from "./LoadProgress";
+import { VoiceDialog } from "./VoiceDialog";
 import { chunkSettings, preferredModel, setRvcEnabled, updateRvcSettings, useRvc } from "./useRvc";
 
 /** Unfolding: quick start, soft landing, no overshoot that would shake the list. */
@@ -47,9 +49,12 @@ export function AiVoiceCard() {
     const latencyMs = useAppStore((s) => s.latencyMs);
     const convertMs = useAppStore((s) => s.convertMs);
     const noise = noiseChoice(useNoiseFilter());
-    const { models, loaded, status, busyId, importing, progress, load, importModel } = useRvc();
+    const { models, loaded, status, busyId, progress, load, saveVoice } = useRvc();
     const open = useAppStore((s) => s.aiVoiceOpen);
     const setOpen = useAppStore((s) => s.setAiVoiceOpen);
+
+    // The voice being changed, null to add one, undefined while the dialog is closed.
+    const [editing, setEditing] = useState<RvcModel | null>();
 
     const setup = useSetupStore(needsSetup);
     const settingUp = useSetupStore((s) => (s.running ? Math.round((s.progress?.progress ?? 0) * 100) : null));
@@ -172,7 +177,7 @@ export function AiVoiceCard() {
                                                     if (!m.loaded) void load(m);
                                                     if (!enabled) setRvcEnabled(true);
                                                 }}
-                                                className={pill}
+                                                className={`${pill} inline-flex max-w-[240px] items-center gap-1.5`}
                                                 style={{
                                                     fontSize: "var(--vm-fs-desc)",
                                                     borderColor: selected ? "var(--vm-accent)" : "var(--vm-line-strong)",
@@ -180,19 +185,31 @@ export function AiVoiceCard() {
                                                     color: selected ? "var(--vm-accent-ink)" : "var(--vm-ink)",
                                                 }}
                                             >
-                                                {m.name}
+                                                <EffIcon name={m.icon} width={14} height={14} className="shrink-0" />
+                                                <span className="truncate">{m.name}</span>
                                             </button>
                                         );
                                     })}
                                     <button
                                         type="button"
-                                        disabled={importing || !isTauri()}
-                                        onClick={() => void importModel()}
+                                        disabled={!isTauri()}
+                                        onClick={() => setEditing(null)}
                                         className={`${pill} border-dashed text-ink-2 hover:text-ink`}
                                         style={{ fontSize: "var(--vm-fs-desc)", borderColor: "var(--vm-line-strong)" }}
                                     >
-                                        {importing ? "Importing…" : "+ Add voice (.pth)"}
+                                        + Add voice
                                     </button>
+                                    {loaded && (
+                                        <button
+                                            type="button"
+                                            disabled={busyId !== null || loading}
+                                            onClick={() => setEditing(loaded)}
+                                            className="px-2 py-1.5 text-ink-2 hover:text-ink no-drag disabled:opacity-50"
+                                            style={{ fontSize: "var(--vm-fs-desc)" }}
+                                        >
+                                            Edit
+                                        </button>
+                                    )}
                                 </motion.div>
 
                                 {progress && <LoadProgress progress={progress} />}
@@ -286,6 +303,13 @@ export function AiVoiceCard() {
                     </motion.div>
                 )}
             </AnimatePresence>
+            {editing !== undefined && (
+                <VoiceDialog
+                    voice={editing}
+                    onClose={() => setEditing(undefined)}
+                    onSave={(look, modelPath) => saveVoice(editing, look, modelPath)}
+                />
+            )}
         </section>
     );
 }

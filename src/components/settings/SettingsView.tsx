@@ -182,6 +182,7 @@ function AudioTab() {
             <div className="grid grid-cols-2 gap-6">
                 <Segmented
                     label="Sample rate"
+                    soon
                     value={settings.audio.sampleRate}
                     onChange={handleSampleRateChange}
                     options={[
@@ -192,6 +193,7 @@ function AudioTab() {
                 />
                 <Segmented
                     label="Buffer"
+                    soon
                     size="sm"
                     value={settings.audio.bufferFrames}
                     onChange={handleBufferChange}
@@ -234,7 +236,7 @@ function AudioTab() {
             />
             <Toggle
                 label="Monitoring"
-                description="Hear your processed voice through the output device."
+                description="Hear your changed voice in your headphones."
                 checked={settings.audio.monitoring}
                 onChange={() => controller.toggleMonitoring()}
             />
@@ -379,8 +381,8 @@ function AiTab() {
                 options={[
                     { value: "auto", label: "Auto" },
                     { value: "cuda", label: "CUDA" },
-                    { value: "directml", label: "DirectML" },
                     { value: "cpu", label: "CPU" },
+                    { value: "directml", label: "DirectML", soon: true },
                 ]}
             />
             {hardware && (
@@ -431,7 +433,7 @@ function AiTab() {
                 <Slider label="Filter radius" value={rvc.filterRadius} min={0} max={7} step={1} digits={0} onChange={(v) => updateRvcSettings({ filterRadius: v })} />
                 <Slider label="Chunk" value={rvc.chunkMs} min={10} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings(chunkSettings(v))} />
                 <Slider label="Look-ahead" value={rvc.crossfadeMs} min={0} max={120} step={1} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ crossfadeMs: v })} />
-                <Slider label="Buffer" value={rvc.bufferMs} min={40} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ bufferMs: v })} />
+                <Slider label="Buffer" soon value={rvc.bufferMs} min={40} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ bufferMs: v })} />
             </div>
             <Toggle
                 label="AI voice first on the graphics card"
@@ -497,16 +499,11 @@ function RecordingTab() {
                 onChange={(v) => applyOutputFormat(v, settings.recording.bitDepth, settings.recording.sampleRate)}
                 options={[
                     { value: "wav", label: "WAV" },
-                    { value: "flac", label: "FLAC" },
-                    { value: "mp3", label: "MP3" },
-                    { value: "ogg", label: "OGG" },
+                    { value: "flac", label: "FLAC", soon: true },
+                    { value: "mp3", label: "MP3", soon: true },
+                    { value: "ogg", label: "OGG", soon: true },
                 ]}
             />
-            {settings.recording.format !== "wav" && (
-                <p className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                    Lossless PCM WAV is always supported natively; compressed formats fall back to WAV if an external encoder is absent.
-                </p>
-            )}
             <Segmented
                 label="Bit depth"
                 size="sm"
@@ -518,7 +515,6 @@ function RecordingTab() {
                         settings.recording.sampleRate,
                     )
                 }
-                disabled={settings.recording.format !== "wav" && settings.recording.format !== "flac"}
                 options={[
                     { value: 16, label: "16-bit" },
                     { value: 24, label: "24-bit" },
@@ -527,6 +523,7 @@ function RecordingTab() {
             />
             <Segmented
                 label="Sample rate"
+                soon
                 size="sm"
                 value={settings.recording.sampleRate}
                 onChange={(v) => applyOutputFormat(settings.recording.format, settings.recording.bitDepth, v)}
@@ -538,13 +535,13 @@ function RecordingTab() {
             />
             <Slider
                 label="Lossy quality"
+                soon
                 value={settings.recording.quality}
                 min={0}
                 max={1}
                 step={0.01}
                 digits={0}
                 unit="%"
-                disabled={settings.recording.format === "wav" || settings.recording.format === "flac"}
                 onChange={(v) => patch({ recording: { quality: v } })}
             />
             <Field label="Destination folder" hint={settings.recording.directory ?? "Default (system recordings folder)"}>

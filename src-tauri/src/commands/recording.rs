@@ -20,7 +20,7 @@ use tauri::{AppHandle, State};
 pub async fn start_recording(
     app: AppHandle,
     state: State<'_, AppState>,
-    opts: RecordingOptions,
+    mut opts: RecordingOptions,
 ) -> Result<RecordingMeta> {
     let settings = state.settings.snapshot();
     let default_dir = opts
@@ -46,6 +46,10 @@ pub async fn start_recording(
             .await
             .map_err(|e| VomicError::Audio(format!("audio start task failed: {e}")))??;
     }
+
+    // The takes come at the rate of the microphone. Any other number in the file
+    // would play them at the wrong speed and pitch.
+    opts.sample_rate = state.audio.status().sample_rate;
 
     let effect_id = state.audio.active_effect_id();
     let accent = if state.audio.rvc_active() {

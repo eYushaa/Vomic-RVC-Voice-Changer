@@ -86,20 +86,81 @@ fn configure_sidecar(state: &AppState) {
     }
 }
 
-/// `rvc_import_model(path) -> RvcModel`.
+/// `rvc_find_index(path) -> string | null` — the index lying next to a checkpoint.
+#[tauri::command(async)]
+pub fn rvc_find_index(path: String) -> Option<String> {
+    find_sibling_index(std::path::Path::new(&path)).map(|p| p.to_string_lossy().to_string())
+}
+
+/// `rvc_import_model(path, indexPath, name, icon) -> RvcModel`.
 #[tauri::command]
-pub async fn rvc_import_model(state: State<'_, AppState>, path: String) -> Result<RvcModel> {
+pub async fn rvc_import_model(
+    state: State<'_, AppState>,
+    path: String,
+    index_path: Option<String>,
+    name: String,
+    icon: String,
+) -> Result<RvcModel> {
     configure_sidecar(&state);
     let models_dir = state.models.dir.clone();
-    let model = tauri::async_runtime::spawn_blocking(move || {
-        let src = PathBuf::from(&path);
-        let index = find_sibling_index(&src);
-        crate::rvc::models::import(&src, index.as_deref(), &models_dir, None)
+    let mut model = tauri::async_runtime::spawn_blocking(move || {
+        let index = index_path.map(PathBuf::from);
+        crate::rvc::models::import(&PathBuf::from(&path), index.as_deref(), &models_dir, None)
     })
     .await
     .map_err(|e| VomicError::Rvc(format!("import task failed: {e}")))??;
+    set_look(&mut model, &name, icon);
     state.db.upsert_model(&model)?;
     Ok(model)
+}
+
+/// `rvc_update_model(id, indexPath, name, icon) -> RvcModel`. `indexPath` is the
+/// stored one to keep it, another file to replace it, or null to take it out.
+/// A loaded model uses the new index once it is loaded again.
+#[tauri::command]
+pub async fn rvc_update_model(
+    state: State<'_, AppState>,
+    id: String,
+    index_path: Option<String>,
+    name: String,
+    icon: String,
+) -> Result<RvcModel> {
+    let mut model = state
+        .db
+        .get_model(&id)?
+        .ok_or_else(|| VomicError::Rvc(format!("model not found: {id}")))?;
+    let replaced = if index_path == model.index_path { None } else { model.index_path.clone() };
+    if index_path != model.index_path {
+        let models_dir = state.models.dir.clone();
+        model.index_path = match index_path {
+            Some(path) => Some(
+                tauri::async_runtime::spawn_blocking(move || {
+                    crate::rvc::models::store_index(&id, &PathBuf::from(path), &models_dir)
+                })
+                .await
+                .map_err(|e| VomicError::Rvc(format!("index task failed: {e}")))??,
+            ),
+            None => None,
+        };
+    }
+    set_look(&mut model, &name, icon);
+    model.updated_at = crate::util::now_iso();
+    state.db.upsert_model(&model)?;
+    // Only now that nothing refers to it any more, and only Vomic's own copy.
+    if let Some(old) = replaced.map(PathBuf::from).filter(|p| p.starts_with(&state.models.dir)) {
+        let _ = std::fs::remove_file(old);
+    }
+    model.loaded = state.rvc.loaded_model_id().as_deref() == Some(model.id.as_str());
+    Ok(model)
+}
+
+/// The name and icon chosen for a voice. Without a name it keeps the one it has.
+fn set_look(model: &mut RvcModel, name: &str, icon: String) {
+    let name: String = name.trim().chars().take(60).collect();
+    if !name.is_empty() {
+        model.name = name;
+    }
+    model.icon = icon;
 }
 
 /// `rvc_list_models() -> RvcModel[]`.
@@ -369,6 +430,7 @@ fn find_sibling_index(model: &std::path::Path) -> Option<PathBuf> {
             } else {
                 2
             };
+            crate::rvc::models::check_index(&path).ok()?;
             Some((rank, name, path))
         })
         .collect();
@@ -393,7 +455,9 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("vomic-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         for f in files {
-            std::fs::write(dir.join(f), b"x").unwrap();
+            // The head of an index with nine vectors.
+            let head = [&b"IwFl"[..], &768i32.to_le_bytes(), &9i64.to_le_bytes()].concat();
+            std::fs::write(dir.join(f), head).unwrap();
         }
         let found = find_sibling_index(&dir.join(model));
         let _ = std::fs::remove_dir_all(&dir);

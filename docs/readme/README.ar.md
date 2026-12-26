@@ -235,7 +235,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ## 🚀 التثبيت
 
-1. نزّل `Vomic_2.0.0_x64-setup.exe` من صفحة [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) وشغّله. لا يحتاج إلى صلاحيات المسؤول. الملف غير موقّع، لذلك قد يعرض Windows تحذيرًا.
+1. نزّل `Vomic_2.0.1_x64-setup.exe` من صفحة [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) وشغّله. لا يحتاج إلى صلاحيات المسؤول. الملف غير موقّع، لذلك قد يعرض Windows تحذيرًا.
 2. شغّل Vomic. ستعرّفك جولة قصيرة على البرنامج.
 
 ## 📖 طريقة الاستخدام
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 <p align="center"><img src="../images/ai-voice.png" alt="التحدث بصوت الذكاء الاصطناعي" width="80%"></p>
 
 1. لأصوات الذكاء الاصطناعي افتح بطاقة **AI Voice** واضغط مرة واحدة على **Set up AI Voice**. يُنزَّل نحو 3.3 غيغابايت مع بطاقة NVIDIA.
-2. انقر على **Add voice (.pth)** واختر نموذج RVC. إذا كان بجانبه ملف `.index` فسيجده Vomic بنفسه.
+2. انقر على **Add voice** واختر نموذج RVC. إذا كان بجانبه ملف `.index` فسيجده Vomic بنفسه.
 3. شغّل المفتاح في البطاقة وتحدّث. تعرض البطاقة كم مللي ثانية يتأخر الصوت عنك.
 4. عدّل **Pitch** حتى يبدو الصوت طبيعيًا. ويمكنك إضافة أي مؤثر من القائمة فوقه.
 

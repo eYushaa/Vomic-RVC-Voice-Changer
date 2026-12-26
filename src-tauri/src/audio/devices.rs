@@ -139,6 +139,17 @@ pub fn find_output(id: Option<&str>) -> Result<cpal::Device> {
         .ok_or_else(|| VomicError::Device("no default output device".into()))
 }
 
+/// What Windows plays on, unless that is a virtual cable nobody can hear.
+pub fn find_speakers() -> Option<cpal::Device> {
+    let device = cpal::default_host().default_output_device()?;
+    let name = device.name().ok()?;
+    if is_virtual_cable(&name) {
+        log::warn!("nothing to monitor on: the default output is {name}");
+        return None;
+    }
+    Some(device)
+}
+
 /// Names of virtual cables, best first: what is played into them, other apps
 /// record as a microphone. Virtual *speakers* such as SteelSeries Sonar are not
 /// among them.

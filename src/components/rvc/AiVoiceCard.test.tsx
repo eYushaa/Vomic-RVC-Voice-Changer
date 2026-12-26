@@ -14,7 +14,12 @@ const mocks = vi.hoisted(() => ({
     list: [] as unknown[],
     rvcSetupPlan: vi.fn(async (): Promise<unknown> => ({ ready: true })),
     rvcSetupStart: vi.fn(async () => undefined),
+    rvcFindIndex: vi.fn(async (_path: string): Promise<string | null> => null),
+    rvcImportModel: vi.fn(async (_path: string, look: object) => ({ id: "new", ...look })),
+    rvcUpdateModel: vi.fn(async (id: string, look: object) => ({ id, loaded: true, ...look })),
+    pick: vi.fn(async (_options: object): Promise<string | null> => null),
 }));
+vi.mock("@tauri-apps/plugin-dialog", () => ({ open: mocks.pick }));
 vi.mock("@/core/audio/tauri-bridge", () => ({
     isTauri: () => true,
     subscribe: async () => () => undefined,
@@ -97,6 +102,55 @@ describe("AiVoiceCard", () => {
         fireEvent.click(screen.getByRole("button", { name: "Set up AI Voice" }));
         await waitFor(() => expect(mocks.rvcSetupStart).toHaveBeenCalled());
         expect(await screen.findByRole("radiogroup", { name: "Voice" })).toBeTruthy();
+    });
+
+    const button = (name: string | RegExp) => screen.getByRole("button", { name });
+
+    it("adds a voice with its index, a name and an icon", async () => {
+        render(<AiVoiceCard />);
+        fireEvent.click(button(/AI Voice/));
+        fireEvent.click(button("+ Add voice"));
+        expect(button("Add")).toHaveProperty("disabled", true);
+
+        // The file suggests a name and the index lying next to it.
+        mocks.pick.mockResolvedValueOnce("C:\\voices\\Luna_40k.pth");
+        mocks.rvcFindIndex.mockResolvedValueOnce("C:\\voices\\added_Luna_40k.index");
+        fireEvent.click(button("Choose model"));
+        await screen.findByText("added_Luna_40k.index");
+        const name = screen.getByRole("textbox", { name: "Name" });
+        expect(name).toHaveProperty("value", "Luna_40k");
+
+        mocks.pick.mockResolvedValueOnce("C:\\voices\\other.index");
+        fireEvent.click(button("Choose index"));
+        await screen.findByText("other.index");
+        fireEvent.change(name, { target: { value: " Luna " } });
+        fireEvent.click(screen.getByRole("radio", { name: "ghost" }));
+
+        // Refused by the backend: everything chosen stays.
+        mocks.rvcImportModel.mockRejectedValueOnce({ message: "This index is empty." });
+        fireEvent.click(button("Add"));
+        await waitFor(() => expect(button("Add")).toHaveProperty("disabled", false));
+        expect(name).toHaveProperty("value", " Luna ");
+
+        fireEvent.click(button("Add"));
+        await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+        expect(mocks.rvcImportModel).toHaveBeenLastCalledWith("C:\\voices\\Luna_40k.pth", {
+            name: "Luna", icon: "ghost", indexPath: "C:\\voices\\other.index",
+        });
+    });
+
+    it("gives a loaded voice an index later and loads it again", async () => {
+        mocks.list = [model("Nova", true)];
+        useLibraryStore.setState({ models: mocks.list as RvcModel[] });
+        render(<AiVoiceCard />);
+        fireEvent.click(button(/AI Voice/));
+        fireEvent.click(button("Edit"));
+        mocks.pick.mockResolvedValueOnce("D:\\added_Nova.index");
+        fireEvent.click(button("Choose index"));
+        await screen.findByText("added_Nova.index");
+        fireEvent.click(button("Save"));
+        await waitFor(() => expect(mocks.rvcLoadModel).toHaveBeenCalledWith("Nova"));
+        expect(mocks.rvcUpdateModel).toHaveBeenCalledWith("Nova", expect.objectContaining({ name: "Nova", indexPath: "D:\\added_Nova.index" }));
     });
 
     it("switches voices and offers 10 ms chunks", async () => {

@@ -156,7 +156,9 @@ pub fn run() {
             commands::recording::read_recording_audio,
             commands::recording::set_output_format,
             // rvc
+            commands::rvc::rvc_find_index,
             commands::rvc::rvc_import_model,
+            commands::rvc::rvc_update_model,
             commands::rvc::rvc_list_models,
             commands::rvc::rvc_load_model,
             commands::rvc::rvc_unload_model,

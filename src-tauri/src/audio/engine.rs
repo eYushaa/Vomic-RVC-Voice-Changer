@@ -239,7 +239,8 @@ impl AudioEngineHandle {
         let ch_in = in_supported.channels().max(1);
         let buffer = config.buffer_frames.max(16) as usize;
 
-        // Nobody can hear a virtual cable, so it does not wait for monitoring.
+        // Nobody can hear a virtual cable, so it always gets the voice, and
+        // monitoring goes to the device Windows plays on.
         let into_cable = output_device
             .as_ref()
             .and_then(|d| d.name().ok())
@@ -552,7 +553,7 @@ impl AudioEngineHandle {
     /// is in use, the speakers otherwise.
     pub fn latency_ms(&self) -> f32 {
         let virtual_mic = self.inner.control.virtual_enabled.load(Ordering::Relaxed)
-            && !self.inner.control.into_cable.load(Ordering::Relaxed);
+            || self.inner.control.into_cable.load(Ordering::Relaxed);
         self.inner
             .playouts
             .lock()
@@ -708,15 +709,16 @@ fn build_streams(
         .map_err(|e| VomicError::Audio(format!("input play: {e}")))?;
 
     let into_cable = inner.control.into_cable.load(Ordering::Relaxed);
-    let output_stream = output_device.and_then(|d| open_output(&d, sample_rate, mon_cons));
-
-    // --- virtual mic (only if a signed virtual device is present) ---
-    // Not beside an output that is a cable already: it takes one stream only.
-    let virtual_stream = VirtualMicRouter::detect(AudioBackend::Unknown)
-        .device_id()
-        .filter(|_| !into_cable)
-        .and_then(|id| devices::find_output(Some(id)).ok())
-        .and_then(|d| open_output(&d, sample_rate, vm_cons));
+    // A cable takes one stream only: a chosen one is the virtual mic itself.
+    let (speakers, cable) = if into_cable {
+        (devices::find_speakers(), output_device)
+    } else {
+        // only if a signed virtual device is present
+        let found = VirtualMicRouter::detect(AudioBackend::Unknown);
+        (output_device, found.device_id().and_then(|id| devices::find_output(Some(id)).ok()))
+    };
+    let output_stream = speakers.and_then(|d| open_output(&d, sample_rate, mon_cons));
+    let virtual_stream = cable.and_then(|d| open_output(&d, sample_rate, vm_cons));
 
     Ok(Streams {
         _input: input_stream,
@@ -938,10 +940,10 @@ fn run_processing(
         }
 
         let into_cable = inner.control.into_cable.load(Ordering::Relaxed);
-        let monitoring = into_cable || inner.control.monitoring.load(Ordering::Relaxed);
+        let monitoring = inner.control.monitoring.load(Ordering::Relaxed);
         let volume = if monitoring { inner.control.monitor_volume() } else { 0.0 };
         speakers.push(&mono[..frames], volume, captured_us);
-        if inner.control.virtual_enabled.load(Ordering::Relaxed) && !into_cable {
+        if into_cable || inner.control.virtual_enabled.load(Ordering::Relaxed) {
             virtual_mic.push(&mono[..frames], 1.0, captured_us);
         }
 
@@ -1106,17 +1108,17 @@ mod tests {
     /// Last monitored sample when an AI voice that says a constant 0.8 runs
     /// through `chain`.
     fn ai_voice_through(chain: &str) -> f32 {
-        ai_voice_to(chain, true, false)
+        ai_voice_to(chain, Some(1.0), false)[0]
     }
 
-    /// What reaches the output device at the end.
-    fn ai_voice_to(chain: &str, monitoring: bool, cable: bool) -> f32 {
+    /// What reaches the speakers and the virtual microphone at the end.
+    fn ai_voice_to(chain: &str, monitoring: Option<f32>, cable: bool) -> [f32; 2] {
         const BLOCK: usize = 128;
         let h = AudioEngineHandle::new(None);
         h.set_rvc_enabled(true);
         h.set_rvc_model_loaded(true);
         h.set_rvc_settings(RvcSettings { chunk_ms: 10.0, ..Default::default() });
-        h.set_monitoring(monitoring, 1.0);
+        h.set_monitoring(monitoring.is_some(), monitoring.unwrap_or(1.0));
         h.inner.control.into_cable.store(cable, Ordering::Relaxed);
         h.set_gain(1.0, 1.0);
 
@@ -1125,8 +1127,8 @@ mod tests {
             .send(EngineCommand::SwapChain { json: chain.into(), intensity: 1.0 })
             .unwrap();
         let (mut mic, mic_rx) = rtrb::RingBuffer::new(48_000);
-        let (mon_tx, mut monitor) = playout(48_000);
-        let (vm_tx, _vm) = playout(48_000);
+        let (mon_tx, monitor) = playout(48_000);
+        let (vm_tx, virtual_mic) = playout(48_000);
         let (in_tx, in_rx) = crossbeam_channel::bounded::<RvcChunk>(1);
         let (out_tx, out_rx) = crossbeam_channel::bounded::<RvcChunk>(4);
         let voice = std::thread::spawn(move || {
@@ -1154,16 +1156,23 @@ mod tests {
         engine.join().unwrap();
         voice.join().unwrap();
 
-        let mut out = vec![0.0; 9600];
-        monitor.fill(&mut out, 0);
-        out[9598]
+        [monitor, virtual_mic].map(|mut playout| {
+            let mut out = vec![0.0; 9600];
+            playout.fill(&mut out, 0);
+            out[9598]
+        })
     }
 
     #[test]
-    fn a_virtual_cable_gets_the_voice_without_monitoring() {
-        let chain = "[]";
-        assert!(ai_voice_to(chain, false, true) > 0.5);
-        assert_eq!(ai_voice_to(chain, false, false), 0.0);
+    fn a_chosen_cable_gets_the_voice_and_monitoring_is_heard_beside_it() {
+        // Not monitored: only the cable, and nothing on speakers.
+        let [speakers, cable] = ai_voice_to("[]", None, true);
+        assert!(speakers == 0.0 && cable > 0.5, "{speakers} {cable}");
+        assert_eq!(ai_voice_to("[]", None, false)[0], 0.0);
+        // Monitored softly: that is no concern of whoever listens to the cable.
+        let [speakers, softly] = ai_voice_to("[]", Some(0.25), true);
+        assert!((softly - cable).abs() < 0.01, "{softly} {cable}");
+        assert!((speakers - cable * 0.25).abs() < 0.01, "{speakers} {cable}");
     }
 
     #[test]

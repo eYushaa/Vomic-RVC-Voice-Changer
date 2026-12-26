@@ -159,6 +159,14 @@ export interface RvcModel {
     favorite: boolean;
 }
 
+/** What is chosen for a voice when it is added or changed. */
+export interface VoiceLook {
+    name: string;
+    icon: EffectIconName;
+    /** The stored index, another file to use instead, or null for none. */
+    indexPath: string | null;
+}
+
 export interface RvcSettings {
     /** Semitone transposition. */
     transpose: number;
