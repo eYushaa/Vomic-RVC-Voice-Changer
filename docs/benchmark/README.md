@@ -1,12 +1,13 @@
 # Benchmark: Vomic 2.0.0 and w-okada v3.0.3
 
-Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060, Ryzen 5 5600X, Windows 11. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
+Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060 with 12 GB of VRAM, Ryzen 5 5600X, Windows 11. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
 
 ## In short
 
-- **Sound:** an AI listener (Gemini) that was not told which program it was hearing preferred Vomic in 40 of 40 comparisons. Average rating at 20 ms: Vomic 8.6, w-okada 3.2. At 80 ms: 8.3 and 3.9.
+- **Sound:** an AI listener (Gemini) that was not told which program it was hearing preferred Vomic in 80 of 80 comparisons. Average rating, Vomic and w-okada: 10 ms: 8.6 and 2.0; 20 ms: 8.6 and 3.2; 40 ms: 8.3 and 3.5; 80 ms: 8.3 and 3.9.
 - **Speed:** Vomic is faster with 10 and 20 ms chunks. Both are equal at 40 ms. w-okada is about 1 ms faster at 80 ms.
 - **10 ms chunks:** w-okada can’t keep up on this card. With FP32, Vomic can’t either. With FP16 it can.
+- **What Gemini heard:** Vomic: natural, clean and smooth. w-okada: often metallic, with loud, raspy breaths. Its reason for every comparison is in [results.json](results.json).
 
 ## Every setting
 
@@ -35,30 +36,30 @@ Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % o
 
 ## Every language
 
-Blind rating from 0 to 10, and how much was misheard. Vomic FP16, w-okada FP32.
+Blind rating from 0 to 10, and how much was misheard, each as Vomic / w-okada. Vomic FP16, w-okada FP32.
 
-| Language | Direction | Vomic, 20 ms | w-okada, 20 ms | Vomic, 80 ms | w-okada, 80 ms | Misheard at 20 ms, Vomic | w-okada | Sounds |
-| :-- | :-- | --: | --: | --: | --: | --: | --: | :-- |
-| English | man to woman | 9 | 4 | 8 | 5 | 0.0 % | 0.0 % | [original](sounds/en_m.mp3), Vomic [20](sounds/en_m_v20.mp3) [80](sounds/en_m_v80.mp3), w-okada [20](sounds/en_m_o20.mp3) [80](sounds/en_m_o80.mp3) |
-| English | woman to man | 9 | 3 | 9 | 4 | 0.0 % | 0.0 % | [original](sounds/en_f.mp3), Vomic [20](sounds/en_f_v20.mp3) [80](sounds/en_f_v80.mp3), w-okada [20](sounds/en_f_o20.mp3) [80](sounds/en_f_o80.mp3) |
-| Turkish | man to woman | 8 | 3 | 8 | 3 | 0.0 % | 11.0 % | [original](sounds/tr_m.mp3), Vomic [20](sounds/tr_m_v20.mp3) [80](sounds/tr_m_v80.mp3), w-okada [20](sounds/tr_m_o20.mp3) [80](sounds/tr_m_o80.mp3) |
-| Turkish | woman to man | 9 | 3 | 9 | 4 | 0.7 % | 13.3 % | [original](sounds/tr_f.mp3), Vomic [20](sounds/tr_f_v20.mp3) [80](sounds/tr_f_v80.mp3), w-okada [20](sounds/tr_f_o20.mp3) [80](sounds/tr_f_o80.mp3) |
-| German | man to woman | 8 | 3 | 9 | 4 | 0.0 % | 3.2 % | [original](sounds/de_m.mp3), Vomic [20](sounds/de_m_v20.mp3) [80](sounds/de_m_v80.mp3), w-okada [20](sounds/de_m_o20.mp3) [80](sounds/de_m_o80.mp3) |
-| German | woman to man | 9 | 3 | 9 | 4 | 0.0 % | 0.0 % | [original](sounds/de_f.mp3), Vomic [20](sounds/de_f_v20.mp3) [80](sounds/de_f_v80.mp3), w-okada [20](sounds/de_f_o20.mp3) [80](sounds/de_f_o80.mp3) |
-| French | man to woman | 8 | 3 | 8 | 4 | 0.0 % | 6.6 % | [original](sounds/fr_m.mp3), Vomic [20](sounds/fr_m_v20.mp3) [80](sounds/fr_m_v80.mp3), w-okada [20](sounds/fr_m_o20.mp3) [80](sounds/fr_m_o80.mp3) |
-| French | woman to man | 9 | 4 | 8 | 4 | 0.0 % | 6.2 % | [original](sounds/fr_f.mp3), Vomic [20](sounds/fr_f_v20.mp3) [80](sounds/fr_f_v80.mp3), w-okada [20](sounds/fr_f_o20.mp3) [80](sounds/fr_f_o80.mp3) |
-| Russian | man to woman | 8 | 4 | 8 | 4 | 0.0 % | 2.8 % | [original](sounds/ru_m.mp3), Vomic [20](sounds/ru_m_v20.mp3) [80](sounds/ru_m_v80.mp3), w-okada [20](sounds/ru_m_o20.mp3) [80](sounds/ru_m_o80.mp3) |
-| Russian | woman to man | 9 | 3 | 8 | 3 | 0.0 % | 4.7 % | [original](sounds/ru_f.mp3), Vomic [20](sounds/ru_f_v20.mp3) [80](sounds/ru_f_v80.mp3), w-okada [20](sounds/ru_f_o20.mp3) [80](sounds/ru_f_o80.mp3) |
-| Chinese | man to woman | 8 | 3 | 8 | 3 | 0.0 % | 3.2 % | [original](sounds/zh_m.mp3), Vomic [20](sounds/zh_m_v20.mp3) [80](sounds/zh_m_v80.mp3), w-okada [20](sounds/zh_m_o20.mp3) [80](sounds/zh_m_o80.mp3) |
-| Chinese | woman to man | 9 | 3 | 9 | 4 | 0.0 % | 15.1 % | [original](sounds/zh_f.mp3), Vomic [20](sounds/zh_f_v20.mp3) [80](sounds/zh_f_v80.mp3), w-okada [20](sounds/zh_f_o20.mp3) [80](sounds/zh_f_o80.mp3) |
-| Spanish | man to woman | 8 | 3 | 8 | 4 | 0.0 % | 0.0 % | [original](sounds/es_m.mp3), Vomic [20](sounds/es_m_v20.mp3) [80](sounds/es_m_v80.mp3), w-okada [20](sounds/es_m_o20.mp3) [80](sounds/es_m_o80.mp3) |
-| Spanish | woman to man | 9 | 3 | 8 | 4 | 0.0 % | 0.0 % | [original](sounds/es_f.mp3), Vomic [20](sounds/es_f_v20.mp3) [80](sounds/es_f_v80.mp3), w-okada [20](sounds/es_f_o20.mp3) [80](sounds/es_f_o80.mp3) |
-| Hebrew | man to woman | 8 | 3 | 7 | 3 | 1.8 % | 14.0 % | [original](sounds/he_m.mp3), Vomic [20](sounds/he_m_v20.mp3) [80](sounds/he_m_v80.mp3), w-okada [20](sounds/he_m_o20.mp3) [80](sounds/he_m_o80.mp3) |
-| Hebrew | woman to man | 9 | 3 | 8 | 4 | 0.9 % | 24.6 % | [original](sounds/he_f.mp3), Vomic [20](sounds/he_f_v20.mp3) [80](sounds/he_f_v80.mp3), w-okada [20](sounds/he_f_o20.mp3) [80](sounds/he_f_o80.mp3) |
-| Persian | man to woman | 9 | 3 | 8 | 5 | 0.0 % | 4.0 % | [original](sounds/fa_m.mp3), Vomic [20](sounds/fa_m_v20.mp3) [80](sounds/fa_m_v80.mp3), w-okada [20](sounds/fa_m_o20.mp3) [80](sounds/fa_m_o80.mp3) |
-| Persian | woman to man | 9 | 3 | 8 | 4 | 0.8 % | 7.2 % | [original](sounds/fa_f.mp3), Vomic [20](sounds/fa_f_v20.mp3) [80](sounds/fa_f_v80.mp3), w-okada [20](sounds/fa_f_o20.mp3) [80](sounds/fa_f_o80.mp3) |
-| Arabic | man to woman | 8 | 3 | 8 | 3 | 3.8 % | 6.0 % | [original](sounds/ar_m.mp3), Vomic [20](sounds/ar_m_v20.mp3) [80](sounds/ar_m_v80.mp3), w-okada [20](sounds/ar_m_o20.mp3) [80](sounds/ar_m_o80.mp3) |
-| Arabic | woman to man | 9 | 3 | 9 | 4 | 1.5 % | 14.3 % | [original](sounds/ar_f.mp3), Vomic [20](sounds/ar_f_v20.mp3) [80](sounds/ar_f_v80.mp3), w-okada [20](sounds/ar_f_o20.mp3) [80](sounds/ar_f_o80.mp3) |
+| Language | Direction | 10 ms | 20 ms | 40 ms | 80 ms | Misheard at 20 ms | Sounds |
+| :-- | :-- | :-: | :-: | :-: | :-: | :-: | :-- |
+| English | man to woman | **9** / 2 | **9** / 4 | **8** / 5 | **8** / 5 | 0.0 % / 0.0 % | [original](sounds/en_m.mp3), Vomic [20](sounds/en_m_v20.mp3) [80](sounds/en_m_v80.mp3), w-okada [20](sounds/en_m_o20.mp3) [80](sounds/en_m_o80.mp3) |
+| English | woman to man | **9** / 2 | **9** / 3 | **9** / 3 | **9** / 4 | 0.0 % / 0.0 % | [original](sounds/en_f.mp3), Vomic [20](sounds/en_f_v20.mp3) [80](sounds/en_f_v80.mp3), w-okada [20](sounds/en_f_o20.mp3) [80](sounds/en_f_o80.mp3) |
+| Turkish | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **8** / 3 | 0.0 % / 11.0 % | [original](sounds/tr_m.mp3), Vomic [20](sounds/tr_m_v20.mp3) [80](sounds/tr_m_v80.mp3), w-okada [20](sounds/tr_m_o20.mp3) [80](sounds/tr_m_o80.mp3) |
+| Turkish | woman to man | **9** / 2 | **9** / 3 | **8** / 3 | **9** / 4 | 0.7 % / 13.3 % | [original](sounds/tr_f.mp3), Vomic [20](sounds/tr_f_v20.mp3) [80](sounds/tr_f_v80.mp3), w-okada [20](sounds/tr_f_o20.mp3) [80](sounds/tr_f_o80.mp3) |
+| German | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **9** / 4 | 0.0 % / 3.2 % | [original](sounds/de_m.mp3), Vomic [20](sounds/de_m_v20.mp3) [80](sounds/de_m_v80.mp3), w-okada [20](sounds/de_m_o20.mp3) [80](sounds/de_m_o80.mp3) |
+| German | woman to man | **9** / 2 | **9** / 3 | **8** / 3 | **9** / 4 | 0.0 % / 0.0 % | [original](sounds/de_f.mp3), Vomic [20](sounds/de_f_v20.mp3) [80](sounds/de_f_v80.mp3), w-okada [20](sounds/de_f_o20.mp3) [80](sounds/de_f_o80.mp3) |
+| French | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **8** / 4 | 0.0 % / 6.6 % | [original](sounds/fr_m.mp3), Vomic [20](sounds/fr_m_v20.mp3) [80](sounds/fr_m_v80.mp3), w-okada [20](sounds/fr_m_o20.mp3) [80](sounds/fr_m_o80.mp3) |
+| French | woman to man | **9** / 2 | **9** / 4 | **9** / 4 | **8** / 4 | 0.0 % / 6.2 % | [original](sounds/fr_f.mp3), Vomic [20](sounds/fr_f_v20.mp3) [80](sounds/fr_f_v80.mp3), w-okada [20](sounds/fr_f_o20.mp3) [80](sounds/fr_f_o80.mp3) |
+| Russian | man to woman | **8** / 2 | **8** / 4 | **8** / 4 | **8** / 4 | 0.0 % / 2.8 % | [original](sounds/ru_m.mp3), Vomic [20](sounds/ru_m_v20.mp3) [80](sounds/ru_m_v80.mp3), w-okada [20](sounds/ru_m_o20.mp3) [80](sounds/ru_m_o80.mp3) |
+| Russian | woman to man | **9** / 2 | **9** / 3 | **9** / 4 | **8** / 3 | 0.0 % / 4.7 % | [original](sounds/ru_f.mp3), Vomic [20](sounds/ru_f_v20.mp3) [80](sounds/ru_f_v80.mp3), w-okada [20](sounds/ru_f_o20.mp3) [80](sounds/ru_f_o80.mp3) |
+| Chinese | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **8** / 3 | 0.0 % / 3.2 % | [original](sounds/zh_m.mp3), Vomic [20](sounds/zh_m_v20.mp3) [80](sounds/zh_m_v80.mp3), w-okada [20](sounds/zh_m_o20.mp3) [80](sounds/zh_m_o80.mp3) |
+| Chinese | woman to man | **9** / 2 | **9** / 3 | **8** / 3 | **9** / 4 | 0.0 % / 15.1 % | [original](sounds/zh_f.mp3), Vomic [20](sounds/zh_f_v20.mp3) [80](sounds/zh_f_v80.mp3), w-okada [20](sounds/zh_f_o20.mp3) [80](sounds/zh_f_o80.mp3) |
+| Spanish | man to woman | **8** / 2 | **8** / 3 | **8** / 4 | **8** / 4 | 0.0 % / 0.0 % | [original](sounds/es_m.mp3), Vomic [20](sounds/es_m_v20.mp3) [80](sounds/es_m_v80.mp3), w-okada [20](sounds/es_m_o20.mp3) [80](sounds/es_m_o80.mp3) |
+| Spanish | woman to man | **9** / 2 | **9** / 3 | **8** / 4 | **8** / 4 | 0.0 % / 0.0 % | [original](sounds/es_f.mp3), Vomic [20](sounds/es_f_v20.mp3) [80](sounds/es_f_v80.mp3), w-okada [20](sounds/es_f_o20.mp3) [80](sounds/es_f_o80.mp3) |
+| Hebrew | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **7** / 3 | 1.8 % / 14.0 % | [original](sounds/he_m.mp3), Vomic [20](sounds/he_m_v20.mp3) [80](sounds/he_m_v80.mp3), w-okada [20](sounds/he_m_o20.mp3) [80](sounds/he_m_o80.mp3) |
+| Hebrew | woman to man | **9** / 2 | **9** / 3 | **9** / 4 | **8** / 4 | 0.9 % / 24.6 % | [original](sounds/he_f.mp3), Vomic [20](sounds/he_f_v20.mp3) [80](sounds/he_f_v80.mp3), w-okada [20](sounds/he_f_o20.mp3) [80](sounds/he_f_o80.mp3) |
+| Persian | man to woman | **8** / 2 | **9** / 3 | **8** / 4 | **8** / 5 | 0.0 % / 4.0 % | [original](sounds/fa_m.mp3), Vomic [20](sounds/fa_m_v20.mp3) [80](sounds/fa_m_v80.mp3), w-okada [20](sounds/fa_m_o20.mp3) [80](sounds/fa_m_o80.mp3) |
+| Persian | woman to man | **9** / 2 | **9** / 3 | **8** / 4 | **8** / 4 | 0.8 % / 7.2 % | [original](sounds/fa_f.mp3), Vomic [20](sounds/fa_f_v20.mp3) [80](sounds/fa_f_v80.mp3), w-okada [20](sounds/fa_f_o20.mp3) [80](sounds/fa_f_o80.mp3) |
+| Arabic | man to woman | **8** / 2 | **8** / 3 | **8** / 3 | **8** / 3 | 3.8 % / 6.0 % | [original](sounds/ar_m.mp3), Vomic [20](sounds/ar_m_v20.mp3) [80](sounds/ar_m_v80.mp3), w-okada [20](sounds/ar_m_o20.mp3) [80](sounds/ar_m_o80.mp3) |
+| Arabic | woman to man | **9** / 2 | **9** / 3 | **9** / 3 | **9** / 4 | 1.5 % / 14.3 % | [original](sounds/ar_f.mp3), Vomic [20](sounds/ar_f_v20.mp3) [80](sounds/ar_f_v80.mp3), w-okada [20](sounds/ar_f_o20.mp3) [80](sounds/ar_f_o80.mp3) |
 
 Vomic was understood almost completely in every language. w-okada was understood completely in English and Spanish at 20 ms, and least well in Hebrew, Turkish, Arabic and Chinese.
 
@@ -89,6 +90,7 @@ Real app, real microphone, into a virtual cable. We did not measure this for w-o
 - Ten languages, one man and one woman in each, 15 seconds, 48 kHz mono. The voices were read by Fish Audio S3. The same story in every language.
 - Both programs used the same two voice models, RMVPE, no index and consonant protection of 0.33. No noise filter, gate or level matching. Pitch +8 semitones from man to woman, −12 from woman to man.
 - Chunks were handed over at the speed of speech, one program at a time. This matters: the graphics card slows itself down while it waits. Vomic converts an 80 ms chunk in about 8 ms when chunks follow each other without pauses, and in about 29 ms at the speed of speech.
+- Vomic ran at high priority on the processor and the graphics card, as the app always does. The option “AI voice first on the graphics card” was off, as it is by default. Windows was on the “High performance” power plan for both programs. The power mode of the NVIDIA driver was not changed.
 - Vomic crossfade: 8, 18, 60 and 60 ms for chunks of 10, 20, 40 and 80 ms. It ran with CUDA.
 - w-okada crossfade: 10, 20, 40 and 50 ms. Context 0.4 s, rolling pitch detection, “original” mode, DirectML. It was asked for FP16 as well, but reported that it ran FP32 (“fp16 requested: not offered by this form, running fp32”), so it is listed once.
 - For the blind test, both versions were made equally loud and called A and B in random order. Vomic was A in half of the comparisons.

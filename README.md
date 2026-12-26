@@ -47,12 +47,12 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 
 | Chunk | Vomic<br>🟢 better sound | w-okada v3 | Vomic<br>sound (0–10) | w-okada v3<br>sound (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5.8 ms** | 13.1 ms<br>🔴 **can’t keep up** | – | – |
+| 10 ms | **5.8 ms** | 13.1 ms<br>🔴 **can’t keep up** | **8.6** | 2.0 |
 | 20 ms | **8.5 ms** | 13.8 ms | **8.6** | 3.2 |
-| 40 ms | 16.6 ms | 16.6 ms | – | – |
+| 40 ms | 16.6 ms | 16.6 ms | **8.3** | 3.5 |
 | 80 ms | 29.0 ms | **27.9 ms** | **8.3** | 3.9 |
 
-**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 40 comparisons.** Vomic is faster at 10 and 20 ms, both are equal at 40 ms, and w-okada is about 1 ms faster at 80 ms. A chunk has to be converted faster than it lasts, or the voice breaks up.
+**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 80 comparisons.** Vomic is faster at 10 and 20 ms, both are equal at 40 ms, and w-okada is about 1 ms faster at 80 ms. A chunk has to be converted faster than it lasts, or the voice breaks up.
 
 ### 🔊 Listen
 
@@ -82,6 +82,10 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 Each number is a chunk length in ms and opens the sound. Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fish Audio S3.
 
 [All numbers, the method and the sound files](docs/benchmark/README.md)
+
+**What Gemini heard:** Vomic sounds natural, clean and smooth (8.4 out of 10 on average). w-okada v3 often sounds metallic, with loud, raspy breaths (3.1 out of 10).
+
+**Test card:** NVIDIA GeForce RTX 3060, the version with 12 GB of VRAM.
 
 ## ⚡ Vomic and w-okada
 

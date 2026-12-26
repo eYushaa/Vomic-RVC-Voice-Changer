@@ -7172,6 +7172,286 @@
    "prefer": "vomic",
    "reason": "A sounds natural and clear with clean words and only slight strain on high peaks, while B has heavy metallic warble, raspy breaths, and gurgly pitch breakup on emphatic words.",
    "A": "vomic"
+  },
+  "ar_f_40": {
+   "vomic": 9.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A sounds like a natural, clear male voice, while B has harsh metallic buzzing, raspy gurgling, and loud breath noise.",
+   "A": "vomic"
+  },
+  "ar_m_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A produces a clean, natural female voice with clear words, while B sounds tinny, metallic, and warbly with harsh breaths.",
+   "A": "vomic"
+  },
+  "de_f_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A has a warm, smooth male voice with crisp articulation, while B sounds hollow and robotic with metallic buzzing and noisy breaths.",
+   "A": "vomic"
+  },
+  "de_m_40": {
+   "okada_v3": 3.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B sounds like a clean, natural female voice with clear words, while A is metallic, buzzy, and warbly with harsh breath artifacts.",
+   "A": "okada_v3"
+  },
+  "en_f_40": {
+   "vomic": 9.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A delivers a smooth, natural male voice with clean pronunciation, while B is hollow and metallic with robotic buzzing and loud raspy breaths.",
+   "A": "vomic"
+  },
+  "en_m_40": {
+   "okada_v3": 5.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B has a smooth, natural-sounding female voice with clean words, while A has harsh scratchy breath intakes, a tinny metallic tone, and slight gurgle on words like \"sea\" and \"word\".",
+   "A": "okada_v3"
+  },
+  "es_f_40": {
+   "okada_v3": 4.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B produces a clear, natural male voice with crisp Spanish consonants and clean breaths, while A starts with a brief glitch, turns breaths into loud raspy noise, and sounds muffled and metallic.",
+   "A": "okada_v3"
+  },
+  "es_m_40": {
+   "vomic": 8.0,
+   "okada_v3": 4.0,
+   "prefer": "vomic",
+   "reason": "A keeps a smooth, articulate female voice with clean breaths, while B has harsh scratchy breath gasps, a hollow metallic buzz, and crackly breakup on words like \"escarcha\" and \"rosa\".",
+   "A": "vomic"
+  },
+  "fa_f_40": {
+   "okada_v3": 4.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B sounds warm and natural with clear Persian consonants and smooth transitions, while A has a slight glitch at the start, loud noisy breath inhales, and a muffled, buzzy gurgle throughout.",
+   "A": "okada_v3"
+  },
+  "fa_m_40": {
+   "vomic": 8.0,
+   "okada_v3": 4.0,
+   "prefer": "vomic",
+   "reason": "A delivers a clean, natural female voice with crisp words and smooth breaths, while B adds loud scratchy breath gasps, a hollow metallic buzz, and rough gurgly distortion on consonants.",
+   "A": "vomic"
+  },
+  "fr_f_40": {
+   "okada_v3": 4.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "B sounds like a clean, natural male voice with crisp French words, while A has loud raspy breath glitches, metallic gurgle, and muffled consonants.",
+   "A": "okada_v3"
+  },
+  "fr_m_40": {
+   "okada_v3": 3.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B delivers a clear, natural female voice with smooth phrasing, whereas A is metallic and warbling with harsh breath noises and broken words like \"première\" and \"ciel\".",
+   "A": "okada_v3"
+  },
+  "he_f_40": {
+   "okada_v3": 4.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "B has a warm, natural male voice with clean Hebrew consonants and smooth breaths, while A has loud raspy inhales, hollow metallic buzz, and slurred speech.",
+   "A": "okada_v3"
+  },
+  "he_m_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A sounds like a clear, natural female voice with crisp Hebrew diction, while B has harsh metallic buzz, raspy choking breath artifacts, and warbling consonants.",
+   "A": "vomic"
+  },
+  "ru_f_40": {
+   "okada_v3": 4.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "B is a clean, natural male voice with crisp Russian pronunciation, whereas A has harsh raspy breath bursts, hollow metallic distortion, and gurgly consonants.",
+   "A": "okada_v3"
+  },
+  "ru_m_40": {
+   "okada_v3": 4.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B sounds natural and clear throughout, while A has harsh raspy breath artifacts and metallic warbling on several syllables.",
+   "A": "okada_v3"
+  },
+  "tr_f_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A is a clean, natural-sounding male voice with clear consonants, while B has heavy metallic gurgling, loud distorted breath gasps, and a buzzy rumble at the end.",
+   "A": "vomic"
+  },
+  "tr_m_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A sounds smooth and natural with clear pronunciation, while B has tinny metallic warbling, gurgly vowels, and loud raspy breaths between sentences.",
+   "A": "vomic"
+  },
+  "zh_f_40": {
+   "vomic": 8.0,
+   "okada_v3": 3.0,
+   "prefer": "vomic",
+   "reason": "A delivers a warm, clean male voice with clear tones, while B sounds hollow and metallic with gurgling pitch warbles and harsh distorted breaths.",
+   "A": "vomic"
+  },
+  "zh_m_40": {
+   "okada_v3": 3.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B is smooth and clear with a natural female tone, while A has harsh gaspy breaths, metallic warbling, and breaks up noticeably on louder words.",
+   "A": "okada_v3"
+  },
+  "ar_f_10": {
+   "vomic": 9.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A sounds like a natural, clear male voice with intact Arabic words, while B is heavily chopped, drops words and syllables, and has muffled, gaspy distortion.",
+   "A": "vomic"
+  },
+  "ar_m_10": {
+   "vomic": 8.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A delivers a clean, natural female voice with intact phrasing and only slight thinness, while B cuts off syllables and words with loud raspy breaths and metallic breaks.",
+   "A": "vomic"
+  },
+  "de_f_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "B sounds like a smooth, natural German male voice with crisp articulation, while A is broken and choppy, skipping words like \"Winter\" and \"schliefen\" with harsh gasps.",
+   "A": "okada_v3"
+  },
+  "de_m_10": {
+   "okada_v3": 2.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "B produces a clear, natural female voice preserving pacing and intonation, while A drops words and syllables throughout with harsh raspy breaths and garbled, metallic sound.",
+   "A": "okada_v3"
+  },
+  "en_f_10": {
+   "vomic": 9.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A has a natural, steady male voice with clean English pronunciation and smooth timing, while B is severely chopped, dropping syllables and words with loud gasps and garbled distortion.",
+   "A": "vomic"
+  },
+  "en_m_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "A repeatedly drops words and syllables with harsh, choppy splices and breathy glitches, while B sounds like a natural, smooth female voice with every word clear.",
+   "A": "okada_v3"
+  },
+  "es_f_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "A cuts out syllables and clips the ending with a muffled, choppy sound, while B produces a clean, warm, natural male voice with all words intact.",
+   "A": "okada_v3"
+  },
+  "es_m_10": {
+   "vomic": 8.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A delivers a clear, expressive, natural female voice with only light rasp on loud words, while B drops words and syllables with harsh, raspy cuts throughout.",
+   "A": "vomic"
+  },
+  "fa_f_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "A skips syllables and phrases with muffled, jarring splices and clipped breaths, while B sounds smooth, crisp, and natural as a male voice.",
+   "A": "okada_v3"
+  },
+  "fa_m_10": {
+   "okada_v3": 2.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "A chops out words, adds raspy glitches, and cuts off the ending, while B stays natural and fully intelligible as a female voice with only slight edge on emphatic consonants.",
+   "A": "okada_v3"
+  },
+  "fr_f_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "A drops words and syllables with abrupt cuts and muffled, raspy metallic distortion, while B sounds like a clean, warm, natural male voice with every word intact.",
+   "A": "okada_v3"
+  },
+  "fr_m_10": {
+   "vomic": 8.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A delivers a clear, expressive, natural-sounding female voice with only slight roughness on a few loud syllables, while B chops out words with harsh glitchy splices and strained metallic warble.",
+   "A": "vomic"
+  },
+  "he_f_10": {
+   "vomic": 9.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A produces a smooth, natural male voice with crisp, complete Hebrew words, while B skips syllables and words with sharp splice clicks and muffled, gurgly metallic distortion.",
+   "A": "vomic"
+  },
+  "he_m_10": {
+   "vomic": 8.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A sounds like a lively, natural female voice with clear, intact speech and only mild roughness on guttural consonants, while B is heavily chopped with clicks and buzzy, breathy distortion.",
+   "A": "vomic"
+  },
+  "ru_f_10": {
+   "vomic": 9.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A gives a clean, warm, natural-sounding male voice with smooth pacing and every word intact, while B cuts out words and syllables with harsh splices, muffled tone, and raspy metallic noise.",
+   "A": "vomic"
+  },
+  "ru_m_10": {
+   "okada_v3": 2.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "A skips words and syllables with harsh raspy, choppy distortion, while B is a clean, natural female voice with every word intact.",
+   "A": "okada_v3"
+  },
+  "tr_f_10": {
+   "okada_v3": 2.0,
+   "vomic": 9.0,
+   "prefer": "vomic",
+   "reason": "A drops words and suffers from muffled gurgling, raspy breaths, and static bursts, while B sounds like a crisp, natural male voice throughout.",
+   "A": "okada_v3"
+  },
+  "tr_m_10": {
+   "vomic": 8.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A delivers a clear, natural female voice with only light breathiness on stressed words, whereas B cuts out words and breaks up with raspy warbles.",
+   "A": "vomic"
+  },
+  "zh_f_10": {
+   "vomic": 9.0,
+   "okada_v3": 2.0,
+   "prefer": "vomic",
+   "reason": "A produces a warm, smooth male voice with clear words and tones, while B drops multiple words and has loud raspy breath spikes and metallic garbling.",
+   "A": "vomic"
+  },
+  "zh_m_10": {
+   "okada_v3": 2.0,
+   "vomic": 8.0,
+   "prefer": "vomic",
+   "reason": "A is choppy and skips words with metallic squeaks and harsh raspy bursts, while B keeps every word clear in a natural-sounding female voice.",
+   "A": "okada_v3"
   }
  }
 }
