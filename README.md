@@ -43,12 +43,21 @@ Use it in Discord, in games and on stream. 35 effects, a noise filter and record
 
 **In short:** on this card Vomic answers sooner and sounds cleaner live. w-okada runs on far more hardware and is a much smaller download.
 
+<p align="center"><b>Time to convert one chunk (shorter is better)</b><br><img src="docs/images/convert.svg" alt="Time to convert one chunk (shorter is better)" width="92%"></p>
+
+| Chunk (RTX 3060) | Vomic | w-okada v3 |
+| :-- | :-: | :-: |
+| 10 ms | **6 ms** | 13 ms (cannot keep up) |
+| 20 ms | **9 ms** | 14 ms |
+| 80 ms (default of w-okada) | **21 ms** | 28 ms |
+
+A chunk has to be converted faster than it lasts, or the voice breaks up. That is why w-okada cannot run live with 10 ms chunks on this card.
+
 <p align="center"><b>Delay from microphone to virtual cable (shorter is better)</b><br><img src="docs/images/latency.svg" alt="Delay from microphone to virtual cable (shorter is better)" width="92%"></p>
 
 | RTX 3060 | Vomic<br>10 ms chunks | w-okada v3<br>20 ms chunks | w-okada v3<br>80 ms chunks (default) |
 | :-- | :-: | :-: | :-: |
 | Total delay (ms) | **39–42** | ≈ 71 | ≈ 175 |
-| Converting one chunk (ms) | **6** | 14 | 28 |
 | Sound rating (0–10) | **8.5** | 5.9 | 6.3 |
 | Misunderstood words (of 85) | **2** | 5 | 2 |
 | Long recording: sound rating (0–10) | **9.0** | 5.4 | 7.0 |

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { RvcModel } from "@/core/effects/types";
 import { DEFAULT_SETTINGS, useSettingsStore } from "@/state/useSettingsStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
@@ -52,6 +52,19 @@ describe("AiVoiceCard", () => {
 
         fireEvent.click(screen.getByRole("button", { name: /AI Voice/ }));
         expect(screen.getByRole("radiogroup", { name: "Voice" })).toBeTruthy();
+    });
+
+    it("shows how fast the voice is converted", async () => {
+        mocks.list = [model("Nova", true)];
+        useLibraryStore.setState({ models: mocks.list as RvcModel[] });
+        useSettingsStore.getState().patch({ ai: { rvcEnabled: true, rvcModelId: "Nova" } });
+        useAppStore.setState({ latencyMs: 40 });
+        useAppStore.getState().setConvertMs(6.2);
+        render(<AiVoiceCard />);
+        expect(await screen.findByText("Nova · converted in 6 ms · 40 ms behind you")).toBeTruthy();
+        act(() => useAppStore.getState().setConvertMs(null));
+        expect(screen.getByText("Nova · 40 ms behind you")).toBeTruthy();
+        useAppStore.setState({ latencyMs: 0 });
     });
 
     it("chooses the microphone's noise filter", () => {

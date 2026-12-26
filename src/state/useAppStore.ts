@@ -80,6 +80,9 @@ interface AppState {
     setOutputGain: (value: number) => void;
     latencyMs: number;
     setLatencyMs: (value: number) => void;
+    /** Time the AI voice needs to change one piece of sound, in whole ms. */
+    convertMs: number | null;
+    setConvertMs: (value: number | null) => void;
 
     /* recording */
     isRecording: boolean;
@@ -190,6 +193,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     setOutputGain: (value) => set({ outputGain: clamp(value, 0, 2) }),
     latencyMs: 0,
     setLatencyMs: (value) => set({ latencyMs: Math.max(0, value) }),
+    convertMs: null,
+    setConvertMs: (value) => set({ convertMs: value !== null && value > 0 ? Math.max(1, Math.round(value)) : null }),
 
     isRecording: false,
     isPaused: false,

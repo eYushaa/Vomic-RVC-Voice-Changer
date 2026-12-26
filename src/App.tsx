@@ -31,9 +31,10 @@ export default function App() {
         let offPerf: (() => void) | null = null;
         if (isTauri()) {
             void subscribe(VOMIC_EVENTS.perf, (perf) => {
-                if (active && Number.isFinite(perf.latencyMs)) {
-                    useAppStore.getState().setLatencyMs(perf.latencyMs);
-                }
+                if (!active) return;
+                const app = useAppStore.getState();
+                if (Number.isFinite(perf.latencyMs)) app.setLatencyMs(perf.latencyMs);
+                app.setConvertMs(perf.inferenceMs);
             }).then((u) => {
                 if (active) offPerf = u;
                 else u();

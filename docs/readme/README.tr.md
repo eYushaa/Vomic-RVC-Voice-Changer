@@ -43,12 +43,21 @@ Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtre
 
 **Kısaca:** Bu kartta Vomic daha az gecikiyor ve canlıda daha temiz ses veriyor. w-okada ise çok daha fazla donanımda çalışıyor ve indirmesi çok daha küçük.
 
+<p align="center"><b>Bir parçayı çevirme süresi (kısa olan daha iyi)</b><br><img src="../images/convert.svg" alt="Bir parçayı çevirme süresi (kısa olan daha iyi)" width="92%"></p>
+
+| Parça (RTX 3060) | Vomic | w-okada v3 |
+| :-- | :-: | :-: |
+| 10 ms | **6 ms** | 13 ms (yetişemiyor) |
+| 20 ms | **9 ms** | 14 ms |
+| 80 ms (w-okada varsayılanı) | **21 ms** | 28 ms |
+
+Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir. w-okada bu yüzden bu kartta 10 ms’lik parçalarla canlı çalışamıyor.
+
 <p align="center"><b>Mikrofondan sanal kabloya gecikme (kısa olan daha iyi)</b><br><img src="../images/latency.svg" alt="Mikrofondan sanal kabloya gecikme (kısa olan daha iyi)" width="92%"></p>
 
 | RTX 3060 | Vomic<br>10 ms’lik parçalar | w-okada v3<br>20 ms’lik parçalar | w-okada v3<br>80 ms’lik parçalar (varsayılan) |
 | :-- | :-: | :-: | :-: |
 | Toplam gecikme (ms) | **39–42** | ≈ 71 | ≈ 175 |
-| Bir parçayı çevirme (ms) | **6** | 14 | 28 |
 | Ses puanı (0–10) | **8,5** | 5,9 | 6,3 |
 | Yanlış anlaşılan kelime (85’te) | **2** | 5 | 2 |
 | Uzun kayıt: ses puanı (0–10) | **9,0** | 5,4 | 7,0 |

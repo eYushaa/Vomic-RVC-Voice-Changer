@@ -45,6 +45,7 @@ export function AiVoiceCard() {
     const rvc = useSettingsStore((s) => s.settings.ai.rvc);
     const setView = useAppStore((s) => s.setView);
     const latencyMs = useAppStore((s) => s.latencyMs);
+    const convertMs = useAppStore((s) => s.convertMs);
     const noise = noiseChoice(useNoiseFilter());
     const { models, loaded, status, busyId, importing, progress, load, importModel } = useRvc();
     const open = useAppStore((s) => s.aiVoiceOpen);
@@ -85,7 +86,13 @@ export function AiVoiceCard() {
                 : !enabled
                   ? "Off · turn your voice into another one"
                   : loaded
-                    ? `${loaded.name}${latencyMs > 0 ? ` · ${latencyMs.toFixed(0)} ms behind you` : ""}`
+                    ? [
+                          loaded.name,
+                          convertMs !== null && `converted in ${convertMs} ms`,
+                          latencyMs > 0 && `${latencyMs.toFixed(0)} ms behind you`,
+                      ]
+                          .filter(Boolean)
+                          .join(" · ")
                     : "Click to choose a voice";
 
     return (

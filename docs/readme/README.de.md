@@ -43,12 +43,21 @@ Für Discord, Spiele und Streams. 35 Effekte, ein Rauschfilter und eine Aufnahme
 
 **Kurz gesagt:** Auf dieser Karte antwortet Vomic schneller und klingt live sauberer. w-okada läuft auf deutlich mehr Hardware und ist ein viel kleinerer Download.
 
+<p align="center"><b>Zeit zum Umwandeln eines Blocks (kürzer ist besser)</b><br><img src="../images/convert.svg" alt="Zeit zum Umwandeln eines Blocks (kürzer ist besser)" width="92%"></p>
+
+| Block (RTX 3060) | Vomic | w-okada v3 |
+| :-- | :-: | :-: |
+| 10 ms | **6 ms** | 13 ms (kommt nicht mit) |
+| 20 ms | **9 ms** | 14 ms |
+| 80 ms (Standard bei w-okada) | **21 ms** | 28 ms |
+
+Ein Block muss schneller umgewandelt werden, als er dauert, sonst reißt die Stimme ab. Deshalb läuft w-okada auf dieser Karte mit 10-ms-Blöcken nicht live.
+
 <p align="center"><b>Verzögerung vom Mikrofon bis zum virtuellen Kabel (kürzer ist besser)</b><br><img src="../images/latency.svg" alt="Verzögerung vom Mikrofon bis zum virtuellen Kabel (kürzer ist besser)" width="92%"></p>
 
 | RTX 3060 | Vomic<br>10-ms-Blöcke | w-okada v3<br>20-ms-Blöcke | w-okada v3<br>80-ms-Blöcke (Standard) |
 | :-- | :-: | :-: | :-: |
 | Gesamte Verzögerung (ms) | **39–42** | ≈ 71 | ≈ 175 |
-| Umwandlung eines Blocks (ms) | **6** | 14 | 28 |
 | Klangnote (0–10) | **8,5** | 5,9 | 6,3 |
 | Falsch verstandene Wörter (von 85) | **2** | 5 | 2 |
 | Lange Aufnahme: Klangnote (0–10) | **9,0** | 5,4 | 7,0 |
