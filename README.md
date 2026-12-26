@@ -59,7 +59,8 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 
 **An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 80 comparisons.** Vomic is faster at every chunk length. A chunk has to be converted faster than it lasts, or the voice breaks up.
 
-### 🔊 Listen
+<details>
+<summary><h3>🔊 Listen</h3></summary>
 
 <details open>
 <summary><b>English</b></summary>
@@ -158,6 +159,8 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 | :-- | :-: | :-: | :-: |
 | man → woman | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
 | woman → man | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
 
 </details>
 

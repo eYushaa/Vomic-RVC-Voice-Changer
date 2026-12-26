@@ -59,7 +59,8 @@ Vomic und [w-okada v3](https://github.com/w-okada/voice-changer) haben auf derse
 
 **Eine KI (Gemini), die nicht wusste, welches Programm sie hörte, zog Vomic in allen 80 Vergleichen vor.** Vomic ist bei jeder Blocklänge schneller. Ein Block muss schneller umgewandelt werden, als er dauert, sonst reißt die Stimme ab.
 
-### 🔊 Anhören
+<details>
+<summary><h3>🔊 Anhören</h3></summary>
 
 <details open>
 <summary><b>English</b></summary>
@@ -158,6 +159,8 @@ Vomic und [w-okada v3](https://github.com/w-okada/voice-changer) haben auf derse
 | :-- | :-: | :-: | :-: |
 | Mann → Frau | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
 | Frau → Mann | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
 
 </details>
 

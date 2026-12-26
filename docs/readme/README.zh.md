@@ -59,7 +59,8 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 
 **一个不知道自己在听哪个程序的 AI（Gemini）在全部 80 次对比中都选择了 Vomic。** 无论哪种分块长度，Vomic 都更快。转换一个分块的时间必须短于分块本身的长度，否则声音会断断续续。
 
-### 🔊 试听
+<details>
+<summary><h3>🔊 试听</h3></summary>
 
 <details open>
 <summary><b>English</b></summary>
@@ -158,6 +159,8 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 | :-- | :-: | :-: | :-: |
 | 男 → 女 | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
 | 女 → 男 | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
 
 </details>
 

@@ -59,7 +59,8 @@ Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060�
 
 **Hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini), 80 karşılaştırmanın hepsinde Vomic’i seçti.** Vomic bütün parça uzunluklarında daha hızlı. Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir.
 
-### 🔊 Dinle
+<details>
+<summary><h3>🔊 Dinle</h3></summary>
 
 <details open>
 <summary><b>English</b></summary>
@@ -158,6 +159,8 @@ Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060�
 | :-- | :-: | :-: | :-: |
 | erkek → kadın | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
 | kadın → erkek | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
 
 </details>
 

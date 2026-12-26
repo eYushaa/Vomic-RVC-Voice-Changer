@@ -59,7 +59,8 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 
 **ИИ (Gemini), не знавший, какую программу он слушает, предпочёл Vomic во всех 80 сравнениях.** Vomic быстрее при любой длине блока. Блок нужно преобразовать быстрее, чем он длится, иначе голос прерывается.
 
-### 🔊 Послушать
+<details>
+<summary><h3>🔊 Послушать</h3></summary>
 
 <details open>
 <summary><b>English</b></summary>
@@ -158,6 +159,8 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 | :-- | :-: | :-: | :-: |
 | мужской → женский | [▶](https://vomic-rvc.github.io/bench/ar_m.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_m_o80.mp3) |
 | женский → мужской | [▶](https://vomic-rvc.github.io/bench/ar_f.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ar_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ar_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ar_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ar_f_o80.mp3) |
+
+</details>
 
 </details>
 
