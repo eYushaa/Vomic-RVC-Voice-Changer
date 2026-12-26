@@ -336,8 +336,8 @@ function AppearanceTab() {
 /* ---------------------------------------------------------------- ai perf */
 
 const PRESET_RVC: Record<PerfPreset, Partial<RvcSettings>> = {
-    lowLatency: { chunkMs: 40, crossfadeMs: 60, bufferMs: 80, filterRadius: 3, precision: "fp16" },
-    balanced: { chunkMs: 80, crossfadeMs: 60, bufferMs: 160, filterRadius: 3, precision: "fp16" },
+    lowLatency: { chunkMs: 40, crossfadeMs: 18, bufferMs: 80, filterRadius: 3, precision: "fp16" },
+    balanced: { chunkMs: 80, crossfadeMs: 18, bufferMs: 160, filterRadius: 3, precision: "fp16" },
     highQuality: { chunkMs: 160, crossfadeMs: 80, bufferMs: 320, filterRadius: 5, precision: "fp32" },
 };
 

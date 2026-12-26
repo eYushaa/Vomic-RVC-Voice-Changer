@@ -41,12 +41,12 @@ export function updateRvcSettings(change: Partial<RvcSettings>, perfPreset?: Per
 
 /**
  * Settings that go with a chunk length. The look-ahead (`crossfadeMs`) decides
- * how robotic the voice is, but every millisecond of it is delay. Chunks up to
- * 20 ms are chosen for the quickest answer and get little. They only keep up
- * with FP16 and a pitch method that runs on the graphics card.
+ * how robotic the voice is, but every millisecond of it is delay. More than
+ * 18 ms could not be heard with chunks of 40 and 80 ms. Chunks up to 20 ms only
+ * keep up with FP16 and a pitch method that runs on the graphics card.
  */
 export function chunkSettings(chunkMs: number): Partial<RvcSettings> {
-    if (chunkMs > 20) return { chunkMs, crossfadeMs: 60 };
+    if (chunkMs > 20) return { chunkMs, crossfadeMs: chunkMs > 80 ? 60 : 18 };
     const fcpe = useSettingsStore.getState().settings.ai.rvc.f0Method === "fcpe";
     return { chunkMs, crossfadeMs: chunkMs < 20 ? 8 : 18, precision: "fp16", f0Method: fcpe ? "fcpe" : "rmvpe" };
 }

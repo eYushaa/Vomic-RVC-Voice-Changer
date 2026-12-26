@@ -19,6 +19,10 @@ import { bridge, isTauri } from "@/core/audio/tauri-bridge";
  * once, so that a longer look-ahead can be chosen again.
  */
 function shorterLookAhead({ chunkMs, crossfadeMs }: RvcSettings): Partial<RvcSettings> {
+    if (!storage.get("shorterLookAhead80", false)) {
+        storage.set("shorterLookAhead80", true);
+        if ((chunkMs === 40 || chunkMs === 80) && crossfadeMs === 60) return { crossfadeMs: 18 };
+    }
     if (storage.get("shorterLookAhead", false)) return {};
     storage.set("shorterLookAhead", true);
     if (chunkMs === 10 && crossfadeMs === 18) return { crossfadeMs: 8 };
@@ -129,7 +133,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
             rmsMixRate: 0.25,
             protect: 0.33,
             chunkMs: 80,
-            crossfadeMs: 60,
+            crossfadeMs: 18,
             bufferMs: 160,
             device: "auto",
             precision: "fp32",

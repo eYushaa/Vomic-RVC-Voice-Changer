@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
+from vomic_rvc import awake
 from vomic_rvc.config import (
     CONTENT_ENCODER_RATE,
     CONTENT_HOP,
@@ -167,6 +168,7 @@ class RvcInferencer:
         self._live: dict = {}  # recorded networks by size, see _live_net
         self._live_pool = None
         self._live_state = None  # vomic_rvc.live.StreamState
+        self._awake = None  # vomic_rvc.awake.KeepAwake
 
     # -- lifecycle --------------------------------------------------------- #
 
@@ -317,11 +319,16 @@ class RvcInferencer:
         except Exception:
             pass  # a real problem surfaces, with its message, on the first chunk
         self._stream = None
+        if self._awake is None:
+            self._awake = awake.for_card(self.device)
 
     def set_f0(self, extractor) -> None:  # type: ignore[no-untyped-def]
         self._f0 = extractor
 
     def unload(self) -> None:
+        if self._awake is not None:
+            self._awake.close()
+            self._awake = None
         self._live = {}
         self._live_pool = self._live_state = None
         self._models = _Models(device=self.device)
@@ -362,6 +369,8 @@ class RvcInferencer:
         t0 = time.perf_counter()
         sr = int(sample_rate)
         audio = np.asarray(samples, dtype=np.float32).reshape(-1)
+        if self._awake is not None:
+            self._awake.rest()
         better, audio = audio[: params.corrected], audio[params.corrected :]
         n = len(audio)
         if n == 0:
@@ -419,6 +428,9 @@ class RvcInferencer:
             seg[:fade] *= ramp
         st.overlap = seg[n : n + fade].copy()
 
+        lead = awake.lead_for(params.chunk_ms)
+        if self._awake is not None and lead:
+            self._awake.expect(t0 + n / sr, lead)
         return seg[:n], (time.perf_counter() - t0) * 1000.0, sr
 
     def convert_offline(self, samples, sample_rate: int, params: ConvertParams):  # type: ignore[no-untyped-def]

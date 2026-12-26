@@ -170,7 +170,7 @@ class ConvertParams:
     rms_mix_rate: float = 1.0
     protect: float = 0.33
     chunk_ms: float = 80.0
-    crossfade_ms: float = 60.0
+    crossfade_ms: float = 18.0
     device: str = "cpu"
     precision: str = "fp32"
     #: Start a new stream: drop audio context left over from earlier chunks.
@@ -199,7 +199,7 @@ class ConvertParams:
             rms_mix_rate=_clampf(req.get(rk.rms_mix_rate, 1.0), 0.0, 1.0),
             protect=_clampf(req.get(rk.protect, 0.33), 0.0, 0.5),
             chunk_ms=_clampf(req.get(rk.chunk_ms, 80.0), 10.0, 1000.0),
-            crossfade_ms=_clampf(req.get(rk.crossfade_ms, 60.0), 0.0, 200.0),
+            crossfade_ms=_clampf(req.get(rk.crossfade_ms, 18.0), 0.0, 200.0),
             device=str(req.get(rk.device, "cpu")).strip().lower(),
             precision=normalize_precision(req.get(rk.precision, "fp32")),
             reset=bool(req.get(rk.reset, False)),

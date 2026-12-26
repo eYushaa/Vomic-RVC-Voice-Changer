@@ -364,7 +364,7 @@ impl Default for RvcSettings {
             rms_mix_rate: 0.25,
             protect: 0.33,
             chunk_ms: 80.0,
-            crossfade_ms: 60.0,
+            crossfade_ms: 18.0,
             buffer_ms: 160.0,
             device: InferenceDevice::Auto,
             precision: Precision::Fp32,

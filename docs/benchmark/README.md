@@ -33,7 +33,7 @@ Times are ms for converting one chunk. p50 is the usual time, p99 is what 99 % o
 - **Pitch error:** in semitones, measured with FCPE.
 - **Lag:** how far the new voice is behind the original inside the program, in ms. Sound card and cable are not included. Where a program can’t keep up, w-okada’s lag could not be measured.
 - **Card memory:** growth of the graphics card’s used memory while the program ran.
-- **Update:** the times and the lag of Vomic FP16 at 40 and 80 ms are from its newest build, which keeps the graphics card awake and looks ahead for 18 ms instead of 60 ms. The sounds, ratings, misheard and pitch figures at these two lengths, and the FP32 lines, are from the build before. In a blind comparison, the AI listener heard no difference between the sound of the two builds.
+- **Update:** the times and the lag of Vomic FP16 at 40 and 80 ms are from its newest build, which keeps the graphics card awake and looks ahead for 18 ms instead of 60 ms. The sounds, ratings, misheard and pitch figures at these two lengths, and the FP32 lines of this table, are from the build before. In a blind comparison, the AI listener heard no difference between the sound of the two builds.
 
 ## Every language
 
@@ -66,7 +66,7 @@ Vomic was understood almost completely in every language. w-okada was understood
 
 ## The whole delay in the Vomic app
 
-Real app, real microphone, into a virtual cable, measured with the build before the update described above. We did not measure this for w-okada in this round.
+Real app, real microphone, into a virtual cable. The lines for 40 and 80 ms are from the newest build. We did not measure this for w-okada in this round.
 
 | Chunk | Precision | Delay shown by the app |
 | --: | :-- | --: |
@@ -75,10 +75,10 @@ Real app, real microphone, into a virtual cable, measured with the build before 
 | 10 ms | FP32 | 80 ms |
 | 20 ms | FP16 | 57 ms |
 | 20 ms | FP32 | 66 ms |
-| 40 ms | FP16 | 129 ms |
-| 40 ms | FP32 | 129 ms |
-| 80 ms | FP16 | 197 ms |
-| 80 ms | FP32 | 179 ms |
+| 40 ms | FP16 | 76 ms |
+| 40 ms | FP32 | 87 ms |
+| 80 ms | FP16 | 117 ms |
+| 80 ms | FP32 | 136 ms |
 
 ## What each program does better
 
