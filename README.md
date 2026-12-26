@@ -10,7 +10,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/ec6f8013-f0af-4a1d-b371-8705e86ee36d
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **Speak live with any RVC voice: load a model, talk, and your voice comes out as the new one about 40 ms later (RTX 3060).**
 

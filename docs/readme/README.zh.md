@@ -10,7 +10,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/ec6f8013-f0af-4a1d-b371-8705e86ee36d
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **用任意 RVC 声音实时说话：加载模型，开口说话，约 40 毫秒后你的声音就会变成新的声音（RTX 3060）。**
 
