@@ -47,6 +47,8 @@ Thumbs.db
 *.mp3
 *.flac
 *.ogg
+# the sounds of the published benchmark
+!/docs/benchmark/sounds/*.mp3
 
 # Parts that are not in the public source
 src-tauri/private/
