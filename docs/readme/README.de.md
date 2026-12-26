@@ -10,7 +10,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+https://github.com/user-attachments/assets/ec6f8013-f0af-4a1d-b371-8705e86ee36d
 
 **Sprich live mit jeder RVC-Stimme: Modell laden, sprechen, und deine Stimme kommt rund 40 ms später als die neue heraus (RTX 3060).**
 

@@ -10,7 +10,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+https://github.com/user-attachments/assets/ec6f8013-f0af-4a1d-b371-8705e86ee36d
 
 **İstediğin RVC sesiyle canlı konuş: modeli yükle, konuşmaya başla, sesin yaklaşık 40 ms sonra yeni ses olarak çıksın (RTX 3060).**
 
