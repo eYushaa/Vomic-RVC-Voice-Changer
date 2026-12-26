@@ -1,6 +1,6 @@
 # Benchmark: Vomic 2.0.0 and w-okada v3.0.3
 
-Measured on 26 December 2026 by the Vomic project, on one computer: RTX 3060 with 12 GB of VRAM, Ryzen 5 5600X, Windows 11. w-okada v3.0.3 was its newest version on that day. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
+Measured by the Vomic project on one computer: RTX 3060 with 12 GB of VRAM, Ryzen 5 5600X, Windows 11. w-okada v3.0.3 is the newest version. You can play all sounds [on the website](https://vomic-rvc.github.io/#benchmark).
 
 ## In short
 
@@ -94,7 +94,7 @@ Real app, real microphone, into a virtual cable. The lines for 40 and 80 ms are 
 - Vomic ran at high priority on the processor and the graphics card, as the app always does. The option “AI voice first on the graphics card” was off, as it is by default. Windows was on the “High performance” power plan for both programs. The power mode of the NVIDIA driver was not changed.
 - Vomic crossfade: 8, 18, 18 and 18 ms for chunks of 10, 20, 40 and 80 ms. It ran with CUDA.
 - w-okada crossfade: 10, 20, 40 and 50 ms. Context 0.4 s, rolling pitch detection, “original” mode, DirectML. It was asked for FP16 as well, but reported that it ran FP32 (“fp16 requested: not offered by this form, running fp32”), so it is listed once.
-- For the blind test, both versions were made equally loud and called A and B in random order. Vomic was A in half of the comparisons.
+- The AI listener was Gemini 4 Neon at the thinking level “high”, for all comparisons. For the blind test, both versions were made equally loud and called A and B in random order. Vomic was A in half of the comparisons.
 
 ## Limits
 
@@ -105,3 +105,5 @@ Real app, real microphone, into a virtual cable. The lines for 40 and 80 ms are 
 - The Vomic project made this test. The sounds are here so that you can judge for yourself.
 
 All raw numbers: [results.json](results.json)
+
+**Test date:** 26 December 2026

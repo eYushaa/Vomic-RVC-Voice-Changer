@@ -89,7 +89,11 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 
 **テストに使ったカード：** NVIDIA GeForce RTX 3060、VRAM 12 GB 版。
 
-**テストしたバージョン：** w-okada v3.0.3（テスト当日の 2026 年 12 月 26 日時点の最新版）。
+**テストしたバージョン：** w-okada v3.0.3（最新版）
+
+**聴き比べた AI：** Gemini 4 Neon、思考レベル：高（high）
+
+**テスト日：** 2026 年 12 月 26 日
 
 ## ⚡ Vomic と w-okada
 

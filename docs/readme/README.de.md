@@ -89,7 +89,11 @@ Jede Zahl ist eine Blocklänge in ms und öffnet die Aufnahme. Vomic lief mit FP
 
 **Testkarte:** NVIDIA GeForce RTX 3060 in der Version mit 12 GB VRAM.
 
-**Getestete Version:** w-okada v3.0.3, die neueste Version am Tag des Tests (26. Dezember 2026).
+**Getestete Version:** w-okada v3.0.3 (neueste Version)
+
+**KI-Zuhörer:** Gemini 4 Neon, Denkstufe: hoch (high)
+
+**Testdatum:** 26. Dezember 2026
 
 ## ⚡ Vomic und w-okada
 

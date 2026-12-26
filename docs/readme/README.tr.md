@@ -89,7 +89,11 @@ Her sayı ms olarak parça uzunluğudur ve sesi açar. Vomic FP16 ile çalışt�
 
 **Test kartı:** NVIDIA GeForce RTX 3060, 12 GB VRAM’li sürüm.
 
-**Test edilen sürüm:** w-okada, test günündeki (26 Aralık 2026) en son sürümü olan v3.0.3 ile test edilmiştir.
+**Test edilen sürüm:** w-okada v3.0.3 (en son sürüm)
+
+**Dinleyen yapay zekâ:** Gemini 4 Neon, düşünme gücü: yüksek (high)
+
+**Test tarihi:** 26 Aralık 2026
 
 ## ⚡ Vomic ve w-okada
 

@@ -89,7 +89,11 @@ Chaque nombre est une durée de bloc en ms et ouvre le son. Vomic tournait en FP
 
 **Carte de test :** NVIDIA GeForce RTX 3060, version avec 12 Go de VRAM.
 
-**Version testée :** w-okada v3.0.3, sa version la plus récente le jour du test (26 décembre 2026).
+**Version testée :** w-okada v3.0.3 (version la plus récente)
+
+**IA à l’écoute :** Gemini 4 Neon, niveau de réflexion : élevé (high)
+
+**Date du test :** 26 décembre 2026
 
 ## ⚡ Vomic et w-okada
 
