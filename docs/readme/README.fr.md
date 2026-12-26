@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 **Parlez en direct avec n’importe quelle voix RVC : chargez un modèle, parlez, et votre voix ressort transformée environ 40 ms plus tard (RTX 3060).**
 
 Utilisez-le sur Discord, en jeu et en stream. 35 effets, un filtre antibruit et l’enregistrement sont inclus. Tout fonctionne sur votre ordinateur, rien n’est envoyé en ligne.

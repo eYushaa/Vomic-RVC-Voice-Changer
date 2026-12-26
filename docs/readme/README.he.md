@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 <div dir="rtl">
 
 **דברו בשידור חי בכל קול RVC: טענו מודל, התחילו לדבר, והקול שלכם יוצא כקול החדש כעבור כ־40 אלפיות שנייה (RTX 3060).**

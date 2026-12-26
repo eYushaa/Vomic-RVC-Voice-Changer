@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 **Speak live with any RVC voice: load a model, talk, and your voice comes out as the new one about 40 ms later (RTX 3060).**
 
 Use it in Discord, in games and on stream. 35 effects, a noise filter and recording are built in. Everything runs on your own computer and nothing is uploaded.

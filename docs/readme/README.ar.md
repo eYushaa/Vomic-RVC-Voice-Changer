@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 <div dir="rtl">
 
 **تحدّث مباشرةً بأي صوت RVC: حمّل نموذجًا وابدأ الكلام، فيخرج صوتك بالصوت الجديد بعد نحو 40 مللي ثانية (RTX 3060).**

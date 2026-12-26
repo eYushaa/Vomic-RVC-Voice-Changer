@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 **İstediğin RVC sesiyle canlı konuş: modeli yükle, konuşmaya başla, sesin yaklaşık 40 ms sonra yeni ses olarak çıksın (RTX 3060).**
 
 Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtresi ve kayıt da içinde. Her şey kendi bilgisayarında çalışır, internete hiçbir şey yüklenmez.

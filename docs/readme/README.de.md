@@ -10,6 +10,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
+
 **Sprich live mit jeder RVC-Stimme: Modell laden, sprechen, und deine Stimme kommt rund 40 ms später als die neue heraus (RTX 3060).**
 
 Für Discord, Spiele und Streams. 35 Effekte, ein Rauschfilter und eine Aufnahmefunktion sind eingebaut. Alles läuft auf deinem eigenen Computer, nichts wird hochgeladen.
