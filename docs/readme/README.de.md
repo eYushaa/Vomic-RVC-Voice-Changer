@@ -168,7 +168,7 @@ Jede Zahl ist eine Blocklänge in ms und öffnet die Aufnahme.
 
 Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat Fish Audio S3 gesprochen.
 
-[Alle Zahlen, die Methode und die Tondateien (Englisch)](../benchmark/README.md)
+[Alle Zahlen, die Methode und die Tondateien (Englisch)](https://vomic-rvc.github.io/#benchmark)
 
 **Was Gemini hörte:** Vomic klingt natürlich, sauber und weich (im Schnitt 8,4 von 10). w-okada v3 klingt oft metallisch, mit lauten, rauen Atemgeräuschen (3,1 von 10).
 

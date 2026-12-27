@@ -168,7 +168,7 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 
 Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 Fish Audio S3 朗读。
 
-[全部数据、方法和音频文件（英文）](../benchmark/README.md)
+[全部数据、方法和音频文件（英文）](https://vomic-rvc.github.io/#benchmark)
 
 **Gemini 听到了什么：** Vomic 的声音自然、干净、流畅（平均 8.4 分，满分 10 分）。w-okada v3 的声音常带金属感，呼吸声大而沙哑（3.1 分）。
 

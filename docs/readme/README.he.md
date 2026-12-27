@@ -170,7 +170,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ‏Vomic פעל ב‑FP16. w-okada פועל בכרטיס הזה רק ב‑FP32. את הטקסטים הקריא Fish Audio S3.
 
-[כל המספרים, השיטה וקובצי הקול (באנגלית)](../benchmark/README.md)
+[כל המספרים, השיטה וקובצי הקול (באנגלית)](https://vomic-rvc.github.io/#benchmark)
 
 **מה Gemini שמע:** הקול של Vomic טבעי, נקי וחלק (8.4 מתוך 10 בממוצע). הקול של w-okada v3 נשמע לעיתים קרובות מתכתי, עם נשימות חזקות וצרודות (3.1 מתוך 10).
 

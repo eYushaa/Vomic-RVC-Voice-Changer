@@ -170,7 +170,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 عمل Vomic بدقة FP16. لا يعمل w-okada على هذه البطاقة إلا بدقة FP32. قرأ النصوص Fish Audio S3.
 
-[كل الأرقام والطريقة وملفات الصوت (بالإنجليزية)](../benchmark/README.md)
+[كل الأرقام والطريقة وملفات الصوت (بالإنجليزية)](https://vomic-rvc.github.io/#benchmark)
 
 **ما سمعه Gemini:** صوت Vomic طبيعي ونقي وسلس (بمعدل 8.4 من 10). أما صوت w-okada v3 فيبدو غالبًا معدنيًا، مع أنفاس عالية خشنة (3.1 من 10).
 

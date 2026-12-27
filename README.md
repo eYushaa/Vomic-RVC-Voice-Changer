@@ -168,7 +168,7 @@ Each number is a chunk length in ms and opens the sound.
 
 Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fish Audio S3.
 
-[All numbers, the method and the sound files](docs/benchmark/README.md)
+[All numbers, the method and the sound files](https://vomic-rvc.github.io/#benchmark)
 
 **What Gemini heard:** Vomic sounds natural, clean and smooth (8.4 out of 10 on average). w-okada v3 often sounds metallic, with loud, raspy breaths (3.1 out of 10).
 

@@ -170,7 +170,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 ‏Vomic با FP16 کار کرد. w-okada روی این کارت فقط با FP32 کار می‌کند. متن‌ها را Fish Audio S3 خواند.
 
-[همهٔ اعداد، روش و فایل‌های صدا (به انگلیسی)](../benchmark/README.md)
+[همهٔ اعداد، روش و فایل‌های صدا (به انگلیسی)](https://vomic-rvc.github.io/#benchmark)
 
 **آنچه Gemini شنید:** صدای Vomic طبیعی، تمیز و روان است (میانگین ۸٫۴ از ۱۰). صدای w-okada v3 اغلب فلزی است، با نفس‌های بلند و خش‌دار (۳٫۱ از ۱۰).
 

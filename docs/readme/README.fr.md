@@ -168,7 +168,7 @@ Chaque nombre est une durée de bloc en ms et ouvre le son.
 
 Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les textes ont été lus par Fish Audio S3.
 
-[Tous les chiffres, la méthode et les fichiers audio (en anglais)](../benchmark/README.md)
+[Tous les chiffres, la méthode et les fichiers audio (en anglais)](https://vomic-rvc.github.io/#benchmark)
 
 **Ce que Gemini a entendu :** Vomic a un son naturel, propre et fluide (8,4 sur 10 en moyenne). w-okada v3 a souvent un son métallique, avec des respirations fortes et râpeuses (3,1 sur 10).
 

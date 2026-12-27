@@ -168,7 +168,7 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 
 Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 でのみ動きます。文章は Fish Audio S3 が読み上げました。
 
-[すべての数値、測定方法、音声ファイル（英語）](../benchmark/README.md)
+[すべての数値、測定方法、音声ファイル（英語）](https://vomic-rvc.github.io/#benchmark)
 
 **Gemini の感想：** Vomic は自然でクリア、なめらかな声です（平均 8.4 点、10 点満点）。w-okada v3 は金属的な音になりやすく、息の音が大きくかすれています（3.1 点）。
 

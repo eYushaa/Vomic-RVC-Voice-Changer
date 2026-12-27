@@ -168,7 +168,7 @@ Her sayı ms olarak parça uzunluğudur ve sesi açar.
 
 Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinleri Fish Audio S3 okudu.
 
-[Bütün sayılar, yöntem ve ses dosyaları (İngilizce)](../benchmark/README.md)
+[Bütün sayılar, yöntem ve ses dosyaları (İngilizce)](https://vomic-rvc.github.io/#benchmark)
 
 **Gemini ne duydu:** Vomic’in sesi doğal, temiz ve pürüzsüz (10 üzerinden ortalama 8,4). w-okada v3’ün sesi çoğu zaman metalik, nefesler yüksek ve hırıltılı (10 üzerinden 3,1).
 
