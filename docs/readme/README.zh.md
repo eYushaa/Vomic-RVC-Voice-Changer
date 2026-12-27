@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 想要更舒适的体验，请访问[我们的页面](https://vomic-rvc.github.io/#benchmark)。
 
-Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RTX 3060 上转换了相同的 20 段录音：十种语言，每种各一段男声和女声，每段 15 秒，按说话速度送入。
+Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RTX 3060 上转换了相同的 22 段录音：十一种语言，每种各一段男声和女声，每段 15 秒，按说话速度送入。
 
 **最快转换：5.8 毫秒**（Vomic），w-okada v3 为 13.1 毫秒（均为 10 毫秒音频块）。
 
@@ -52,12 +52,12 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 
 | 分块 | Vomic | w-okada v3 | Vomic<br>音质 (0–10) | w-okada v3<br>音质 (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 毫秒 | **5.8 毫秒**<br>🟢 **音质更好** | 13.1 毫秒<br>🔴 **跟不上** | **8.6** | 2.0 |
-| 20 毫秒 | **8.5 毫秒**<br>🟢 **音质更好** | 13.8 毫秒 | **8.6** | 3.2 |
-| 40 毫秒 | **8.2 毫秒**<br>🟢 **音质更好** | 16.6 毫秒 | **8.3** | 3.5 |
-| 80 毫秒 | **8.5 毫秒**<br>🟢 **音质更好** | 27.9 毫秒 | **8.3** | 3.9 |
+| 10 毫秒 | **5.8 毫秒**<br>🟢 **音质更好** | 13.1 毫秒<br>🔴 **跟不上** | **8.5** | 2.0 |
+| 20 毫秒 | **8.5 毫秒**<br>🟢 **音质更好** | 13.8 毫秒 | **8.6** | 3.1 |
+| 40 毫秒 | **8.2 毫秒**<br>🟢 **音质更好** | 16.5 毫秒 | **8.3** | 3.6 |
+| 80 毫秒 | **8.5 毫秒**<br>🟢 **音质更好** | 27.9 毫秒 | **8.2** | 3.9 |
 
-**一个不知道自己在听哪个程序的 AI（Gemini）在全部 80 次对比中都选择了 Vomic。** 无论哪种分块长度，Vomic 都更快。转换一个分块的时间必须短于分块本身的长度，否则声音会断断续续。
+**一个不知道自己在听哪个程序的 AI（Gemini）在全部 88 次对比中都选择了 Vomic。** 无论哪种分块长度，Vomic 都更快。转换一个分块的时间必须短于分块本身的长度，否则声音会断断续续。
 
 <details>
 <summary><h3>🔊 试听</h3></summary>
@@ -125,6 +125,16 @@ Vomic 和 [w-okada v3](https://github.com/w-okada/voice-changer) 在同一块 RT
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| 方向 | 原声 | Vomic | w-okada v3<br><sub>🔴 10 毫秒: 跟不上</sub> |
+| :-- | :-: | :-: | :-: |
+| 男 → 女 | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| 女 → 男 | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | 方向 | 原声 | Vomic | w-okada v3<br><sub>🔴 10 毫秒: 跟不上</sub> |
@@ -178,7 +188,7 @@ Vomic 使用 FP16。w-okada 在这块显卡上只能以 FP32 运行。文本由 
 
 **试听的 AI：** Gemini 4 Neon，思考强度：高（high）
 
-**测试日期：** 2026 年 12 月 26 日
+**测试日期：** 2026 年 12 月 26 日至 27 日
 
 </details>
 

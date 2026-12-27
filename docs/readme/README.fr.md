@@ -44,7 +44,7 @@ Utilisez-le sur Discord, en jeu et en stream. 35 effets, un filtre antibruit et 
 
 Pour une écoute plus confortable, visitez [notre page](https://vomic-rvc.github.io/#benchmark).
 
-Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les mêmes 20 enregistrements sur la même RTX 3060 : dix langues, une voix d’homme et une voix de femme pour chacune, 15 secondes, au rythme de la parole.
+Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les mêmes 22 enregistrements sur la même RTX 3060 : onze langues, une voix d’homme et une voix de femme pour chacune, 15 secondes, au rythme de la parole.
 
 **Conversion la plus rapide : 5,8 ms** avec Vomic, 13,1 ms avec w-okada v3 (blocs de 10 ms pour les deux).
 
@@ -52,12 +52,12 @@ Vomic et [w-okada v3](https://github.com/w-okada/voice-changer) ont converti les
 
 | Bloc | Vomic | w-okada v3 | Vomic<br>son (0–10) | w-okada v3<br>son (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5,8 ms**<br>🟢 **meilleur son** | 13,1 ms<br>🔴 **ne suit pas** | **8,6** | 2,0 |
-| 20 ms | **8,5 ms**<br>🟢 **meilleur son** | 13,8 ms | **8,6** | 3,2 |
-| 40 ms | **8,2 ms**<br>🟢 **meilleur son** | 16,6 ms | **8,3** | 3,5 |
-| 80 ms | **8,5 ms**<br>🟢 **meilleur son** | 27,9 ms | **8,3** | 3,9 |
+| 10 ms | **5,8 ms**<br>🟢 **meilleur son** | 13,1 ms<br>🔴 **ne suit pas** | **8,5** | 2,0 |
+| 20 ms | **8,5 ms**<br>🟢 **meilleur son** | 13,8 ms | **8,6** | 3,1 |
+| 40 ms | **8,2 ms**<br>🟢 **meilleur son** | 16,5 ms | **8,3** | 3,6 |
+| 80 ms | **8,5 ms**<br>🟢 **meilleur son** | 27,9 ms | **8,2** | 3,9 |
 
-**Une IA (Gemini), qui ne savait pas quel programme elle écoutait, a préféré Vomic dans les 80 comparaisons.** Vomic est plus rapide avec toutes les durées de bloc. Un bloc doit être converti plus vite qu’il ne dure, sinon la voix se coupe.
+**Une IA (Gemini), qui ne savait pas quel programme elle écoutait, a préféré Vomic dans les 88 comparaisons.** Vomic est plus rapide avec toutes les durées de bloc. Un bloc doit être converti plus vite qu’il ne dure, sinon la voix se coupe.
 
 <details>
 <summary><h3>🔊 Écouter</h3></summary>
@@ -125,6 +125,16 @@ Chaque nombre est une durée de bloc en ms et ouvre le son.
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| Sens | Original | Vomic | w-okada v3<br><sub>🔴 10 ms: ne suit pas</sub> |
+| :-- | :-: | :-: | :-: |
+| homme → femme | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| femme → homme | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | Sens | Original | Vomic | w-okada v3<br><sub>🔴 10 ms: ne suit pas</sub> |
@@ -178,7 +188,7 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 
 **IA à l’écoute :** Gemini 4 Neon, niveau de réflexion : élevé (high)
 
-**Date du test :** 26 décembre 2026
+**Date du test :** 26 et 27 décembre 2026
 
 </details>
 

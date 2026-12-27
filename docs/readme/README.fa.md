@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 برای تجربه‌ای راحت‌تر، از [صفحهٔ ما](https://vomic-rvc.github.io/#benchmark) دیدن کنید.
 
-برنامه‌های Vomic و [w-okada v3](https://github.com/w-okada/voice-changer) همان ۲۰ ضبط را روی همان RTX 3060 تبدیل کردند: ده زبان، در هر کدام یک صدای مرد و یک صدای زن، هر کدام ۱۵ ثانیه و با سرعت گفتار.
+برنامه‌های Vomic و [w-okada v3](https://github.com/w-okada/voice-changer) همان ۲۲ ضبط را روی همان RTX 3060 تبدیل کردند: یازده زبان، در هر کدام یک صدای مرد و یک صدای زن، هر کدام ۱۵ ثانیه و با سرعت گفتار.
 
 **سریع‌ترین تبدیل: ۵٫۸ میلی‌ثانیه** با Vomic، و ۱۳٫۱ میلی‌ثانیه با w-okada v3 (هر دو با تکه‌های ۱۰ میلی‌ثانیه‌ای).
 
@@ -54,12 +54,12 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 | قطعه | Vomic | w-okada v3 | Vomic<br>صدا (۰–۱۰) | w-okada v3<br>صدا (۰–۱۰) |
 | :-- | :-: | :-: | :-: | :-: |
-| ۱۰ میلی‌ثانیه | **۵٫۸ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۳٫۱ میلی‌ثانیه<br>🔴 **نمی‌رسد** | **۸٫۶** | ۲٫۰ |
-| ۲۰ میلی‌ثانیه | **۸٫۵ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۳٫۸ میلی‌ثانیه | **۸٫۶** | ۳٫۲ |
-| ۴۰ میلی‌ثانیه | **۸٫۲ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۶٫۶ میلی‌ثانیه | **۸٫۳** | ۳٫۵ |
-| ۸۰ میلی‌ثانیه | **۸٫۵ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۲۷٫۹ میلی‌ثانیه | **۸٫۳** | ۳٫۹ |
+| ۱۰ میلی‌ثانیه | **۵٫۸ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۳٫۱ میلی‌ثانیه<br>🔴 **نمی‌رسد** | **۸٫۵** | ۲٫۰ |
+| ۲۰ میلی‌ثانیه | **۸٫۵ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۳٫۸ میلی‌ثانیه | **۸٫۶** | ۳٫۱ |
+| ۴۰ میلی‌ثانیه | **۸٫۲ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۱۶٫۵ میلی‌ثانیه | **۸٫۳** | ۳٫۶ |
+| ۸۰ میلی‌ثانیه | **۸٫۵ میلی‌ثانیه**<br>🟢 **صدای بهتر** | ۲۷٫۹ میلی‌ثانیه | **۸٫۲** | ۳٫۹ |
 
-**یک هوش مصنوعی (Gemini) که نمی‌دانست صدای کدام برنامه را می‌شنود، در هر ۸۰ مقایسه Vomic را ترجیح داد.** Vomic در همهٔ طول‌های قطعه سریع‌تر است. هر قطعه باید در زمانی کوتاه‌تر از طول خودش تبدیل شود، وگرنه صدا قطع‌ووصل می‌شود.
+**یک هوش مصنوعی (Gemini) که نمی‌دانست صدای کدام برنامه را می‌شنود، در هر ۸۸ مقایسه Vomic را ترجیح داد.** Vomic در همهٔ طول‌های قطعه سریع‌تر است. هر قطعه باید در زمانی کوتاه‌تر از طول خودش تبدیل شود، وگرنه صدا قطع‌ووصل می‌شود.
 
 <details>
 <summary><h3>🔊 گوش کنید</h3></summary>
@@ -127,6 +127,16 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
+| :-- | :-: | :-: | :-: |
+| مرد ← زن | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| زن ← مرد | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [۱۰](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [۲۰](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [۴۰](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [۸۰](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>‏Español</b></summary>
 
 | جهت | اصل | Vomic | w-okada v3<br><sub>🔴 ۱۰ میلی‌ثانیه: نمی‌رسد</sub> |
@@ -180,7 +190,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **هوش مصنوعی شنونده:** Gemini 4 Neon، سطح تفکر: بالا (high)
 
-**تاریخ آزمایش:** ۲۶ دسامبر ۲۰۲۶
+**تاریخ آزمایش:** ۲۶ و ۲۷ دسامبر ۲۰۲۶
 
 </details>
 

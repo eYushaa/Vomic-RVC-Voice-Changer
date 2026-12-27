@@ -44,7 +44,7 @@ Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtre
 
 Daha rahat bir deneyim için [sayfamızı](https://vomic-rvc.github.io/#benchmark) ziyaret edin.
 
-Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060’ta aynı 20 kaydı çevirdi: on dil, her birinde bir erkek ve bir kadın sesi, 15’er saniye, konuşma hızında verildi.
+Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060’ta aynı 22 kaydı çevirdi: on bir dil, her birinde bir erkek ve bir kadın sesi, 15’er saniye, konuşma hızında verildi.
 
 **En hızlı dönüştürme: 5,8 ms** ile Vomic. w-okada v3’te 13,1 ms (ikisi de 10 ms’lik parçalarla).
 
@@ -52,12 +52,12 @@ Vomic ve [w-okada v3](https://github.com/w-okada/voice-changer), aynı RTX 3060�
 
 | Parça | Vomic | w-okada v3 | Vomic<br>ses (0–10) | w-okada v3<br>ses (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5,8 ms**<br>🟢 **daha kaliteli ses** | 13,1 ms<br>🔴 **yetişemiyor** | **8,6** | 2,0 |
-| 20 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 13,8 ms | **8,6** | 3,2 |
-| 40 ms | **8,2 ms**<br>🟢 **daha kaliteli ses** | 16,6 ms | **8,3** | 3,5 |
-| 80 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 27,9 ms | **8,3** | 3,9 |
+| 10 ms | **5,8 ms**<br>🟢 **daha kaliteli ses** | 13,1 ms<br>🔴 **yetişemiyor** | **8,5** | 2,0 |
+| 20 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 13,8 ms | **8,6** | 3,1 |
+| 40 ms | **8,2 ms**<br>🟢 **daha kaliteli ses** | 16,5 ms | **8,3** | 3,6 |
+| 80 ms | **8,5 ms**<br>🟢 **daha kaliteli ses** | 27,9 ms | **8,2** | 3,9 |
 
-**Hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini), 80 karşılaştırmanın hepsinde Vomic’i seçti.** Vomic bütün parça uzunluklarında daha hızlı. Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir.
+**Hangi programı dinlediği söylenmeyen bir yapay zekâ (Gemini), 88 karşılaştırmanın hepsinde Vomic’i seçti.** Vomic bütün parça uzunluklarında daha hızlı. Bir parça, kendi süresinden daha kısa zamanda çevrilmeli; yoksa ses kesilir.
 
 <details>
 <summary><h3>🔊 Dinle</h3></summary>
@@ -125,6 +125,16 @@ Her sayı ms olarak parça uzunluğudur ve sesi açar.
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| Yön | Orijinal | Vomic | w-okada v3<br><sub>🔴 10 ms: yetişemiyor</sub> |
+| :-- | :-: | :-: | :-: |
+| erkek → kadın | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| kadın → erkek | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | Yön | Orijinal | Vomic | w-okada v3<br><sub>🔴 10 ms: yetişemiyor</sub> |
@@ -178,7 +188,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 
 **Dinleyen yapay zekâ:** Gemini 4 Neon, düşünme gücü: yüksek (high)
 
-**Test tarihi:** 26 Aralık 2026
+**Test tarihi:** 26–27 Aralık 2026
 
 </details>
 

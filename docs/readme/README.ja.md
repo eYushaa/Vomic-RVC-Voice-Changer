@@ -44,7 +44,7 @@ Discord、ゲーム、配信で使えます。35 種類のエフェクト、ノ�
 
 より快適にお聴きいただくには、[私たちのページ](https://vomic-rvc.github.io/#benchmark)をご覧ください。
 
-Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RTX 3060 を使って同じ 20 本の録音を変換しました。10 言語、それぞれ男声と女声、各 15 秒を、話す速さで入力しています。
+Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RTX 3060 を使って同じ 22 本の録音を変換しました。11 言語、それぞれ男声と女声、各 15 秒を、話す速さで入力しています。
 
 **最速の変換：5.8 ミリ秒**（Vomic）。w-okada v3 は 13.1 ミリ秒（どちらも 10 ミリ秒のチャンク）。
 
@@ -52,12 +52,12 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 
 | チャンク | Vomic | w-okada v3 | Vomic<br>音質 (0–10) | w-okada v3<br>音質 (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ミリ秒 | **5.8 ミリ秒**<br>🟢 **より良い音質** | 13.1 ミリ秒<br>🔴 **間に合わない** | **8.6** | 2.0 |
-| 20 ミリ秒 | **8.5 ミリ秒**<br>🟢 **より良い音質** | 13.8 ミリ秒 | **8.6** | 3.2 |
-| 40 ミリ秒 | **8.2 ミリ秒**<br>🟢 **より良い音質** | 16.6 ミリ秒 | **8.3** | 3.5 |
-| 80 ミリ秒 | **8.5 ミリ秒**<br>🟢 **より良い音質** | 27.9 ミリ秒 | **8.3** | 3.9 |
+| 10 ミリ秒 | **5.8 ミリ秒**<br>🟢 **より良い音質** | 13.1 ミリ秒<br>🔴 **間に合わない** | **8.5** | 2.0 |
+| 20 ミリ秒 | **8.5 ミリ秒**<br>🟢 **より良い音質** | 13.8 ミリ秒 | **8.6** | 3.1 |
+| 40 ミリ秒 | **8.2 ミリ秒**<br>🟢 **より良い音質** | 16.5 ミリ秒 | **8.3** | 3.6 |
+| 80 ミリ秒 | **8.5 ミリ秒**<br>🟢 **より良い音質** | 27.9 ミリ秒 | **8.2** | 3.9 |
 
-**どちらのプログラムかを知らされていない AI（Gemini）は、80 回の比較すべてで Vomic を選びました。** どのチャンクの長さでも Vomic のほうが速いです。チャンクはその長さより短い時間で変換する必要があり、間に合わないと声が途切れます。
+**どちらのプログラムかを知らされていない AI（Gemini）は、88 回の比較すべてで Vomic を選びました。** どのチャンクの長さでも Vomic のほうが速いです。チャンクはその長さより短い時間で変換する必要があり、間に合わないと声が途切れます。
 
 <details>
 <summary><h3>🔊 聴く</h3></summary>
@@ -125,6 +125,16 @@ Vomic と [w-okada v3](https://github.com/w-okada/voice-changer) で、同じ RT
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| 方向 | 元の声 | Vomic | w-okada v3<br><sub>🔴 10 ミリ秒: 間に合わない</sub> |
+| :-- | :-: | :-: | :-: |
+| 男性 → 女性 | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| 女性 → 男性 | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | 方向 | 元の声 | Vomic | w-okada v3<br><sub>🔴 10 ミリ秒: 間に合わない</sub> |
@@ -178,7 +188,7 @@ Vomic は FP16 で動かしました。w-okada はこのカードでは FP32 で
 
 **聴き比べた AI：** Gemini 4 Neon、思考レベル：高（high）
 
-**テスト日：** 2026 年 12 月 26 日
+**テスト日：** 2026 年 12 月 26 日・27 日
 
 </details>
 

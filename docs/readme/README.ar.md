@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 لتجربة أكثر راحة، تفضّلوا بزيارة [صفحتنا](https://vomic-rvc.github.io/#benchmark).
 
-حوّل Vomic و[w-okada v3](https://github.com/w-okada/voice-changer) التسجيلات العشرين نفسها على بطاقة RTX 3060 نفسها: عشر لغات، في كل منها صوت رجل وصوت امرأة، مدة كل تسجيل 15 ثانية، وبسرعة الكلام.
+حوّل Vomic و[w-okada v3](https://github.com/w-okada/voice-changer) التسجيلات الاثنين والعشرين نفسها على بطاقة RTX 3060 نفسها: إحدى عشرة لغة، في كل منها صوت رجل وصوت امرأة، مدة كل تسجيل 15 ثانية، وبسرعة الكلام.
 
 **أسرع تحويل: 5.8 مللي ثانية** مع Vomic، و13.1 مللي ثانية مع w-okada v3 (كلاهما بمقاطع من 10 مللي ثانية).
 
@@ -54,12 +54,12 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 | المقطع | Vomic | w-okada v3 | Vomic<br>الصوت (0–10) | w-okada v3<br>الصوت (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 مللي ثانية | **5.8 مللي ثانية**<br>🟢 **صوت أفضل** | 13.1 مللي ثانية<br>🔴 **لا يلحق** | **8.6** | 2.0 |
-| 20 مللي ثانية | **8.5 مللي ثانية**<br>🟢 **صوت أفضل** | 13.8 مللي ثانية | **8.6** | 3.2 |
-| 40 مللي ثانية | **8.2 مللي ثانية**<br>🟢 **صوت أفضل** | 16.6 مللي ثانية | **8.3** | 3.5 |
-| 80 مللي ثانية | **8.5 مللي ثانية**<br>🟢 **صوت أفضل** | 27.9 مللي ثانية | **8.3** | 3.9 |
+| 10 مللي ثانية | **5.8 مللي ثانية**<br>🟢 **صوت أفضل** | 13.1 مللي ثانية<br>🔴 **لا يلحق** | **8.5** | 2.0 |
+| 20 مللي ثانية | **8.5 مللي ثانية**<br>🟢 **صوت أفضل** | 13.8 مللي ثانية | **8.6** | 3.1 |
+| 40 مللي ثانية | **8.2 مللي ثانية**<br>🟢 **صوت أفضل** | 16.5 مللي ثانية | **8.3** | 3.6 |
+| 80 مللي ثانية | **8.5 مللي ثانية**<br>🟢 **صوت أفضل** | 27.9 مللي ثانية | **8.2** | 3.9 |
 
-**ذكاء اصطناعي (Gemini) لم يُخبَر أي برنامج يسمعه فضّل Vomic في كل المقارنات، وعددها 80.** Vomic أسرع عند كل أطوال المقاطع. يجب أن يُحوَّل المقطع في وقت أقصر من مدته، وإلا تقطّع الصوت.
+**ذكاء اصطناعي (Gemini) لم يُخبَر أي برنامج يسمعه فضّل Vomic في كل المقارنات، وعددها 88.** Vomic أسرع عند كل أطوال المقاطع. يجب أن يُحوَّل المقطع في وقت أقصر من مدته، وإلا تقطّع الصوت.
 
 <details>
 <summary><h3>🔊 استمع</h3></summary>
@@ -127,6 +127,16 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| الاتجاه | الأصل | Vomic | w-okada v3<br><sub>🔴 10 مللي ثانية: لا يلحق</sub> |
+| :-- | :-: | :-: | :-: |
+| رجل ← امرأة | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| امرأة ← رجل | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>‏Español</b></summary>
 
 | الاتجاه | الأصل | Vomic | w-okada v3<br><sub>🔴 10 مللي ثانية: لا يلحق</sub> |
@@ -180,7 +190,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **الذكاء الاصطناعي المستمع:** Gemini 4 Neon، مستوى التفكير: عالٍ (high)
 
-**تاريخ الاختبار:** 26 ديسمبر 2026
+**تاريخ الاختبار:** 26 و27 ديسمبر 2026
 
 </details>
 

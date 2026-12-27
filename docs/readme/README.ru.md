@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 Удобнее слушать на [нашей странице](https://vomic-rvc.github.io/#benchmark).
 
-Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобразовали одни и те же 20 записей на одной и той же RTX 3060: десять языков, мужской и женский голос на каждом, по 15 секунд, в темпе речи.
+Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобразовали одни и те же 22 записи на одной и той же RTX 3060: одиннадцать языков, мужской и женский голос на каждом, по 15 секунд, в темпе речи.
 
 **Самое быстрое преобразование: 5,8 мс** у Vomic, 13,1 мс у w-okada v3 (в обоих случаях фрагменты по 10 мс).
 
@@ -52,12 +52,12 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 
 | Блок | Vomic | w-okada v3 | Vomic<br>звук (0–10) | w-okada v3<br>звук (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 мс | **5,8 мс**<br>🟢 **звук лучше** | 13,1 мс<br>🔴 **не успевает** | **8,6** | 2,0 |
-| 20 мс | **8,5 мс**<br>🟢 **звук лучше** | 13,8 мс | **8,6** | 3,2 |
-| 40 мс | **8,2 мс**<br>🟢 **звук лучше** | 16,6 мс | **8,3** | 3,5 |
-| 80 мс | **8,5 мс**<br>🟢 **звук лучше** | 27,9 мс | **8,3** | 3,9 |
+| 10 мс | **5,8 мс**<br>🟢 **звук лучше** | 13,1 мс<br>🔴 **не успевает** | **8,5** | 2,0 |
+| 20 мс | **8,5 мс**<br>🟢 **звук лучше** | 13,8 мс | **8,6** | 3,1 |
+| 40 мс | **8,2 мс**<br>🟢 **звук лучше** | 16,5 мс | **8,3** | 3,6 |
+| 80 мс | **8,5 мс**<br>🟢 **звук лучше** | 27,9 мс | **8,2** | 3,9 |
 
-**ИИ (Gemini), не знавший, какую программу он слушает, предпочёл Vomic во всех 80 сравнениях.** Vomic быстрее при любой длине блока. Блок нужно преобразовать быстрее, чем он длится, иначе голос прерывается.
+**ИИ (Gemini), не знавший, какую программу он слушает, предпочёл Vomic во всех 88 сравнениях.** Vomic быстрее при любой длине блока. Блок нужно преобразовать быстрее, чем он длится, иначе голос прерывается.
 
 <details>
 <summary><h3>🔊 Послушать</h3></summary>
@@ -125,6 +125,16 @@ Vomic и [w-okada v3](https://github.com/w-okada/voice-changer) преобраз
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| Направление | Оригинал | Vomic | w-okada v3<br><sub>🔴 10 мс: не успевает</sub> |
+| :-- | :-: | :-: | :-: |
+| мужской → женский | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| женский → мужской | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | Направление | Оригинал | Vomic | w-okada v3<br><sub>🔴 10 мс: не успевает</sub> |
@@ -178,7 +188,7 @@ Vomic работал в FP16. w-okada на этой карте работает 
 
 **ИИ-слушатель:** Gemini 4 Neon, уровень размышления: высокий (high)
 
-**Дата теста:** 26 декабря 2026 года
+**Дата теста:** 26–27 декабря 2026 года
 
 </details>
 

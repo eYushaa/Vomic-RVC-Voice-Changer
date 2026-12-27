@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 לחוויה נוחה יותר, בקרו ב[עמוד שלנו](https://vomic-rvc.github.io/#benchmark).
 
-התוכנות Vomic ו‑[w-okada v3](https://github.com/w-okada/voice-changer) המירו את אותן 20 הקלטות על אותו RTX 3060: עשר שפות, קול של גבר וקול של אישה בכל אחת, 15 שניות כל הקלטה, בקצב הדיבור.
+התוכנות Vomic ו‑[w-okada v3](https://github.com/w-okada/voice-changer) המירו את אותן 22 הקלטות על אותו RTX 3060: אחת־עשרה שפות, קול של גבר וקול של אישה בכל אחת, 15 שניות כל הקלטה, בקצב הדיבור.
 
 **ההמרה המהירה ביותר: 5.8 אלפיות שנייה** ב־Vomic, ‏13.1 אלפיות שנייה ב־w-okada v3 (בשתיהן מקטעים של 10 אלפיות שנייה).
 
@@ -54,12 +54,12 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 | מקטע | Vomic | w-okada v3 | Vomic<br>צליל (0–10) | w-okada v3<br>צליל (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 אלפיות שנייה | **5.8 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 13.1 אלפיות שנייה<br>🔴 **לא עומד בקצב** | **8.6** | 2.0 |
-| 20 אלפיות שנייה | **8.5 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 13.8 אלפיות שנייה | **8.6** | 3.2 |
-| 40 אלפיות שנייה | **8.2 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 16.6 אלפיות שנייה | **8.3** | 3.5 |
-| 80 אלפיות שנייה | **8.5 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 27.9 אלפיות שנייה | **8.3** | 3.9 |
+| 10 אלפיות שנייה | **5.8 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 13.1 אלפיות שנייה<br>🔴 **לא עומד בקצב** | **8.5** | 2.0 |
+| 20 אלפיות שנייה | **8.5 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 13.8 אלפיות שנייה | **8.6** | 3.1 |
+| 40 אלפיות שנייה | **8.2 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 16.5 אלפיות שנייה | **8.3** | 3.6 |
+| 80 אלפיות שנייה | **8.5 אלפיות שנייה**<br>🟢 **צליל טוב יותר** | 27.9 אלפיות שנייה | **8.2** | 3.9 |
 
-**בינה מלאכותית (Gemini) שלא ידעה לאיזו תוכנה היא מאזינה העדיפה את Vomic בכל 80 ההשוואות.** Vomic מהיר יותר בכל אורך מקטע. צריך להמיר מקטע מהר יותר ממשכו, אחרת הקול נקטע.
+**בינה מלאכותית (Gemini) שלא ידעה לאיזו תוכנה היא מאזינה העדיפה את Vomic בכל 88 ההשוואות.** Vomic מהיר יותר בכל אורך מקטע. צריך להמיר מקטע מהר יותר ממשכו, אחרת הקול נקטע.
 
 <details>
 <summary><h3>🔊 להאזנה</h3></summary>
@@ -127,6 +127,16 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| כיוון | מקור | Vomic | w-okada v3<br><sub>🔴 10 אלפיות שנייה: לא עומד בקצב</sub> |
+| :-- | :-: | :-: | :-: |
+| גבר ← אישה | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| אישה ← גבר | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>‏Español</b></summary>
 
 | כיוון | מקור | Vomic | w-okada v3<br><sub>🔴 10 אלפיות שנייה: לא עומד בקצב</sub> |
@@ -180,7 +190,7 @@ https://github.com/user-attachments/assets/c8377b94-05bf-4023-ad8f-357d6fd1cb49
 
 **הבינה המלאכותית שהאזינה:** Gemini 4 Neon, רמת חשיבה: גבוהה (high)
 
-**תאריך הבדיקה:** 26 בדצמבר 2026
+**תאריך הבדיקה:** 26 ו־27 בדצמבר 2026
 
 </details>
 
