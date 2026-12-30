@@ -1,13 +1,16 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, MotionGlobalConfig } from "motion/react";
 import { TitleBar } from "./TitleBar";
 import { BottomBar } from "./BottomBar";
 import { ThemeController } from "./ThemeController";
 import { viewTransition } from "@/design/motion";
+import { MOTION_KINDS, useMoves } from "@/design/moves";
 import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { ensureGrain } from "@/lib/grain";
 import { useAudioController } from "@/core/audio/useAudioController";
+
+const PAGES = ["effects", "recordings", "voicelab", "discover", "settings"];
 
 export interface AppShellProps {
     /** The active view element, already keyed by view name. */
@@ -24,6 +27,8 @@ export function AppShell({ view, viewKey }: AppShellProps) {
     const reducedMotion = useAppStore((s) => s.reducedMotion);
     const setReducedMotion = useAppStore((s) => s.setReducedMotion);
     const controller = useAudioController();
+    const lively = useMoves("pages");
+    const kinds = useSettingsStore((s) => s.settings.appearance.motion);
 
     // Mirror the settings store's appearance options into the app store so the
     // canvas + controller stay reactive to the same source of truth.
@@ -44,7 +49,10 @@ export function AppShell({ view, viewKey }: AppShellProps) {
     useEffect(() => {
         const root = document.documentElement;
         root.dataset.reducedMotion = String(reducedMotion);
-    }, [reducedMotion]);
+        // Read by motion.css.
+        root.dataset.still = MOTION_KINDS.filter((kind) => reducedMotion || !kinds[kind]).join(" ");
+        MotionGlobalConfig.skipAnimations = reducedMotion;
+    }, [reducedMotion, kinds]);
 
     // Attempt a non-blocking engine start once the UI is interactive. Routed
     // through the controller so it seeds the *user's* configured devices (a
@@ -62,6 +70,16 @@ export function AppShell({ view, viewKey }: AppShellProps) {
         return () => window.removeEventListener("pointerdown", start);
     }, [controller]);
 
+    // Pages lie side by side in the order of the title bar.
+    const page = useRef(viewKey);
+    const side = useRef(1);
+    if (page.current !== viewKey) {
+        side.current = Math.sign(PAGES.indexOf(viewKey) - PAGES.indexOf(page.current)) || 1;
+        page.current = viewKey;
+    }
+
+    const way = lively ? side.current : 0;
+
     return (
         <div className="vomic-canvas flex h-full w-full flex-col overflow-hidden">
             <div className="vomic-grain" aria-hidden="true" />
@@ -71,9 +89,10 @@ export function AppShell({ view, viewKey }: AppShellProps) {
             <TitleBar />
 
             <main className="relative z-[var(--vm-z-content)] min-h-0 flex-1">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" custom={way}>
                     <motion.div
                         key={viewKey}
+                        custom={way}
                         variants={viewTransition}
                         initial="hidden"
                         animate="show"

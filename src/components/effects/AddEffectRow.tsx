@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
+import { t } from "@/i18n";
 import { IconPlus } from "@/components/icons";
 import { useAppStore } from "@/state/useAppStore";
-import { spring } from "@/design/motion";
+import { spring, way } from "@/design/motion";
 
 export interface AddEffectRowProps {
     /** Position for the staggered entrance (last row). */
@@ -18,7 +19,7 @@ export function AddEffectRow({ position }: AddEffectRowProps) {
             onClick={() => setView("discover")}
             className="group flex w-full items-center gap-3 no-drag"
             style={{ height: "var(--vm-strip-h)", width: "46%" }}
-            initial={{ opacity: 0, x: -14 }}
+            initial={{ opacity: 0, x: -14 * way() }}
             animate={{ opacity: 1, x: 0, transition: { ...spring.enter, delay: 0.18 + position * 0.028 } }}
         >
             <span
@@ -32,7 +33,7 @@ export function AddEffectRow({ position }: AddEffectRowProps) {
                     <IconPlus width={16} height={16} />
                 </span>
                 <span className="text-ink-3 group-hover:text-ink-2" style={{ fontSize: "var(--vm-fs-desc)", transitionDuration: "var(--vm-dur-quick)" }}>
-                    Add effect
+                    {t("effects.add")}
                 </span>
             </span>
         </motion.button>

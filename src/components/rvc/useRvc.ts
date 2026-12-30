@@ -6,13 +6,9 @@ import { useAppStore } from "@/state/useAppStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useSetupStore } from "@/state/useSetupStore";
+import { fromEngine, t } from "@/i18n";
+import { describeError } from "@/lib/errors";
 import { latestOnly } from "@/lib/latest";
-
-export function describeError(err: unknown): string {
-    if (err instanceof Error) return err.message;
-    if (err && typeof err === "object" && "message" in err) return String(err.message);
-    return String(err);
-}
 
 const applyRvcSettings = latestOnly((settings: RvcSettings) => bridge.rvcUpdateSettings(settings));
 
@@ -64,6 +60,14 @@ export async function loadRvcModel(id: string): Promise<void> {
     useSettingsStore.getState().patch({ ai: { rvcModelId: id } });
 }
 
+/** The AI voice on or off, from outside its card: on brings the voice used last. */
+export async function switchVoice(on: boolean): Promise<void> {
+    setRvcEnabled(on);
+    const { models } = useLibraryStore.getState();
+    const model = preferredModel(models);
+    if (on && model && !models.some((m) => m.loaded)) await loadRvcModel(model.id);
+}
+
 /** The model to load without being asked: the one used last. */
 export function preferredModel(models: RvcModel[]): RvcModel | undefined {
     const last = useSettingsStore.getState().settings.ai.rvcModelId;
@@ -106,7 +110,7 @@ export function useRvc() {
         const subscriptions = [
             subscribe(VOMIC_EVENTS.model, (p) => {
                 // The voice still loads without it, so this would go by unseen.
-                if (p.message?.startsWith("index ignored")) fail(p.message.replace("index ignored", "Index not used"));
+                if (p.message?.startsWith("index ignored")) fail(t("ai.index.unused", { detail: fromEngine(p.message.replace("index ignored: ", "")) }));
                 // The backend's last word may be "warming 100 %".
                 const done = p.phase === "ready" || (p.phase === "warming" && p.progress >= 1);
                 setProgress(done ? null : p);
@@ -121,7 +125,7 @@ export function useRvc() {
         async (model: RvcModel) => {
             if (!isTauri()) return;
             setBusyId(model.id);
-            setProgress({ modelId: model.id, progress: 0.02, phase: "loading", message: "Starting…" });
+            setProgress({ modelId: model.id, progress: 0.02, phase: "loading", message: t("common.starting") });
             try {
                 await useSettingsStore.getState().save();
                 await loadRvcModel(model.id);
@@ -146,12 +150,23 @@ export function useRvc() {
         [fail, refresh],
     );
 
+    /** Delete a voice for good. */
     const remove = useCallback(
-        async (model: RvcModel) => {
+        async (model: RvcModel): Promise<boolean> => {
             setBusyId(model.id);
-            await bridge.rvcDeleteModel(model.id).catch(fail);
-            setBusyId(null);
-            void refresh();
+            try {
+                await bridge.rvcDeleteModel(model.id);
+                useLibraryStore.getState().removeModel(model.id);
+                // Without a voice the switch would say "on" while your own voice goes out.
+                if (model.loaded) setRvcEnabled(false);
+                return true;
+            } catch (err) {
+                fail(err);
+                return false;
+            } finally {
+                setBusyId(null);
+                void refresh();
+            }
         },
         [fail, refresh],
     );
@@ -167,7 +182,7 @@ export function useRvc() {
                     if (saved.loaded && saved.indexPath !== voice.indexPath) void load(saved);
                 } else if (modelPath) {
                     const added = await bridge.rvcImportModel(modelPath, look);
-                    pushToast({ kind: "success", message: `Added "${added.name}".` });
+                    pushToast({ kind: "success", message: t("ai.voice.added", { name: added.name }) });
                 }
                 await refresh();
                 return true;

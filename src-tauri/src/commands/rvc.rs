@@ -263,29 +263,21 @@ pub async fn rvc_unload_model(state: State<'_, AppState>, id: String) -> Result<
     Ok(())
 }
 
-/// `rvc_delete_model(id)`.
+/// `rvc_delete_model(id)`. A voice whose files cannot be deleted stays in the
+/// list, so that it can be tried again.
 #[tauri::command]
 pub async fn rvc_delete_model(state: State<'_, AppState>, id: String) -> Result<()> {
     if state.rvc.loaded_model_id().as_deref() == Some(id.as_str()) {
         state.audio.set_rvc_model_loaded(false);
         let rvc = state.rvc.clone();
         let _ = tauri::async_runtime::spawn_blocking(move || rvc.unload_model()).await;
+        state.rvc.set_loaded_model_id(None);
     }
     if let Some(model) = state.db.get_model(&id)? {
         let models_dir = state.models.dir.clone();
-        let _ = tauri::async_runtime::spawn_blocking(move || {
-            let model_p = PathBuf::from(&model.model_path);
-            if model_p.starts_with(&models_dir) {
-                let _ = std::fs::remove_file(&model_p);
-            }
-            if let Some(idx) = model.index_path {
-                let idx_p = PathBuf::from(idx);
-                if idx_p.starts_with(&models_dir) {
-                    let _ = std::fs::remove_file(&idx_p);
-                }
-            }
-        })
-        .await;
+        tauri::async_runtime::spawn_blocking(move || crate::rvc::models::remove(&model, &models_dir))
+            .await
+            .map_err(|e| VomicError::Rvc(format!("delete task failed: {e}")))??;
     }
     state.db.delete_model(&id)?;
     Ok(())

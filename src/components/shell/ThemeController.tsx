@@ -24,8 +24,7 @@ export function ThemeController() {
         const followEffect = settings.appearance.accentFollowsEffect;
         const targetHex = themeAccent(followEffect && effect ? effect.accent : "#343432", resolvedTheme);
 
-        const reduce = settings.appearance.reducedMotion ||
-            (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+        const reduce = settings.appearance.reducedMotion;
 
         const current = root.style.getPropertyValue("--vm-accent").trim() || targetHex;
         const start = performance.now();
@@ -48,14 +47,11 @@ export function ThemeController() {
         return () => cancelAnimationFrame(raf);
     }, [activeEffectId, resolvedTheme, settings.appearance.accentFollowsEffect, settings.appearance.reducedMotion]);
 
-    /* ---- interface scale + reduced motion flags on <html> ---- */
+    /* ---- interface scale on <html> ---- */
     useEffect(() => {
         const root = document.documentElement;
         root.style.fontSize = `${16 * settings.appearance.interfaceScale}px`;
-        const reduce = settings.appearance.reducedMotion ||
-            (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-        root.dataset.reducedMotion = String(reduce);
-    }, [settings.appearance.interfaceScale, settings.appearance.reducedMotion]);
+    }, [settings.appearance.interfaceScale]);
 
     /* ---- theme attribute ---- */
     useEffect(() => {

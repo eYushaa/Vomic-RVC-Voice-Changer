@@ -1,7 +1,7 @@
-//! Waveform peak computation, sample-range trimming and filename templating.
+//! Waveform peak computation and filename templating.
 
 use crate::error::{Result, VomicError};
-use crate::types::{AudioFormat, RecordingOptions};
+use crate::types::RecordingOptions;
 use crate::util;
 use hound::WavReader;
 use std::path::{Path, PathBuf};
@@ -94,65 +94,6 @@ pub fn compute_peaks(path: &Path) -> Result<Vec<f32>> {
     Ok(acc.finish())
 }
 
-/// Trim `src` to the sample range implied by `start_ms..end_ms`, writing `dst`.
-/// Returns the number of frames written.
-pub fn trim(src: &Path, dst: &Path, start_ms: f64, end_ms: f64) -> Result<u64> {
-    let mut reader = WavReader::open(src).map_err(|e| VomicError::Io(format!("open wav: {e}")))?;
-    let spec = reader.spec();
-    let ch = spec.channels as usize;
-    let sr = spec.sample_rate as f64;
-    let start_frame = ((start_ms / 1000.0) * sr).max(0.0) as usize;
-    let end_frame = if end_ms <= start_ms {
-        reader.len() as usize / ch
-    } else {
-        ((end_ms / 1000.0) * sr) as usize
-    };
-    let start_sample = start_frame * ch;
-    let end_sample = (end_frame * ch).min(reader.len() as usize);
-
-    let mut writer = hound::WavWriter::create(
-        dst,
-        hound::WavSpec {
-            channels: spec.channels,
-            sample_rate: spec.sample_rate,
-            bits_per_sample: spec.bits_per_sample,
-            sample_format: spec.sample_format,
-        },
-    )
-    .map_err(|e| VomicError::Io(format!("wav create: {e}")))?;
-
-    let mut written = 0u64;
-    match spec.sample_format {
-        hound::SampleFormat::Int => {
-            let samples: Vec<i32> = reader
-                .samples::<i32>()
-                .skip(start_sample)
-                .take(end_sample.saturating_sub(start_sample))
-                .collect::<std::result::Result<_, _>>()
-                .map_err(|e| VomicError::Io(e.to_string()))?;
-            for s in samples {
-                writer.write_sample(s).map_err(|e| VomicError::Io(e.to_string()))?;
-            }
-            written = (reader.len() as usize / ch) as u64;
-        }
-        hound::SampleFormat::Float => {
-            let samples: Vec<f32> = reader
-                .samples::<f32>()
-                .skip(start_sample)
-                .take(end_sample.saturating_sub(start_sample))
-                .collect::<std::result::Result<_, _>>()
-                .map_err(|e| VomicError::Io(e.to_string()))?;
-            for s in samples {
-                writer.write_sample(s).map_err(|e| VomicError::Io(e.to_string()))?;
-            }
-        }
-    }
-    writer.finalize().map_err(|e| VomicError::Io(e.to_string()))?;
-    let frames_in_range = (end_sample.saturating_sub(start_sample) / ch) as u64;
-    let _ = written;
-    Ok(frames_in_range)
-}
-
 /// Expand a filename template like `vomic-{date}-{time}` using the current
 /// time. Unknown placeholders are left untouched.
 pub fn expand_template(template: &str, effect_id: Option<&str>) -> String {
@@ -191,17 +132,24 @@ pub fn resolve_target(
     };
     std::fs::create_dir_all(&dir)?;
     let stem = expand_template(&opts.filename_template, effect_id);
-    Ok(output_path_checked(&dir, &stem, opts.format))
+    Ok(free_path(&dir, &stem, "wav"))
 }
 
-fn output_path_checked(dir: &Path, stem: &str, format: AudioFormat) -> PathBuf {
-    let mut path = dir.join(format!("{stem}.{}", format.extension()));
+/// `stem.ext` in `dir`, or with a number behind the name if there already is a
+/// recording called that, in whatever format.
+pub fn free_path(dir: &Path, stem: &str, ext: &str) -> PathBuf {
+    let taken = |stem: &str| {
+        ["", "-original"]
+            .iter()
+            .any(|tail| ["wav", "flac", "mp3", "ogg"].iter().any(|e| dir.join(format!("{stem}{tail}.{e}")).exists()))
+    };
+    let mut name = stem.to_string();
     let mut n = 1;
-    while path.exists() {
-        path = dir.join(format!("{stem}-{n}.{}", format.extension()));
+    while taken(&name) {
+        name = format!("{stem}-{n}");
         n += 1;
     }
-    path
+    dir.join(format!("{name}.{ext}"))
 }
 
 #[cfg(test)]
@@ -213,6 +161,17 @@ mod tests {
         let s = expand_template("vomic-{date}-{time}", Some("robot"));
         assert!(s.starts_with("vomic-"));
         assert!(!s.contains('{'));
+    }
+
+    #[test]
+    fn a_name_is_free_only_if_no_format_has_it() {
+        let dir = std::env::temp_dir().join(format!("vomic-names-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(free_path(&dir, "take", "wav"), dir.join("take.wav"));
+        std::fs::write(dir.join("take.mp3"), "").unwrap();
+        std::fs::write(dir.join("take-1-original.flac"), "").unwrap();
+        assert_eq!(free_path(&dir, "take", "wav"), dir.join("take-2.wav"));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

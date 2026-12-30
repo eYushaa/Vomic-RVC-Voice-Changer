@@ -34,7 +34,7 @@ function shorterLookAhead({ chunkMs, crossfadeMs }: RvcSettings): Partial<RvcSet
 function unlocked(settings: AppSettings): AppSettings {
     return merge(settings, {
         ai: { rvc: settings.ai.rvc.device === "directml" ? { device: "auto" } : {} },
-        recording: { format: "wav" },
+        recording: settings.recording.format === "ogg" ? { format: "wav" } : {},
     });
 }
 
@@ -44,6 +44,15 @@ export interface ShortcutBinding {
     /** Electron/Tauri-style accelerator, e.g. "Ctrl+Shift+M". Empty = unset. */
     accelerator: string;
 }
+
+/** "classic": all on the left below each other. "side": icons that open a panel each. */
+export type Layout = "classic" | "side";
+
+/** What can be kept from moving, each by itself. */
+export type MotionKind = "pages" | "lists" | "controls" | "recording";
+
+/** Where a finished take goes: the list opens, it stays behind the microphone, or neither. */
+export type AfterStop = "list" | "microphone" | "none";
 
 export interface AppSettings {
     audio: {
@@ -61,10 +70,16 @@ export interface AppSettings {
     };
     appearance: {
         theme: "light" | "dark" | "system";
+        /** The code of a language in `src/i18n/languages`, or "system". */
+        language: string;
+        /** Nothing moves by itself. */
         reducedMotion: boolean;
+        motion: Record<MotionKind, boolean>;
         interfaceScale: number;
         visualizationSensitivity: number;
         accentFollowsEffect: boolean;
+        /** null until it has been chosen. */
+        layout: Layout | null;
     };
     ai: {
         rvc: RvcSettings;
@@ -87,6 +102,7 @@ export interface AppSettings {
         filenameTemplate: string;
         keepOriginal: boolean;
         recordProcessed: boolean;
+        afterStop: AfterStop;
     };
     shortcuts: ShortcutBinding[];
     /** Local server for other programs. */
@@ -124,10 +140,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
     },
     appearance: {
         theme: "system",
+        language: "system",
         reducedMotion: false,
+        motion: { pages: true, lists: true, controls: true, recording: true },
         interfaceScale: 1,
         visualizationSensitivity: 1,
         accentFollowsEffect: true,
+        layout: null,
     },
     ai: {
         rvc: {
@@ -160,6 +179,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
         filenameTemplate: "vomic-{date}-{time}",
         keepOriginal: false,
         recordProcessed: true,
+        afterStop: "list",
     },
     shortcuts: DEFAULT_SHORTCUTS,
     server: { enabled: false, port: 7755, key: "" },
@@ -169,6 +189,8 @@ const STORAGE_KEY = "settings";
 
 interface SettingsState {
     settings: AppSettings;
+    /** The saved settings have been read. */
+    loaded: boolean;
     /** Deep-merge a partial patch into the settings tree. */
     patch: (patch: DeepPartial<AppSettings>) => void;
     /** Replace the whole tree (used after loading from the backend). */
@@ -230,6 +252,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
 
     return {
         settings: unlocked(merge(DEFAULT_SETTINGS, initial)),
+        loaded: false,
 
         patch: (patch) => commit(merge(get().settings, patch)),
         replace: (settings) => commit(settings),
@@ -238,7 +261,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
         load: async () => {
             // localStorage already seeded the initial state; if native, the
             // backend copy is authoritative and overrides it.
-            if (!isTauri()) return;
+            if (!isTauri()) {
+                set({ loaded: true });
+                return;
+            }
             try {
                 const raw = await bridge.getSettings();
                 if (raw) {
@@ -248,6 +274,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
             } catch {
                 /* backend not ready yet — keep local copy */
             }
+            set({ loaded: true });
         },
 
         save: () => store(get().settings),
@@ -261,3 +288,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
             }),
     };
 });
+
+/** The layout has still to be chosen; the tour and the notices wait for it. */
+export const layoutPending = (s: SettingsState): boolean => s.loaded && s.settings.appearance.layout === null;
+/** It has been chosen, now or at an earlier start. */
+export const layoutChosen = (s: SettingsState): boolean => s.loaded && s.settings.appearance.layout !== null;

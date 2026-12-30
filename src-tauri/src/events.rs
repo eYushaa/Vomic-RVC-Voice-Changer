@@ -18,6 +18,8 @@ pub const EVT_DEVICES: &str = "vomic://devices";
 pub const EVT_SETUP: &str = "vomic://setup";
 /// Another program asks for a change (see `api.rs`).
 pub const EVT_API: &str = "vomic://api";
+/// Something was chosen in the menu next to the clock: "voice" or "settings".
+pub const EVT_TRAY: &str = "vomic://tray";
 /// Extension event used for pack install progress (documented in the contract).
 pub const EVT_PACK: &str = "vomic://pack";
 
@@ -48,6 +50,10 @@ pub fn emit_setup(app: &AppHandle, payload: crate::rvc::setup::SetupProgress) {
 
 pub fn emit_api(app: &AppHandle, payload: serde_json::Value) {
     let _ = app.emit(EVT_API, payload);
+}
+
+pub fn emit_tray(app: &AppHandle, chosen: &str) {
+    let _ = app.emit(EVT_TRAY, chosen);
 }
 
 /// Best-effort pack progress. Payload mirrors `ModelLoadProgress`.

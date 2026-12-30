@@ -4,6 +4,19 @@
    Every component consumes these; no component hard-codes a raw hex value.
    ========================================================================= */
 
+/* Which way text runs: for what CSS has no logical property for. */
+:root {
+    --vm-way: 1;
+    --vm-start: left;
+    --vm-forward: to right;
+}
+
+:root[dir="rtl"] {
+    --vm-way: -1;
+    --vm-start: right;
+    --vm-forward: to left;
+}
+
 :root {
     /* ---- Typography -------------------------------------------------------- */
     /* Geist is shipped when present, with a carefully ordered geometric-sans
@@ -73,7 +86,6 @@
 
     --vm-z-bg: 0;
     --vm-z-content: 1;
-    --vm-z-ambient: 2;
     --vm-z-overlay: 50;
     --vm-z-tour: 60;
     --vm-z-splash: 90;
@@ -157,11 +169,6 @@
     --vm-accent-soft: rgb(var(--vm-accent-rgb) / 0.14);
     --vm-accent-softer: rgb(var(--vm-accent-rgb) / 0.07);
     --vm-accent-line: rgb(var(--vm-accent-rgb) / 0.32);
-
-    /* Fine-grain material texture. An inline fractal-noise SVG used as a
-       repeating background so the canvas reads as a physical surface rather
-       than a flat digital fill. The grain layers in global.css consume this. */
-    --vm-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Reduced-motion respects the OS preference and the in-app override. */
@@ -179,4 +186,56 @@
         --vm-dur-color: 1ms;
         --vm-dur-quick: 1ms;
     }
+}
+
+/* ---- Fonts by script -------------------------------------------------------
+   Every Windows 10 and 11 has these. Each draws its script in the manner of
+   Segoe UI, so names and numbers in Latin letters fit in between. */
+:root:is(:lang(ru), :lang(he)) {
+    --vm-font-sans: "Segoe UI", Arial, sans-serif;
+}
+
+:root:is(:lang(ar), :lang(fa)) {
+    --vm-font-sans: "Segoe UI", Tahoma, sans-serif;
+}
+
+:root:lang(ja) {
+    --vm-font-sans: "Yu Gothic UI", "Meiryo UI", Meiryo, "Segoe UI", sans-serif;
+}
+
+:root:lang(zh) {
+    --vm-font-sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+:root:lang(ru) {
+    --vm-track-label: 0.08em;
+}
+
+/* Joined letters must not be pulled apart or pushed together. They are small
+   for their size, and reach further up and down. */
+:root:is(:lang(ar), :lang(fa)) {
+    --vm-track-display: 0;
+    --vm-track-heading: 0;
+    --vm-track-normal: 0;
+    --vm-track-label: 0;
+    --vm-track-tech: 0;
+    --vm-fs-body: 15.5px;
+    --vm-fs-desc: 15px;
+    --vm-lh-tight: 1.35;
+    --vm-lh-snug: 1.4;
+}
+
+:root:is(:lang(ja), :lang(zh), :lang(he)) {
+    --vm-track-display: 0;
+    --vm-track-heading: 0;
+    --vm-track-normal: 0;
+    --vm-track-label: 0.04em;
+    --vm-lh-tight: 1.2;
+}
+
+/* Windows draws these on whole pixels; at 14.5px the characters touch. */
+:root:is(:lang(ja), :lang(zh)) {
+    --vm-fs-body: 15px;
+    --vm-fs-micro: 12px;
+    --vm-track-normal: 0.02em;
 }

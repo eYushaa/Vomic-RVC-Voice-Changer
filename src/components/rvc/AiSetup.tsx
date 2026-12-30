@@ -1,3 +1,4 @@
+import { fromEngine, t } from "@/i18n";
 import { useSetupStore } from "@/state/useSetupStore";
 import { LoadProgress } from "./LoadProgress";
 
@@ -20,12 +21,12 @@ export function AiSetup() {
                             modelId: "setup",
                             phase: "downloading",
                             progress: progress?.progress ?? 0,
-                            message: progress?.message ?? "Starting…",
+                            message: progress?.message ?? t("common.starting"),
                         }}
                     />
                 </div>
                 <button type="button" className="text-ink-2 underline hover:text-ink no-drag" style={small} onClick={cancel}>
-                    Cancel
+                    {t("common.cancel")}
                 </button>
             </div>
         );
@@ -34,7 +35,7 @@ export function AiSetup() {
         <div className="flex flex-col gap-2">
             <div className="flex items-center gap-4">
                 <p className="min-w-0 flex-1 text-ink-2" style={small}>
-                    One-time set-up · {gigabytes(plan.downloadBytes)} download
+                    {t("ai.setup.size", { size: gigabytes(plan.downloadBytes) })}
                     {plan.graphics ? ` · ${plan.graphics.replace("NVIDIA GeForce ", "")}` : ""}
                 </p>
                 <button
@@ -44,22 +45,22 @@ export function AiSetup() {
                     disabled={full}
                     onClick={() => void start()}
                 >
-                    {error ? "Try again" : "Set up AI Voice"}
+                    {error ? t("common.again") : t("ai.setup")}
                 </button>
             </div>
             {full && (
                 <p style={{ ...small, color: "var(--vm-rec)" }}>
-                    Needs {gigabytes(plan.diskBytes)} of free space, {gigabytes(plan.freeBytes)} are free.
+                    {t("ai.setup.space", { needed: gigabytes(plan.diskBytes), free: gigabytes(plan.freeBytes) })}
                 </p>
             )}
             {plan.note && (
                 <p className="text-ink-2" style={small}>
-                    {plan.note}
+                    {fromEngine(plan.note)}
                 </p>
             )}
             {error && (
                 <p role="alert" style={{ ...small, color: "var(--vm-rec)" }}>
-                    {error}
+                    {fromEngine(error)}
                 </p>
             )}
         </div>

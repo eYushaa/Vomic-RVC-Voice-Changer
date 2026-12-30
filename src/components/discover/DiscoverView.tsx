@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { t } from "@/i18n";
 import type { DiscoverItem } from "@/core/effects/types";
 import { FALLBACK_DISCOVER } from "./catalogFallback";
 import { effectIcons, IconLock } from "@/components/icons";
@@ -10,22 +11,22 @@ export function DiscoverView() {
         <div className="flex h-full min-h-0 flex-col gap-5 px-[var(--vm-margin)] pb-4 pt-2">
             <header className="flex flex-wrap items-center gap-4">
                 <h1 className="vomic-heading" style={{ fontSize: "var(--vm-fs-display)" }}>
-                    Discover
+                    {t("nav.discover")}
                 </h1>
                 <span
                     className="flex items-center gap-1.5 rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-3 py-1 text-ink"
                     style={{ fontSize: "var(--vm-fs-body)", fontWeight: 600 }}
                 >
-                    <IconLock width={14} height={14} /> Coming soon
+                    <IconLock width={14} height={14} /> {t("common.soon")}
                 </span>
             </header>
 
-            <div className="min-h-0 flex-1 overflow-y-auto pr-2">
+            <div className="min-h-0 flex-1 overflow-y-auto pe-2">
                 <motion.ul
                     variants={staggerParent(0.03)}
                     initial="hidden"
                     animate="show"
-                    aria-label="Locked packs"
+                    aria-label={t("discover.locked")}
                     className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3"
                 >
                     {FALLBACK_DISCOVER.map((item) => (

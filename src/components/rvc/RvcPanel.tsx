@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { fromEngine, t } from "@/i18n";
 import { EffIcon } from "@/components/icons";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import type { RvcModel } from "@/core/effects/types";
@@ -7,9 +8,11 @@ import { useSettingsStore } from "@/state/useSettingsStore";
 import { useAppStore } from "@/state/useAppStore";
 import { needsSetup, useSetupStore } from "@/state/useSetupStore";
 import { AiSetup } from "./AiSetup";
+import { DeleteVoiceDialog } from "./DeleteVoiceDialog";
 import { LoadProgress } from "./LoadProgress";
 import { VoiceDialog } from "./VoiceDialog";
-import { describeError, useRvc } from "./useRvc";
+import { describeError } from "@/lib/errors";
+import { useRvc } from "./useRvc";
 
 /** Windows Store / Python install-manager `python.exe` launchers live under `WindowsApps`. */
 function isLauncherShim(path: string): boolean {
@@ -28,6 +31,7 @@ export function RvcPanel() {
     const [pinging, setPinging] = useState(false);
     // The voice being changed, null to add one, undefined while the dialog is closed.
     const [editing, setEditing] = useState<RvcModel | null>();
+    const [deleting, setDeleting] = useState<RvcModel>();
     const setup = useSetupStore(needsSetup);
 
     // The path shows at once; PyTorch and CUDA are checked behind it.
@@ -48,7 +52,7 @@ export function RvcPanel() {
 
     const handlePing = async () => {
         if (!isTauri()) {
-            pushToast({ kind: "info", message: "RVC sidecar runs inside the desktop app." });
+            pushToast({ kind: "info", message: t("rvc.desktop") });
             return;
         }
         setPinging(true);
@@ -61,10 +65,10 @@ export function RvcPanel() {
                 kind: "success",
                 message:
                     mode === "real"
-                        ? "RVC sidecar connected (PyTorch inference ready)."
+                        ? t("rvc.test.real")
                         : mode === "passthrough"
-                          ? "Sidecar connected in passthrough mode (PyTorch stack missing)."
-                          : "RVC sidecar responded.",
+                          ? t("rvc.test.passthrough")
+                          : t("rvc.test.answered"),
             });
         } catch (err) {
             pushToast({
@@ -79,11 +83,11 @@ export function RvcPanel() {
 
     const handleBrowsePython = async () => {
         if (!isTauri()) {
-            pushToast({ kind: "info", message: "Interpreter selection requires the desktop app." });
+            pushToast({ kind: "info", message: t("rvc.python.desktop") });
             return;
         }
         const picked = await openDialog({
-            title: "Select Python interpreter for RVC sidecar",
+            title: t("rvc.python.select"),
             multiple: false,
             directory: false,
             filters: [{ name: "Python", extensions: ["exe", "*"] }],
@@ -93,7 +97,7 @@ export function RvcPanel() {
                 pushToast({
                     kind: "error",
                     message:
-                        "That python.exe is a Windows Store / Python Manager launcher. Pick a real interpreter, e.g. AppData\\Local\\Programs\\Python\\Python312\\python.exe.",
+                        t("rvc.python.launcher"),
                 });
                 return;
             }
@@ -111,18 +115,18 @@ export function RvcPanel() {
 
     const caps = status?.capabilities;
     const statusLabel = !isTauri()
-        ? "Desktop app required"
+        ? t("rvc.status.desktop")
         : !status
           ? statusFailed
-              ? "Status unavailable"
-              : "Looking for Python…"
+              ? t("rvc.status.unknown")
+              : t("rvc.status.looking")
           : !status.ready
-            ? "Unavailable"
+            ? t("rvc.status.unavailable")
             : caps?.mode === "real"
-              ? `Ready · Real RVC${caps.cuda ? ` (CUDA${caps.gpuName ? `: ${caps.gpuName}` : ""})` : caps.directml ? " (DirectML)" : " (CPU)"}`
+              ? t("rvc.status.ready", { device: caps.cuda ? `CUDA${caps.gpuName ? `: ${caps.gpuName}` : ""}` : caps.directml ? "DirectML" : "CPU" })
               : caps?.mode === "passthrough"
-                ? "Passthrough (PyTorch not installed)"
-                : "Python found · checking PyTorch…";
+                ? t("rvc.status.passthrough")
+                : t("rvc.status.checking");
 
     const statusTone =
         status?.ready && caps?.mode === "real"
@@ -142,7 +146,7 @@ export function RvcPanel() {
                         className="inline-block rounded-full"
                         style={{ width: 8, height: 8, background: statusTone }}
                     />
-                    <span className="vomic-label">RVC Voice Engine</span>
+                    <span className="vomic-label">{t("rvc.title")}</span>
                     <span className="text-ink-2" style={{ fontSize: "var(--vm-fs-micro)" }}>
                         {statusLabel}
                     </span>
@@ -160,7 +164,7 @@ export function RvcPanel() {
                         className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-2.5 py-1 text-ink-2 hover:text-ink no-drag disabled:opacity-50"
                         style={{ fontSize: "var(--vm-fs-micro)" }}
                     >
-                        {pinging ? "Testing..." : "Test sidecar"}
+                        {pinging ? t("rvc.testing") : t("rvc.test")}
                     </button>
                     <button
                         type="button"
@@ -169,7 +173,7 @@ export function RvcPanel() {
                         className="rounded-[var(--vm-radius-pill)] px-3 py-1 text-[var(--vm-accent-ink)] no-drag disabled:opacity-50"
                         style={{ background: "var(--vm-accent)", fontSize: "var(--vm-fs-micro)" }}
                     >
-                        Add voice
+                        {t("ai.voice.addTitle")}
                     </button>
                 </div>
             </div>
@@ -177,26 +181,26 @@ export function RvcPanel() {
             {setup && <AiSetup />}
             {status && !status.ready && status.reason && !setup && (
                 <p className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                    {status.reason}
+                    {fromEngine(status.reason)}
                 </p>
             )}
             {caps?.mode === "passthrough" && caps.reason && (
                 <p className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                    {caps.reason}
+                    {fromEngine(caps.reason)}
                 </p>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--vm-line)] pt-2">
                 <div className="min-w-0 flex-1">
                     <div className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                        Python interpreter
+                        {t("rvc.python")}
                     </div>
                     <div
                         className="truncate text-ink-2"
                         style={{ fontFamily: "var(--vm-font-mono)", fontSize: "var(--vm-fs-micro)" }}
-                        title={status?.pythonPath || pythonPath || "Auto-detect"}
+                        title={status?.pythonPath || pythonPath || t("rvc.python.auto")}
                     >
-                        {status?.pythonPath || pythonPath || (status ? "No Python found" : "Searching…")}
+                        {status?.pythonPath || pythonPath || (status ? t("rvc.python.none") : t("rvc.python.searching"))}
                     </div>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -207,7 +211,7 @@ export function RvcPanel() {
                         className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-2.5 py-1 text-ink-2 no-drag disabled:opacity-50"
                         style={{ fontSize: "var(--vm-fs-micro)" }}
                     >
-                        Choose python...
+                        {t("rvc.python.choose")}
                     </button>
                     {pythonPath && (
                         <button
@@ -216,7 +220,7 @@ export function RvcPanel() {
                             className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line)] px-2.5 py-1 text-ink-3 no-drag"
                             style={{ fontSize: "var(--vm-fs-micro)" }}
                         >
-                            Auto
+                            {t("common.auto")}
                         </button>
                     )}
                 </div>
@@ -226,10 +230,10 @@ export function RvcPanel() {
 
             {models.length === 0 ? (
                 <div className="text-ink-3" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                    No voices yet
+                    {t("ai.voice.none")}
                 </div>
             ) : (
-                <div className="flex max-h-[180px] flex-col gap-1.5 overflow-y-auto pr-1">
+                <div className="flex max-h-[180px] flex-col gap-1.5 overflow-y-auto pe-1">
                     {models.map((m) => {
                         const isLoaded = m.loaded;
                         const isBusy = busyId === m.id;
@@ -250,7 +254,7 @@ export function RvcPanel() {
                                                 className="rounded-[var(--vm-radius-pill)] px-1.5 py-0.5"
                                                 style={{ fontSize: "var(--vm-fs-micro)", background: "var(--vm-accent)", color: "var(--vm-accent-ink)" }}
                                             >
-                                                Loaded
+                                                {t("ai.voice.loaded")}
                                             </span>
                                         )}
                                     </div>
@@ -266,33 +270,36 @@ export function RvcPanel() {
                                         className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-2.5 py-1 text-ink-2 hover:text-ink no-drag disabled:opacity-50"
                                         style={{ fontSize: "var(--vm-fs-micro)" }}
                                     >
-                                        {isBusy ? "..." : isLoaded ? "Unload" : "Load"}
+                                        {isBusy ? "..." : isLoaded ? t("ai.voice.unload") : t("ai.voice.load")}
                                     </button>
                                     <button
                                         type="button"
                                         disabled={isBusy}
-                                        aria-label={`Edit ${m.name}`}
+                                        aria-label={t("ai.voice.edit", { name: m.name })}
                                         onClick={() => setEditing(m)}
                                         className="rounded-[var(--vm-radius-pill)] px-2 py-1 text-ink-2 hover:text-ink no-drag disabled:opacity-50"
                                         style={{ fontSize: "var(--vm-fs-micro)" }}
                                     >
-                                        Edit
+                                        {t("common.edit")}
                                     </button>
                                     <button
                                         type="button"
                                         disabled={isBusy}
-                                        aria-label={`Delete ${m.name}`}
-                                        onClick={() => void remove(m)}
+                                        aria-label={t("ai.voice.delete", { name: m.name })}
+                                        onClick={() => setDeleting(m)}
                                         className="rounded-[var(--vm-radius-pill)] px-2 py-1 text-ink-3 hover:text-[var(--vm-rec)] no-drag disabled:opacity-50"
                                         style={{ fontSize: "var(--vm-fs-micro)" }}
                                     >
-                                        Delete
+                                        {t("common.delete")}
                                     </button>
                                 </div>
                             </div>
                         );
                     })}
                 </div>
+            )}
+            {deleting && (
+                <DeleteVoiceDialog voice={deleting} onClose={() => setDeleting(undefined)} onDelete={remove} />
             )}
             {editing !== undefined && (
                 <VoiceDialog

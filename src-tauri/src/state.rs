@@ -85,6 +85,8 @@ pub struct AppState {
     shutdown: AtomicBool,
     /// Selected output-format override for the next recording.
     pub output_format: RwLock<crate::recording::OutputFormat>,
+    /// What the take that is being recorded is to become.
+    pub take_target: RwLock<Option<crate::recording::convert::Target>>,
 }
 
 impl AppState {
@@ -122,6 +124,7 @@ impl AppState {
             app_version,
             shutdown: AtomicBool::new(false),
             output_format: RwLock::new(crate::recording::OutputFormat::default()),
+            take_target: RwLock::new(None),
         })
     }
 

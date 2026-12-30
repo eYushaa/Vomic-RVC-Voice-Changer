@@ -15,6 +15,8 @@ describe("Tour", () => {
         useTour.setState({ step: null });
         useAppStore.setState({ view: "effects", activeEffectId: "natural", monitoring: false, aiVoiceOpen: false, isRecording: false, reducedMotion: true });
         useSettingsStore.getState().replace(DEFAULT_SETTINGS);
+        useSettingsStore.getState().patch({ appearance: { layout: "classic" } });
+        useSettingsStore.setState({ loaded: true });
     });
     afterEach(() => {
         cleanup();
@@ -34,6 +36,33 @@ describe("Tour", () => {
         render(<Tour />);
         act(() => void vi.advanceTimersByTime(5000));
         expect(useTour.getState().step).toBeNull();
+    });
+
+    it("does not open before a layout has been chosen", () => {
+        vi.useFakeTimers();
+        useSettingsStore.getState().replace(DEFAULT_SETTINGS);
+        render(<Tour />);
+        act(() => void vi.advanceTimersByTime(5000));
+        expect(useTour.getState().step).toBeNull();
+        act(() => useSettingsStore.getState().patch({ appearance: { layout: "side" } }));
+        act(() => void vi.advanceTimersByTime(2000));
+        expect(useTour.getState().step).toBe(0);
+    });
+
+    it("opens the panel a step is about in the sidebar layout", () => {
+        useSettingsStore.getState().patch({ appearance: { layout: "side" } });
+        const panel = () => useAppStore.getState().sidePanel;
+        useTour.getState().go(at("Effects"));
+        expect(panel()).toBe("effects");
+        useTour.getState().go(at("Noise filter"));
+        expect(panel()).toBe("noise");
+        useTour.getState().go(at("AI Voice"));
+        render(<Tour />);
+        expect(panel()).toBeNull();
+        const [todo, done] = STEPS[at("AI Voice")]!.task!;
+        expect(screen.getByText(todo)).toBeTruthy();
+        act(() => useAppStore.getState().setSidePanel("voice"));
+        expect(screen.getByText(done)).toBeTruthy();
     });
 
     it("closes with Skip", () => {

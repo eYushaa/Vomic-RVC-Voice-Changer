@@ -30,14 +30,31 @@ Utilisez-le sur Discord, en jeu et en stream. 35 effets, un filtre antibruit et 
 <td width="50%" valign="top"><h3>🎧 Micro virtuel</h3>Envoyez la nouvelle voix vers Discord, OBS ou vos jeux avec VB-CABLE.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>⏺️ Enregistrement</h3>Enregistrez la voix transformée, l’originale ou les deux, en WAV.</td>
+<td width="50%" valign="top"><h3>⏺️ Enregistrement</h3>Enregistrez la voix transformée, l’originale ou les deux, en WAV, FLAC ou MP3.</td>
 <td width="50%" valign="top"><h3>🔌 <a href="../API.md">API locale</a></h3>Bots, jeux et Stream Decks peuvent changer de voix, écouter en direct et convertir des fichiers via HTTP et WebSocket.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><h3>🪟 Reste dans la zone de notification</h3>Fermez la fenêtre, votre voix continue de fonctionner.</td>
 <td width="50%" valign="top"><h3>🔒 Privé</h3>Ni compte ni cloud. Vos enregistrements et modèles restent sur votre ordinateur.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><h3>🌍 Dix langues</h3>Français, anglais, allemand, turc, russe, japonais, chinois, arabe, persan et hébreu.</td>
+<td width="50%" valign="top"><h3>🧭 Deux dispositions</h3>La fenêtre classique, ou une barre latérale avec les voix, le filtre antibruit, les effets et les enregistrements.</td>
+</tr>
 </table>
+
+## 🆕 Nouveautés de la 2.0.2
+
+- Une voix IA plus naturelle : avec des segments courts, un léger bourdonnement robotique s’entendait sous la voix. Il a disparu.
+- Les enregistrements sont en stéréo et peuvent être en WAV, FLAC ou MP3.
+- L’application parle dix langues et suit celle de votre ordinateur.
+- Deux dispositions : **Classique**, ou **Barre latérale** avec tout derrière des icônes sur le bord gauche.
+- Cliquez sur une forme d’onde ou faites glisser le curseur dessus pour écouter à partir de cet endroit. Un enregistrement terminé peut aussi attendre derrière le micro, prêt à être écouté.
+- Les voix IA peuvent être supprimées, et 21 nouvelles icônes aident à les distinguer.
+- L’icône près de l’horloge active ou coupe la **Voix IA** et ouvre les réglages.
+- Plus d’animations, que vous pouvez désactiver, et plus de blocage à l’ouverture des pages et des panneaux.
+
+<p align="center"><img src="../images/sidebar.png" alt="Vomic" width="80%"></p>
 
 <details open>
 <summary><h2>📊 Benchmark réel</h2></summary>
@@ -223,8 +240,8 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 | **Enregistrement** | ✅ | — |
 | **API pour d’autres programmes** | ✅ | ✅ |
 | **Utilisation depuis le navigateur d’un autre appareil** | — | ✅ |
-| **Langues de l’interface** | Anglais | 14 langues |
-| **Téléchargement** | 39 Mo, plus 3,3 Go pour les voix IA | 11 Mo, plus 360 Mo |
+| **Langues de l’interface** | 10 langues | 14 langues |
+| **Téléchargement** | 40 Mo, plus 3,3 Go pour les voix IA | 11 Mo, plus 360 Mo |
 | **Licence** | MIT | MIT |
 
 <sub>« — » signifie que la documentation du programme n’en parle pas.</sub>
@@ -243,7 +260,7 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 
 ## 🚀 Installation
 
-1. Téléchargez `Vomic_2.0.1_x64-setup.exe` depuis [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) et lancez-le. Aucun droit d’administrateur n’est nécessaire. Le fichier n’est pas signé, Windows peut donc afficher un avertissement.
+1. Téléchargez `Vomic_2.0.2_x64-setup.exe` depuis [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) et lancez-le. Aucun droit d’administrateur n’est nécessaire. Le fichier n’est pas signé, Windows peut donc afficher un avertissement.
 2. Démarrez Vomic. Une courte visite vous guide.
 
 ## 📖 Mode d’emploi
@@ -251,28 +268,28 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 ### 🎙️ Premiers pas
 
 1. Choisissez votre micro en bas à gauche et parlez. L’indicateur de niveau doit bouger.
-2. Cliquez sur un effet dans la liste, il s’applique aussitôt. **Intensity** règle sa force, **Advanced** ouvre les détails.
+2. Cliquez sur un effet dans la liste, il s’applique aussitôt. **Intensité** règle sa force, **Avancé** ouvre les détails.
 3. Pour vous entendre, mettez un casque et cliquez sur l’icône de casque en bas à droite.
-4. Activez **Noise filter** si l’on entend un ventilateur, un clavier ou la pièce. Une force faible garde la voix la plus naturelle.
+4. Activez le **Filtre antibruit** si l’on entend un ventilateur, un clavier ou la pièce. Une force faible garde la voix la plus naturelle.
 
 ### 🎭 Parler avec une voix IA
 
 <p align="center"><img src="../images/ai-voice.png" alt="Parler avec une voix IA" width="80%"></p>
 
-1. Pour les voix IA, ouvrez la carte **AI Voice** et cliquez une fois sur **Set up AI Voice**. Environ 3,3 Go sont téléchargés avec une carte NVIDIA.
-2. Cliquez sur **Add voice** et choisissez un modèle RVC. Si un fichier `.index` se trouve à côté, Vomic le détecte tout seul.
+1. Pour les voix IA, ouvrez la carte **Voix IA** et cliquez une fois sur **Installer la voix IA**. Environ 3,3 Go sont téléchargés avec une carte NVIDIA.
+2. Cliquez sur **Ajouter une voix** et choisissez un modèle RVC. Si un fichier `.index` se trouve à côté, Vomic le détecte tout seul.
 3. Activez l’interrupteur de la carte et parlez. La carte indique le retard de la voix en millisecondes.
-4. Réglez **Pitch** jusqu’à ce que la voix paraisse naturelle. Vous pouvez y ajouter n’importe quel effet de la liste.
+4. Réglez la **Hauteur** jusqu’à ce que la voix paraisse naturelle. Vous pouvez y ajouter n’importe quel effet de la liste.
 
 | Réglage | Effet |
 | :-- | :-- |
-| **Pitch** | En demi-tons. D’une voix grave vers une voix aiguë, essayez environ +12 ; dans l’autre sens, environ −12. |
-| **Likeness** | Rapproche le son de la voix d’entraînement du modèle. Nécessite un fichier `.index`. |
-| **Chunk** | 10 donne le délai le plus court. Si la voix saccade, choisissez 20 ou 40. |
-| **Pitch detection (F0)** | RMVPE est le plus précis, FCPE le plus léger pour la carte graphique. Harvest et CREPE ne conviennent qu’aux blocs longs. |
-| **Precision** | FP16 est plus rapide et sonne pareil. |
-| **Protect consonants** | Garde naturels le souffle et les sons comme « s » et « t ». Fonctionne avec un fichier `.index`. |
-| **Look-ahead** | Une valeur plus élevée lisse le son mais augmente le délai. |
+| **Hauteur** | En demi-tons. D’une voix grave vers une voix aiguë, essayez environ +12 ; dans l’autre sens, environ −12. |
+| **Ressemblance** | Rapproche le son de la voix d’entraînement du modèle. Nécessite un fichier `.index`. |
+| **Bloc** | 10 donne le délai le plus court. Si la voix saccade, choisissez 20 ou 40. |
+| **Détection de hauteur (F0)** | RMVPE est le plus précis, FCPE le plus léger pour la carte graphique. Harvest et CREPE ne conviennent qu’aux blocs longs. |
+| **Précision** | FP16 est plus rapide et sonne pareil. |
+| **Protéger les consonnes** | Garde naturels le souffle et les sons comme « s » et « t ». Fonctionne avec un fichier `.index`. |
+| **Anticipation** | Une valeur plus élevée lisse le son mais augmente le délai. |
 
 ### 🎧 Discord, OBS et jeux
 
@@ -290,16 +307,18 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 <p align="center"><img src="../images/recordings.png" alt="Enregistrer" width="80%"></p>
 
 - Cliquez sur le bouton rouge pour commencer et une nouvelle fois pour arrêter.
-- Dans **Recordings**, vous pouvez écouter, renommer, marquer, couper, exporter et supprimer vos enregistrements.
-- Pour garder aussi votre voix d’origine, activez **Also keep original** dans *Settings → Recording*.
+- Dans **Enregistrements**, vous pouvez écouter, renommer, marquer, couper, exporter et supprimer vos enregistrements.
+- Cliquez sur une forme d’onde ou faites glisser le curseur dessus pour écouter à partir de cet endroit.
+- Vous choisissez ce qui se passe à l’arrêt : *Réglages → Enregistrement* → **Après l'enregistrement**.
+- Pour garder aussi votre voix d’origine, activez **Garder aussi l'original** dans *Réglages → Enregistrement*.
 
 ### 🎛️ Créer son propre effet
 
 <p align="center"><img src="../images/voice-lab.png" alt="Créer son propre effet" width="80%"></p>
 
-1. Ouvrez **Voice Lab** et cliquez sur **New preset**.
-2. **Add module** ajoute des éléments comme écho, hauteur ou égaliseur. Les flèches changent leur ordre.
-3. **Original** et **Processed** permettent de comparer pendant que vous parlez.
+1. Ouvrez le **Labo vocal** et cliquez sur **Nouveau préréglage**.
+2. **Ajouter un module** ajoute des éléments comme écho, hauteur ou égaliseur. Les flèches changent leur ordre.
+3. **Original** et **Traité** permettent de comparer pendant que vous parlez.
 
 ### ⌨️ Raccourcis
 
@@ -313,7 +332,7 @@ Vomic tournait en FP16. w-okada ne tourne qu’en FP32 sur cette carte. Les text
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Appuyer pour parler |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Ouvrir les réglages |
 
-Vous pouvez les modifier dans *Settings → Shortcuts*.
+Vous pouvez les modifier dans *Réglages → Raccourcis*.
 
 ### 🩹 En cas de problème
 
@@ -321,7 +340,7 @@ Vous pouvez les modifier dans *Settings → Shortcuts*.
 - **L’indicateur de niveau ne bouge pas.** Autorisez l’accès au micro pour les applications de bureau dans Windows : *Paramètres → Confidentialité et sécurité → Microphone*.
 - **La voix IA saccade.** Choisissez un bloc (chunk) plus long, passez la précision en FP16 et fermez les autres programmes qui utilisent la carte graphique.
 - **J’entends un écho.** Utilisez un casque ou désactivez l’écoute de votre voix.
-- **Vomic tourne encore après la fermeture.** C’est voulu. Faites un clic droit sur son icône près de l’horloge et choisissez **Quit**.
+- **Vomic tourne encore après la fermeture.** C’est voulu. Faites un clic droit sur son icône près de l’horloge et choisissez **Quitter**.
 
 ## 🤝 Usage responsable
 

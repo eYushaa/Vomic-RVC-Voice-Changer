@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import { useSettingsStore } from "@/state/useSettingsStore";
 
@@ -25,9 +26,9 @@ export function setNoiseFilter({ on, amount }: Partial<NoiseFilterState>): void 
 
 /** What the filter's choice button offers. "Light" leaves noise 12 dB quieter. */
 export const NOISE_CHOICES = [
-    { value: "off", label: "Off", title: "The microphone as it is" },
-    { value: "light", label: "Light", title: "Noise becomes much quieter, the voice stays untouched" },
-    { value: "full", label: "Full", title: "Only the voice is left" },
+    { value: "off", get label() { return t("common.off"); }, get title() { return t("noise.off.hint"); } },
+    { value: "light", get label() { return t("noise.light"); }, get title() { return t("noise.light.hint"); } },
+    { value: "full", get label() { return t("noise.full"); }, get title() { return t("noise.full.hint"); } },
 ] as const;
 export type NoiseChoice = (typeof NOISE_CHOICES)[number]["value"];
 

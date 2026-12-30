@@ -10,7 +10,7 @@ describe("SettingsView and Hotkeys", () => {
     beforeEach(() => {
         cleanup();
         useSettingsStore.getState().replace(DEFAULT_SETTINGS);
-        useAppStore.setState({ theme: "system" });
+        useAppStore.setState({ theme: "system", settingsTab: "audio" });
     });
 
     afterEach(cleanup);
@@ -47,9 +47,24 @@ describe("SettingsView and Hotkeys", () => {
         expect(useSettingsStore.getState().settings.ai.rvc.device).toBe("cpu");
 
         fireEvent.click(screen.getByRole("button", { name: "Recording" }));
-        fireEvent.click(screen.getByRole("radio", { name: "MP3" }));
+        fireEvent.click(screen.getByRole("radio", { name: "OGG" }));
         expect(useSettingsStore.getState().settings.recording.format).toBe("wav");
         expect(screen.getAllByText("Coming soon").length).toBeGreaterThan(0);
+    });
+
+    it("records as FLAC and MP3, each with what it can hold", () => {
+        useSettingsStore.getState().patch({ recording: { format: "wav", bitDepth: 32, sampleRate: 96000 } });
+        render(<SettingsView />);
+        fireEvent.click(screen.getByRole("button", { name: "Recording" }));
+        const recording = () => useSettingsStore.getState().settings.recording;
+        fireEvent.click(screen.getByRole("radio", { name: "FLAC" }));
+        expect(recording()).toMatchObject({ format: "flac", bitDepth: 24, sampleRate: 96000 });
+        expect(screen.queryByRole("slider", { name: "Quality" })).toBeNull();
+        fireEvent.click(screen.getByRole("radio", { name: "MP3" }));
+        expect(recording()).toMatchObject({ format: "mp3", sampleRate: 48000 });
+        expect(screen.queryByRole("radiogroup", { name: "Bit depth" })).toBeNull();
+        expect(screen.getByRole("slider", { name: "Quality" })).toBeTruthy();
+        useSettingsStore.getState().patch({ recording: { format: "wav", bitDepth: 24, sampleRate: 48000 } });
     });
 
     // Listing devices is slow, and each answer draws the page again: that once

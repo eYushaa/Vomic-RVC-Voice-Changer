@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "@/i18n";
 import { Segmented } from "@/components/ui";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import type { F0Method } from "@/core/effects/types";
@@ -7,10 +8,10 @@ import { chunkSettings, updateRvcSettings } from "./useRvc";
 
 /** `needs`: the Python package; without it the method is not on offer. */
 const METHODS: { value: F0Method; label: string; title: string; needs?: string }[] = [
-    { value: "rmvpe", label: "RMVPE", title: "Most accurate" },
-    { value: "fcpe", label: "FCPE", title: "Lightest on the graphics card", needs: "torchfcpe" },
-    { value: "harvest", label: "Harvest", title: "Runs on the processor, for long chunks only", needs: "pyworld" },
-    { value: "crepe", label: "CREPE", title: "Heavy, for long chunks only", needs: "torchcrepe" },
+    { value: "rmvpe", label: "RMVPE", get title() { return t("ai.f0.rmvpe"); } },
+    { value: "fcpe", label: "FCPE", get title() { return t("ai.f0.fcpe"); }, needs: "torchfcpe" },
+    { value: "harvest", label: "Harvest", get title() { return t("ai.f0.harvest"); }, needs: "pyworld" },
+    { value: "crepe", label: "CREPE", get title() { return t("ai.f0.crepe"); }, needs: "torchcrepe" },
 ];
 
 /** How the pitch (F0) of the speaker is measured. */
@@ -40,13 +41,13 @@ export function F0Choice() {
     };
     return (
         <Segmented
-            label="Pitch detection (F0)"
+            label={t("ai.f0")}
             size="sm"
             value={f0Method}
             onChange={choose}
             options={METHODS.map(({ needs, ...option }) => {
                 const missing = needs !== undefined && !installed.includes(option.value);
-                return missing ? { ...option, disabled: true, title: `Needs the Python package ${needs}` } : option;
+                return missing ? { ...option, disabled: true, title: t("ai.f0.needs", { name: needs }) } : option;
             })}
         />
     );

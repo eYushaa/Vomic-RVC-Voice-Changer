@@ -83,21 +83,53 @@ impl Default for AudioSettings {
 #[serde(rename_all = "camelCase")]
 pub struct AppearanceSettings {
     pub theme: Theme,
+    /// A language of the window (`src/i18n/languages`), or "system".
+    #[serde(default = "system_language")]
+    pub language: String,
+    /// Nothing moves by itself.
     pub reduced_motion: bool,
+    #[serde(default)]
+    pub motion: MotionSettings,
     pub interface_scale: f32,
     pub visualization_sensitivity: f32,
     pub accent_follows_effect: bool,
+    /// "classic" or "side"; none until it has been chosen.
+    #[serde(default)]
+    pub layout: Option<String>,
+}
+
+fn system_language() -> String {
+    "system".into()
 }
 
 impl Default for AppearanceSettings {
     fn default() -> Self {
         Self {
             theme: Theme::System,
+            language: system_language(),
             reduced_motion: false,
+            motion: MotionSettings::default(),
             interface_scale: 1.0,
             visualization_sensitivity: 1.0,
             accent_follows_effect: true,
+            layout: None,
         }
+    }
+}
+
+/// What may move, each by itself.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct MotionSettings {
+    pub pages: bool,
+    pub lists: bool,
+    pub controls: bool,
+    pub recording: bool,
+}
+
+impl Default for MotionSettings {
+    fn default() -> Self {
+        Self { pages: true, lists: true, controls: true, recording: true }
     }
 }
 
@@ -152,6 +184,13 @@ pub struct RecordingSettings {
     pub filename_template: String,
     pub keep_original: bool,
     pub record_processed: bool,
+    /// Where a finished take goes: "list", "microphone" or "none".
+    #[serde(default = "open_list")]
+    pub after_stop: String,
+}
+
+fn open_list() -> String {
+    "list".into()
 }
 
 impl Default for RecordingSettings {
@@ -165,6 +204,7 @@ impl Default for RecordingSettings {
             filename_template: "vomic-{date}-{time}".into(),
             keep_original: false,
             record_processed: true,
+            after_stop: open_list(),
         }
     }
 }
@@ -362,11 +402,19 @@ mod tests {
         let mut old = serde_json::to_value(Settings::default()).unwrap();
         old["privacy"] = serde_json::json!({ "dataCollection": true });
         old["ai"]["rvc"]["transpose"] = 7.into();
+        for new in ["layout", "motion", "language"] {
+            old["appearance"].as_object_mut().unwrap().remove(new);
+        }
+        old["recording"].as_object_mut().unwrap().remove("afterStop");
         std::fs::write(dir.join("settings.json"), old.to_string()).unwrap();
 
         let store = SettingsStore::load(&dir).unwrap();
         assert_eq!(store.snapshot().ai.rvc.transpose, 7.0);
-        store.mutate(|_| {}).unwrap();
+        assert_eq!(store.snapshot().appearance.layout, None);
+        assert!(store.snapshot().appearance.motion.pages);
+        assert_eq!(store.snapshot().recording.after_stop, "list");
+        store.mutate(|s| s.appearance.layout = Some("side".into())).unwrap();
+        assert_eq!(SettingsStore::load(&dir).unwrap().snapshot().appearance.layout.as_deref(), Some("side"));
         assert!(!std::fs::read_to_string(dir.join("settings.json")).unwrap().contains("dataCollection"));
         let _ = std::fs::remove_dir_all(&dir);
     }

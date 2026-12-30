@@ -31,7 +31,7 @@ export function Toggle({
                 aria-label={ariaLabel ?? label}
                 disabled={disabled}
                 onClick={() => onChange(!checked)}
-                className="relative shrink-0 transition-colors"
+                className="vomic-toggle relative shrink-0 transition-colors"
                 style={{
                     width: 38,
                     height: 22,
@@ -41,14 +41,13 @@ export function Toggle({
                 }}
             >
                 <span
-                    className="absolute top-1/2 block -translate-y-1/2 rounded-full transition-transform"
+                    className="absolute top-1/2 block -translate-y-1/2 rounded-full"
                     style={{
                         width: 16,
                         height: 16,
-                        left: 3,
+                        insetInlineStart: 3,
                         background: "#fff",
-                        transform: `translate(${checked ? 16 : 0}px, -50%)`,
-                        transitionDuration: "var(--vm-dur-hover)",
+                        transform: `translate(calc(var(--vm-way) * ${checked ? 16 : 0}px), -50%)`,
                         boxShadow: "0 1px 2px rgba(0,0,0,0.2)",
                     }}
                 />

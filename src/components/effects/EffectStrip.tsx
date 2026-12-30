@@ -1,9 +1,10 @@
+import { t } from "@/i18n";
 import { memo, useEffect, useMemo, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { EffectDefinition } from "@/core/effects/types";
 import { EffIcon, IconPlay, IconSliders } from "@/components/icons";
 import { readableInk, themeAccent } from "@/design/colors";
-import { spring, stripEntrance } from "@/design/motion";
+import { spring, stripEntrance, way } from "@/design/motion";
 import { useResolvedTheme } from "@/hooks/useTheme";
 import { envelope } from "@/core/audio/engine";
 import { addPainter, loudness } from "@/core/audio/frames";
@@ -72,21 +73,21 @@ export const EffectStrip = memo(function EffectStrip({
                     handleSelect();
                 }
             }}
-            className="group relative block w-full text-left no-drag"
+            className="group relative block w-full text-start no-drag"
             style={{ height: "var(--vm-strip-h)" }}
             variants={stripEntrance(position)}
             initial="hidden"
             animate="show"
-            whileHover={active ? undefined : { x: 4 }}
+            whileHover={active ? undefined : { x: 4 * way() }}
             transition={spring.neighbor}
         >
             {/* The animated silhouette. Full-width, scaled about the left edge. */}
             <motion.span
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 block"
+                className="absolute inset-y-0 start-0 block"
                 style={{
                     width: "100%",
-                    transformOrigin: "left center",
+                    transformOrigin: "var(--vm-start) center",
                     borderRadius: "var(--vm-radius-strip)",
                     background: active ? accent : "var(--vm-strip)",
                 }}
@@ -99,11 +100,18 @@ export const EffectStrip = memo(function EffectStrip({
                 }}
             />
 
+            {/* Light runs across it once when it is chosen. */}
+            {active && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-0 block w-[97%] overflow-hidden" style={{ borderRadius: "var(--vm-radius-strip)" }}>
+                    <span className="vomic-sweep" />
+                </span>
+            )}
+
             {/* Hover tint layer (separate so the silhouette colour animates independently). */}
             {!active && (
                 <span
                     aria-hidden="true"
-                    className="absolute inset-y-0 left-0 block opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute inset-y-0 start-0 block opacity-0 transition-opacity group-hover:opacity-100"
                     style={{
                         width: `calc(${(effect.width + 0.025) * 100}% )`,
                         borderRadius: "var(--vm-radius-strip)",
@@ -119,7 +127,7 @@ export const EffectStrip = memo(function EffectStrip({
                     className="block shrink-0"
                     style={{ color: active ? ink : "var(--vm-strip-icon)" }}
                 >
-                    <EffIcon name={effect.icon} width={20} height={20} />
+                    <EffIcon name={effect.icon} width={20} height={20} className={active ? "vomic-jump" : "vomic-wiggle"} />
                 </span>
 
                 <span
@@ -141,14 +149,14 @@ export const EffectStrip = memo(function EffectStrip({
                     {effect.name}
                 </span>
 
-                <span className="ml-auto flex items-center gap-2">
+                <span className="ms-auto flex items-center gap-2">
                     {/* Small animated waveform near the right edge when selected. */}
                     {active && <MiniWave color={ink} />}
                     {active && (
                         <span
                             role="button"
                             tabIndex={0}
-                            aria-label={`${effect.name} advanced settings`}
+                            aria-label={t("effects.advanced.of", { name: effect.name })}
                             className="flex items-center justify-center"
                             style={{ color: ink, opacity: 0.85 }}
                             onClick={(e) => {

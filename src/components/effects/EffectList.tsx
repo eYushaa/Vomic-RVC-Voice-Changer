@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
+import { t } from "@/i18n";
 import { allEffects, effectsByCategory } from "@/core/effects/catalog";
 import type { EffectDefinition } from "@/core/effects/types";
 import { EffectStrip } from "./EffectStrip";
 import { AddEffectRow } from "./AddEffectRow";
 import { filterEffects } from "./logic";
+import { Calm } from "@/design/Calm";
 import { staggerParent } from "@/design/motion";
 import { useAppStore, type CategoryFilter } from "@/state/useAppStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
@@ -13,12 +15,12 @@ import { IconSearch, IconClose } from "@/components/icons";
 import { EmptyState } from "@/components/ui";
 
 const CHIPS: { key: CategoryFilter; label: string }[] = [
-    { key: "all", label: "All" },
-    { key: "favorites", label: "Favorites" },
-    { key: "basic", label: "Classic" },
-    { key: "creative", label: "Creative" },
-    { key: "downloaded", label: "Downloaded" },
-    { key: "custom", label: "Custom" },
+    { key: "all", get label() { return t("effects.all"); } },
+    { key: "favorites", get label() { return t("effects.favorites"); } },
+    { key: "basic", get label() { return t("effects.basic"); } },
+    { key: "creative", get label() { return t("effects.creative"); } },
+    { key: "downloaded", get label() { return t("effects.downloaded"); } },
+    { key: "custom", get label() { return t("effects.custom"); } },
 ];
 
 export interface EffectListProps {
@@ -106,30 +108,30 @@ export function EffectList({ onOpenSettings }: EffectListProps) {
                                 }}
                             >
                                 {chip.label}
-                                <span style={{ opacity: 0.55, marginLeft: 5 }}>{count}</span>
+                                <span style={{ opacity: 0.55, marginInlineStart: 5 }}>{count}</span>
                             </button>
                         );
                     })}
                 </div>
 
                 <div className="relative">
-                    <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-3">
+                    <span className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-ink-3">
                         <IconSearch width={14} height={14} />
                     </span>
                     <input
                         type="search"
                         value={searchQuery}
-                        placeholder="Search effects"
-                        aria-label="Search effects"
+                        placeholder={t("effects.search")}
+                        aria-label={t("effects.search")}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full rounded-[var(--vm-radius-control)] border border-[var(--vm-line)] bg-transparent py-1.5 pl-8 pr-7 text-ink no-drag"
+                        className="w-full rounded-[var(--vm-radius-control)] border border-[var(--vm-line)] bg-transparent py-1.5 ps-8 pe-7 text-ink no-drag"
                         style={{ fontSize: "var(--vm-fs-desc)", background: "var(--vm-strip)" }}
                     />
                     {searchQuery && (
                         <button
                             type="button"
-                            aria-label="Clear search"
-                            className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-3 hover:text-ink no-drag"
+                            aria-label={t("effects.search.clear")}
+                            className="absolute end-2 top-1/2 -translate-y-1/2 text-ink-3 hover:text-ink no-drag"
                             onClick={() => setSearchQuery("")}
                         >
                             <IconClose width={13} height={13} />
@@ -141,17 +143,17 @@ export function EffectList({ onOpenSettings }: EffectListProps) {
             {/* strips */}
             <div
                 ref={trackRef}
-                className="vomic-strip-track min-h-0 flex-1 overflow-y-auto pr-2"
+                className="vomic-strip-track min-h-0 flex-1 overflow-y-auto pe-2"
                 role="list"
-                aria-label="Voice effects"
+                aria-label={t("effects.list")}
             >
                 {visible.length === 0 ? (
                     <EmptyState
-                        title="No effects here yet"
+                        title={t("effects.empty")}
                         description={
                             categoryFilter === "downloaded"
-                                ? "Install effect packs from Discover to see them here."
-                                : "Try a different category or clear the search."
+                                ? t("effects.empty.downloaded")
+                                : t("effects.empty.other")
                         }
                         action={
                             <button
@@ -159,11 +161,12 @@ export function EffectList({ onOpenSettings }: EffectListProps) {
                                 style={{ background: "var(--vm-accent)", fontSize: "var(--vm-fs-desc)" }}
                                 onClick={() => setCategoryFilter("all")}
                             >
-                                Show all effects
+                                {t("effects.showAll")}
                             </button>
                         }
                     />
                 ) : (
+                    <Calm kind="lists">
                     <motion.div
                         variants={staggerParent(0.028)}
                         initial="hidden"
@@ -187,6 +190,7 @@ export function EffectList({ onOpenSettings }: EffectListProps) {
                         ))}
                         <AddEffectRow position={visible.length} />
                     </motion.div>
+                    </Calm>
                 )}
             </div>
 
@@ -199,7 +203,7 @@ export function EffectList({ onOpenSettings }: EffectListProps) {
                     aria-live="polite"
                     style={{ opacity: 0.7 }}
                 >
-                    {focusEffect.index}. {focusEffect.name} — {focusEffect.chain.length} modules
+                    {focusEffect.index}. {focusEffect.name} — {t("effects.modules", { count: focusEffect.chain.length })}
                 </motion.div>
             )}
         </div>

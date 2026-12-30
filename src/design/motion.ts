@@ -1,20 +1,23 @@
 import type { Transition, Variants } from "motion/react";
 
+/** 1 where text runs to the right, -1 where it runs to the left. In CSS: `--vm-way`. */
+export const way = (): number => (document.documentElement.dir === "rtl" ? -1 : 1);
+
 /**
  * Centralised motion vocabulary.
  *
  * Every animated surface pulls from here so the whole instrument moves with one
- * personality: spring-based, minimal overshoot, no exaggerated bouncing.
+ * personality: springs that swing past their goal and settle.
  * Durations come from CSS timing tokens for the DOM-driven parts and from
  * these springs for the layout-driven parts (the strips).
  */
 
 export const spring = {
-    /** Selection / layout resize — 350-500ms feel, tiny overshoot. */
+    /** Selection and resizing: shoots out and swings back. */
     select: {
         type: "spring",
-        stiffness: 320,
-        damping: 34,
+        stiffness: 340,
+        damping: 19,
         mass: 0.9,
     } satisfies Transition,
 
@@ -22,7 +25,7 @@ export const spring = {
     hover: {
         type: "spring",
         stiffness: 520,
-        damping: 38,
+        damping: 22,
         mass: 0.6,
     } satisfies Transition,
 
@@ -37,8 +40,8 @@ export const spring = {
     /** Entry animations for lists and panels. */
     enter: {
         type: "spring",
-        stiffness: 280,
-        damping: 30,
+        stiffness: 300,
+        damping: 20,
         mass: 0.8,
     } satisfies Transition,
 } as const;
@@ -55,8 +58,8 @@ export const durations = {
 /* ---- Reusable variants --------------------------------------------------- */
 
 export const fadeRise: Variants = {
-    hidden: { opacity: 0, y: 10 },
-    show: { opacity: 1, y: 0, transition: spring.enter },
+    hidden: { opacity: 0, y: 26, scale: 0.97 },
+    show: { opacity: 1, y: 0, scale: 1, transition: spring.enter },
     exit: { opacity: 0, y: -6, transition: { duration: durations.hover } },
 };
 
@@ -69,23 +72,23 @@ export const staggerParent = (stagger = 0.028, delayChildren = 0): Variants => (
 
 /** Horizontal entrance used for the effect strips on first paint. */
 export const stripEntrance = (index: number): Variants => ({
-    hidden: { opacity: 0, scaleX: 0.86, x: -14 },
+    hidden: { opacity: 0, scaleX: 0.5, x: -70 * way() },
     show: {
         opacity: 1,
         scaleX: 1,
         x: 0,
         transition: {
             ...spring.enter,
-            delay: 0.18 + index * 0.028,
+            delay: 0.05 + Math.min(index, 14) * 0.032,
         },
     },
 });
 
-/** Cross-fade used when switching top-level views. */
+/** Switching pages: `custom` is the side the next one comes from, -1 or 1; 0 without motion. */
 export const viewTransition: Variants = {
-    hidden: { opacity: 0, y: 8 },
-    show: { opacity: 1, y: 0, transition: { ...spring.enter, delay: 0.02 } },
-    exit: { opacity: 0, y: -6, transition: { duration: durations.hover } },
+    hidden: (side: number) => (side === 0 ? {} : { opacity: 0, x: 90 * side * way() }),
+    show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 280, damping: 25, opacity: { duration: 0.18 } } },
+    exit: (side: number) => (side === 0 ? { transition: { duration: 0 } } : { opacity: 0, x: -50 * side * way(), transition: { duration: 0.09, ease: "easeIn" } }),
 };
 
 export const overlayTransition: Variants = {

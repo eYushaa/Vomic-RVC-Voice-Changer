@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, type Transition } from "motion/react";
+import { t } from "@/i18n";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import { useAppStore } from "@/state/useAppStore";
+import { layoutChosen, useSettingsStore } from "@/state/useSettingsStore";
 import { place, type Box, type Size } from "./place";
 import { useCalm } from "./scenes";
 import { STEPS, isCable, type TourStep } from "./steps";
@@ -65,12 +67,13 @@ function useLayout(target: string | undefined, card: React.RefObject<HTMLElement
 export function Tour() {
     const step = useTour((s) => s.step);
     const view = useAppStore((s) => s.view);
+    const chosen = useSettingsStore(layoutChosen);
 
     useEffect(() => {
-        if (!isFirstStart()) return;
+        if (!chosen || !isFirstStart()) return;
         const timer = window.setTimeout(() => useTour.getState().start(), FIRST_START_DELAY_MS);
         return () => window.clearTimeout(timer);
-    }, []);
+    }, [chosen]);
 
     const current = step === null ? undefined : STEPS[step];
     return (
@@ -87,7 +90,7 @@ export function Tour() {
                     exit={{ opacity: 0, y: 12 }}
                     onClick={() => useAppStore.getState().setView("effects")}
                 >
-                    Back to the tour
+                    {t("tour.back")}
                 </motion.button>
             )}
         </AnimatePresence>
@@ -199,7 +202,7 @@ function TourOverlay({ step, index }: { step: TourStep; index: number }) {
                 </AnimatePresence>
 
                 <div className="mt-4 flex items-center justify-between">
-                    <div className="flex gap-1.5" role="img" aria-label={`Step ${index + 1} of ${STEPS.length}`}>
+                    <div className="flex gap-1.5" role="img" aria-label={t("tour.step", { step: index + 1, count: STEPS.length })}>
                         {STEPS.map((s, i) => (
                             <motion.span
                                 key={s.title}
@@ -214,7 +217,7 @@ function TourOverlay({ step, index }: { step: TourStep; index: number }) {
                     <div className="flex items-center gap-1" style={{ fontSize: "var(--vm-fs-desc)" }}>
                         {!last && (
                             <button type="button" className="px-2.5 py-1.5 text-ink-2 hover:text-ink" onClick={close}>
-                                Skip
+                                {t("tour.skip")}
                             </button>
                         )}
                         <button
@@ -227,7 +230,7 @@ function TourOverlay({ step, index }: { step: TourStep; index: number }) {
                             }
                             onClick={() => (last ? close() : go(index + 1))}
                         >
-                            {index === 0 ? "Start" : last ? "Done" : "Next"}
+                            {index === 0 ? t("tour.start") : last ? t("tour.done") : t("tour.next")}
                         </button>
                     </div>
                 </div>
@@ -295,7 +298,7 @@ function GetCable() {
             style={{ fontSize: "var(--vm-fs-desc)" }}
             onClick={() => void bridge.openUrl(VB_CABLE).catch(() => undefined)}
         >
-            Get VB-CABLE (free)
+            {t("tour.cable")}
         </button>
     );
 }

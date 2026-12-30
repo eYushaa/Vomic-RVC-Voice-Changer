@@ -2,7 +2,7 @@
 //!
 //! matches frontend contract in src/core/audio/tauri-bridge.ts
 
-use crate::error::Result;
+use crate::error::{Result, VomicError};
 use crate::state::AppState;
 use tauri::{AppHandle, Manager, State};
 use tauri_plugin_dialog::DialogExt;
@@ -29,13 +29,13 @@ pub fn put_settings(app: AppHandle, state: State<'_, AppState>, json: String) ->
     Ok(())
 }
 
-/// `pick_directory() -> string | null`.
+/// `pick_directory(title) -> string | null`.
 #[tauri::command]
-pub async fn pick_directory(app: AppHandle) -> Result<Option<String>> {
+pub async fn pick_directory(app: AppHandle, title: String) -> Result<Option<String>> {
     let (tx, rx) = crossbeam_channel::bounded::<Option<String>>(1);
     app.dialog()
         .file()
-        .set_title("Choose a folder")
+        .set_title(title)
         .pick_folder(move |folder| {
             let path = folder.and_then(|p| p.into_path().ok());
             let _ = tx.send(path.map(|p| p.to_string_lossy().to_string()));
@@ -44,6 +44,13 @@ pub async fn pick_directory(app: AppHandle) -> Result<Option<String>> {
         .recv_timeout(std::time::Duration::from_secs(300))
         .unwrap_or(None);
     Ok(picked)
+}
+
+/// `set_tray(texts, voice)`: the menu of the icon next to the clock. `voice`
+/// says whether the AI voice is on; without it there is none to switch.
+#[tauri::command]
+pub fn set_tray(app: AppHandle, texts: crate::tray::Texts, voice: Option<bool>) -> Result<()> {
+    crate::tray::set_menu(&app, &texts, voice).map_err(|e| VomicError::Config(e.to_string()))
 }
 
 /// `reveal_in_folder(path)`.

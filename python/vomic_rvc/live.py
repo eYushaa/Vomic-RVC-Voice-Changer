@@ -23,9 +23,9 @@ encoder was trained to judge sounds it has not heard to the end and to guess how
 they go on (``load_live_hubert``), and a small network does the same for the
 pitch (``PitchAhead``). All this cuts the look-ahead the voice needs.
 
-Consecutive chunks overlap in time. The random part of the latent and the phase
-of the pitch oscillator therefore belong to the stream, not to the chunk: both
-chunks render the overlap alike and the join does not warble.
+Consecutive chunks overlap in time. The random part of the latent, the phase of
+the pitch oscillator and the noise in it therefore belong to the stream, not to
+the chunk: both chunks render the overlap alike and the join does not warble.
 
 On the CPU the same code runs directly, without recording.
 """
@@ -130,13 +130,15 @@ class StreamState:
         self.pitch = torch.zeros(HISTORY, device=device)
         self.noise = torch.randn(1, models.net_g.enc_p.out_channels, HISTORY, device=device)
         self.phase = torch.zeros(1, dtype=torch.float64, device=device)
+        #: The noise in the pitch oscillator, per sample at the model's rate.
+        self.grain = torch.randn(HISTORY, models.sample_rate // 100, device=device)
         #: Content features at 100 Hz: as measured, and blended with the index.
         self.feats = torch.zeros(2, HISTORY, models.phone_dim, device=device)
         #: 10 ms frames heard so far.
         self.clock = 0
 
     def tensors(self) -> tuple:
-        return self.pitch, self.noise, self.phase, self.feats
+        return self.pitch, self.noise, self.phase, self.grain, self.feats
 
     def reset(self) -> None:
         self.pitch.zero_()
@@ -149,10 +151,11 @@ class LiveNet:
     """All networks for one (window, chunk) length.
 
     ``frames`` is the window in 10 ms frames, ``tail`` how many of them are
-    vocoded, ``hop`` how many are new in every chunk.
+    vocoded, ``hop`` how many are new in every chunk. The next chunk is joined
+    on ``join`` frames before the end of the window.
     """
 
-    def __init__(self, models, tracker, state, *, frames, tail, hop, f0_frames, median) -> None:  # type: ignore[no-untyped-def]
+    def __init__(self, models, tracker, state, *, frames, tail, hop, f0_frames, median, join=1.0) -> None:  # type: ignore[no-untyped-def]
         self.models = models
         self.hubert = getattr(models, "live_hubert", None) or getattr(models, "hubert", None)
         # An encoder made for live audio also says what comes next.
@@ -161,7 +164,7 @@ class LiveNet:
         self.tracker = tracker
         self.state = state
         self.frames, self.tail, self.hop, self.median = frames, tail, hop, median
-        self.f0_frames = f0_frames
+        self.f0_frames, self.join = f0_frames, join
         device = models.device
         self.dtype = torch.float16 if models.is_half else torch.float32
         self.input = torch.zeros(frames * 160 + KNOBS, device=device)
@@ -277,6 +280,8 @@ class LiveNet:
             keep = torch.where((f0 > 0) | (protect >= 0.5), torch.ones_like(protect), protect)
             feats = torch.lerp(pure, feats, keep[:, None])
         phase = self._roll_phase(f0)
+        grain = self.state.grain
+        grain.copy_(torch.cat([grain[self.hop :], torch.randn_like(grain[: self.hop])]))
         audio = m.net_g.infer(
             feats[None].to(self.dtype),
             self.length,
@@ -287,6 +292,7 @@ class LiveNet:
             noise=noise,
             phase=phase,
             beyond=BEYOND - DECODED,
+            grain=grain[-self.tail - DECODED :],
         )[0]
         return self._played(audio)
 
@@ -336,13 +342,23 @@ class LiveNet:
     def _roll_phase(self, f0: torch.Tensor) -> torch.Tensor:
         """Oscillator phase at the first decoded frame.
 
-        It has advanced by the ``hop`` frames that were decoded last time and
-        now lie before the decoded part.
+        Every chunk corrects the newest pitch of the one before, so their phases
+        cannot agree everywhere, and high harmonics multiply the difference.
+        They agree where it is heard: at the join. What is remembered is the
+        phase at the place where the next chunk will be joined on.
         """
-        end = self.frames - self.tail
-        cycles = f0[max(0, end - self.hop) : end].double().sum() / 100.0
-        self.state.phase.copy_((self.state.phase + cycles) % 1.0)
-        return self.state.phase.float()
+        first = self.frames - self.tail
+        start = (self.state.phase - self._cycles(f0, first, self.join + self.hop)) % 1.0
+        self.state.phase.copy_((start + self._cycles(f0, first, self.join)) % 1.0)
+        return start.float()
+
+    def _cycles(self, f0: torch.Tensor, first: int, age: float) -> torch.Tensor:
+        """How far the oscillator turns from frame ``first`` until ``age``
+        frames before the end of the window."""
+        whole = int(age)
+        last = self.frames - whole - 1  # the frame in which that moment lies
+        turns = f0[first:last].double().sum() + f0[last].double() * (1.0 - (age - whole))
+        return turns / 100.0
 
     def _measure_pitch(self, x16: torch.Tensor) -> torch.Tensor:
         """The newest pitch frames."""

@@ -1,3 +1,5 @@
+import { useLanguage } from "@/i18n";
+
 /**
  * Formatting helpers. All numeric read-outs in the UI funnel through here so
  * units, padding and precision stay consistent across every surface.
@@ -53,11 +55,22 @@ export function formatLatency(ms: number): string {
     return `${Math.round(ms)} ms`;
 }
 
+let formatter: { language: string; dates: Intl.DateTimeFormat } | null = null;
+
+/** Making one takes long, and a list asks for many dates. */
+function dates(): Intl.DateTimeFormat {
+    const { language } = useLanguage.getState();
+    if (formatter?.language !== language) {
+        formatter = { language, dates: new Intl.DateTimeFormat(language, { dateStyle: "medium", calendar: "gregory" }) };
+    }
+    return formatter.dates;
+}
+
 /** ISO timestamp to a compact local date. */
 export function formatDate(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    return dates().format(d);
 }
 
 /** Generic number formatter with fixed precision and an optional unit. */

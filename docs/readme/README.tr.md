@@ -30,14 +30,31 @@ Discord’da, oyunlarda ve yayında kullanabilirsin. 35 efekt, gürültü filtre
 <td width="50%" valign="top"><h3>🎧 Sanal mikrofon</h3>Yeni sesini VB-CABLE ile Discord’a, OBS’e veya oyunlara gönder.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>⏺️ Kayıt</h3>Değişen sesi, orijinal sesini ya da ikisini birden WAV olarak kaydet.</td>
+<td width="50%" valign="top"><h3>⏺️ Kayıt</h3>Değişen sesi, orijinal sesini ya da ikisini birden WAV, FLAC veya MP3 olarak kaydet.</td>
 <td width="50%" valign="top"><h3>🔌 <a href="../API.md">Yerel API</a></h3>Botlar, oyunlar ve yayın panelleri HTTP ve WebSocket ile ses değiştirebilir, canlı dinleyebilir ve dosya çevirebilir.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><h3>🪟 Tepside çalışır</h3>Pencereyi kapat, sesin çalışmaya devam etsin.</td>
 <td width="50%" valign="top"><h3>🔒 Gizli</h3>Hesap yok, bulut yok. Kayıtların ve modellerin bilgisayarında kalır.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><h3>🌍 On dil</h3>Türkçe, İngilizce, Almanca, Fransızca, Rusça, Japonca, Çince, Arapça, Farsça ve İbranice.</td>
+<td width="50%" valign="top"><h3>🧭 İki düzen</h3>Klasik pencere ya da sesleri, gürültü filtresini, efektleri ve kayıtları toplayan yan çubuk.</td>
+</tr>
 </table>
+
+## 🆕 2.0.2’de yeni
+
+- Daha doğal AI sesi: Kısa parçalarda sesin altında hafif, robotik bir vızıltı vardı. Artık yok.
+- Kayıtlar stereo; WAV, FLAC veya MP3 olarak saklanabilir.
+- Uygulama on dil biliyor ve bilgisayarının dilini kullanıyor.
+- İki düzen: **Klasik** ya da her şeyi sol kenardaki simgelerin arkasına toplayan **Kenar çubuğu**.
+- Dalga formuna tıkla ya da üzerinde sürükle, kayıt oradan çalsın. Biten kayıt istersen mikrofonun arkasında dinlenmeye hazır bekler.
+- AI sesleri silinebiliyor ve onları ayırt etmek için 21 yeni simge var.
+- Saatin yanındaki simgeden **AI Ses** açılıp kapatılabiliyor, ayarlara gidilebiliyor.
+- Daha çok animasyon var, istersen kapatabilirsin. Sayfa ve paneller açılırken donma da giderildi.
+
+<p align="center"><img src="../images/sidebar.png" alt="Vomic" width="80%"></p>
 
 <details open>
 <summary><h2>📊 Gerçek benchmark</h2></summary>
@@ -223,8 +240,8 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 | **Kayıt** | ✅ | — |
 | **Diğer programlar için API** | ✅ | ✅ |
 | **Başka cihazdaki tarayıcıdan kullanım** | — | ✅ |
-| **Arayüz dilleri** | İngilizce | 14 dil |
-| **İndirme** | 39 MB, AI sesleri için ayrıca 3,3 GB | 11 MB, ayrıca 360 MB |
+| **Arayüz dilleri** | 10 dil | 14 dil |
+| **İndirme** | 40 MB, AI sesleri için ayrıca 3,3 GB | 11 MB, ayrıca 360 MB |
 | **Lisans** | MIT | MIT |
 
 <sub>“—”, programın belgelerinde bu özellikten söz edilmediği anlamına gelir.</sub>
@@ -243,7 +260,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 
 ## 🚀 Kurulum
 
-1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) sayfasından `Vomic_2.0.1_x64-setup.exe` dosyasını indirip çalıştır. Yönetici izni istemez. Dosya imzalı olmadığı için Windows uyarı gösterebilir.
+1. [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) sayfasından `Vomic_2.0.2_x64-setup.exe` dosyasını indirip çalıştır. Yönetici izni istemez. Dosya imzalı olmadığı için Windows uyarı gösterebilir.
 2. Vomic’i aç. Kısa bir tur sana uygulamayı gösterir.
 
 ## 📖 Nasıl kullanılır
@@ -251,28 +268,28 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 ### 🎙️ İlk adımlar
 
 1. Sol alttan mikrofonunu seç ve konuş. Seviye çubuğu hareket etmeli.
-2. Listeden bir efekte tıkla, hemen çalışır. **Intensity** efektin gücünü ayarlar, **Advanced** ayrıntılarını açar.
+2. Listeden bir efekte tıkla, hemen çalışır. **Yoğunluk** efektin gücünü ayarlar, **Gelişmiş** ayrıntılarını açar.
 3. Kendini duymak için kulaklığını tak ve sağ alttaki kulaklık simgesine tıkla.
-4. Fan, klavye veya oda gürültüsü duyuluyorsa **Noise filter**’ı aç. Düşük güç, sesini en doğal hâliyle korur.
+4. Fan, klavye veya oda gürültüsü duyuluyorsa **Gürültü filtresi**’ni aç. Düşük güç, sesini en doğal hâliyle korur.
 
 ### 🎭 AI sesiyle konuşma
 
 <p align="center"><img src="../images/ai-voice.png" alt="AI sesiyle konuşma" width="80%"></p>
 
-1. AI sesleri için **AI Voice** kartını aç ve bir kez **Set up AI Voice** düğmesine bas. NVIDIA kartla yaklaşık 3,3 GB indirir.
-2. **Add voice** düğmesine basıp bir RVC modeli seç. Yanında `.index` dosyası varsa Vomic onu kendisi bulur.
+1. AI sesleri için **AI Ses** kartını aç ve bir kez **AI Ses'i kur** düğmesine bas. NVIDIA kartla yaklaşık 3,3 GB indirir.
+2. **Ses ekle** düğmesine basıp bir RVC modeli seç. Yanında `.index` dosyası varsa Vomic onu kendisi bulur.
 3. Karttaki anahtarı aç ve konuş. Kart, sesin seni kaç milisaniye geriden takip ettiğini gösterir.
-4. Ses doğal gelene kadar **Pitch** ayarını değiştir. Üzerine listeden istediğin efekti ekleyebilirsin.
+4. Ses doğal gelene kadar **Perde** ayarını değiştir. Üzerine listeden istediğin efekti ekleyebilirsin.
 
 | Ayar | Ne yapar |
 | :-- | :-- |
-| **Pitch** | Yarım ton cinsindendir. Kalın sesten ince sese geçerken +12, tersinde −12 civarını dene. |
-| **Likeness** | Sesi, modelin eğitildiği sese yaklaştırır. `.index` dosyası gerekir. |
-| **Chunk** | En az gecikme 10’dadır. Ses takılırsa 20 veya 40 seç. |
-| **Pitch detection (F0)** | RMVPE en doğru sonucu verir, FCPE ekran kartını en az yorar. Harvest ve CREPE yalnızca uzun parçalar içindir. |
-| **Precision** | FP16 daha hızlıdır ve ses aynıdır. |
-| **Protect consonants** | Nefesleri ve “s”, “t” gibi sesleri doğal tutar. `.index` dosyasıyla birlikte çalışır. |
-| **Look-ahead** | Artırınca ses daha pürüzsüz olur ama gecikme de artar. |
+| **Perde** | Yarım ton cinsindendir. Kalın sesten ince sese geçerken +12, tersinde −12 civarını dene. |
+| **Benzerlik** | Sesi, modelin eğitildiği sese yaklaştırır. `.index` dosyası gerekir. |
+| **Parça** | En az gecikme 10’dadır. Ses takılırsa 20 veya 40 seç. |
+| **Perde algılama (F0)** | RMVPE en doğru sonucu verir, FCPE ekran kartını en az yorar. Harvest ve CREPE yalnızca uzun parçalar içindir. |
+| **Hassasiyet** | FP16 daha hızlıdır ve ses aynıdır. |
+| **Ünsüzleri koru** | Nefesleri ve “s”, “t” gibi sesleri doğal tutar. `.index` dosyasıyla birlikte çalışır. |
+| **Önden bakış** | Artırınca ses daha pürüzsüz olur ama gecikme de artar. |
 
 ### 🎧 Discord, OBS ve oyunlar
 
@@ -290,16 +307,18 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 <p align="center"><img src="../images/recordings.png" alt="Kayıt" width="80%"></p>
 
 - Başlatmak için kırmızı düğmeye bas, durdurmak için bir daha bas.
-- **Recordings** sayfasında kayıtlarını dinleyebilir, yeniden adlandırabilir, yıldızlayabilir, kırpabilir, dışa aktarabilir ve silebilirsin.
-- Değiştirilmemiş sesini de saklamak için *Settings → Recording* altında **Also keep original** seçeneğini aç.
+- **Kayıtlar** sayfasında kayıtlarını dinleyebilir, yeniden adlandırabilir, yıldızlayabilir, kırpabilir, dışa aktarabilir ve silebilirsin.
+- Dalga formuna tıklayarak ya da üzerinde sürükleyerek kaydı istediğin yerden çal.
+- Kaydı durdurunca ne olacağını sen seçersin: *Ayarlar → Kayıt* → **Kayıttan sonra**.
+- Değiştirilmemiş sesini de saklamak için *Ayarlar → Kayıt* altında **Özgün sesi de sakla** seçeneğini aç.
 
 ### 🎛️ Kendi efektini yapma
 
 <p align="center"><img src="../images/voice-lab.png" alt="Kendi efektini yapma" width="80%"></p>
 
-1. **Voice Lab**’ı aç ve **New preset** düğmesine bas.
-2. **Add module** ile yankı, perde veya ekolayzer gibi parçalar ekle. Oklar sıralarını değiştirir.
-3. **Original** ve **Processed** ile konuşurken ikisini karşılaştır.
+1. **Ses Laboratuvarı**’nı aç ve **Yeni ön ayar** düğmesine bas.
+2. **Modül ekle** ile yankı, perde veya ekolayzer gibi parçalar ekle. Oklar sıralarını değiştirir.
+3. **Özgün** ve **İşlenmiş** ile konuşurken ikisini karşılaştır.
 
 ### ⌨️ Kısayollar
 
@@ -313,7 +332,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Bas konuş |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Ayarları aç |
 
-*Settings → Shortcuts* altından değiştirebilirsin.
+*Ayarlar → Kısayollar* altından değiştirebilirsin.
 
 ### 🩹 Bir şey çalışmazsa
 
@@ -321,7 +340,7 @@ Vomic FP16 ile çalıştı. w-okada bu kartta yalnızca FP32 çalışır. Metinl
 - **Seviye çubuğu hareket etmiyor.** Windows’ta *Ayarlar → Gizlilik ve güvenlik → Mikrofon* altından masaüstü uygulamalarına mikrofon izni ver.
 - **AI sesi takılıyor.** Daha uzun bir chunk seç, hassasiyeti FP16 yap ve ekran kartını kullanan diğer programları kapat.
 - **Yankı duyuyorum.** Kulaklık kullan veya kendini duymayı kapat.
-- **Kapattığım hâlde Vomic çalışıyor.** Bu bilerek böyle. Saatin yanındaki simgesine sağ tıklayıp **Quit** seç.
+- **Kapattığım hâlde Vomic çalışıyor.** Bu bilerek böyle. Saatin yanındaki simgesine sağ tıklayıp **Çıkış** seç.
 
 ## 🤝 Sorumlu kullan
 

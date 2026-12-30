@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from vomic_rvc import resample as rs  # noqa: E402
 from vomic_rvc.config import ConvertParams  # noqa: E402
-from vomic_rvc.infer import RvcInferencer, _match_dynamics  # noqa: E402
+from vomic_rvc.infer import RvcInferencer, _blend, _match_dynamics, _sola_offset  # noqa: E402
 from vomic_rvc.model import CheckpointFormatError, load_index, read_flat_index  # noqa: E402
 
 MODEL_RATE = 40000
@@ -38,7 +38,7 @@ class EchoInferencer(RvcInferencer):
     def _require_model(self) -> None:
         pass
 
-    def _synthesise_live(self, x16, params, tail, hop):
+    def _synthesise_live(self, x16, params, tail, hop, join):
         y = rs.resample_cubic(x16, 16000, MODEL_RATE)
         if self._jitter is not None:  # a vocoder never repeats its phase exactly
             y = np.roll(y, int(self._jitter.integers(-80, 81)))
@@ -69,6 +69,27 @@ def test_stream_has_no_gaps_or_clicks(rate, sizes, jitter):
     assert np.abs(np.diff(y)).max() < 1.5 * step
     level = np.sqrt((y[: len(y) // 480 * 480].reshape(-1, 480) ** 2).mean(axis=1))
     assert level.min() > 0.2
+
+
+def test_a_fade_between_unlike_sounds_does_not_dip():
+    """The dips would come once per chunk: a buzz under the voice."""
+    rng = np.random.default_rng(0)
+    ramp = np.sin(0.5 * np.pi * (np.arange(384) + 0.5) / 384) ** 2
+    power = np.zeros(384)
+    for _ in range(400):
+        old, new = rng.normal(size=(2, 384 + 480))
+        power += _blend(old, new, ramp, 48000) ** 2
+    parts = 10 * np.log10(power.reshape(8, -1).mean(axis=1) / 400)
+    assert np.abs(parts).max() < 0.5  # a plain fade: -3 dB in the middle
+    same = rng.normal(size=384 + 480)
+    np.testing.assert_allclose(_blend(same, same, ramp, 48000), same[240:-240], atol=1e-5)
+
+
+def test_chunks_are_joined_where_the_last_one_was_unless_that_fits_badly():
+    x = tone(2000, 48000) + 0.01 * np.random.default_rng(1).normal(size=2000)
+    head = x[100 : 100 + 384 + 96]
+    assert _sola_offset(head, x[140:524], last=43) == 43  # 40 fits a hair better
+    assert _sola_offset(head, x[140:524], last=90) == 40
 
 
 @pytest.mark.parametrize("late", [480, 960])

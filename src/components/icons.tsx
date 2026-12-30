@@ -8,8 +8,9 @@
  */
 
 import type * as React from "react";
-import type { SVGProps } from "react";
-import type { EffectIconName } from "@/core/effects/types";
+import { useId, type SVGProps } from "react";
+import type { EffectIconName, VoiceIconName } from "@/core/effects/types";
+import { VOICE_ICON_PATHS } from "./voiceIcons";
 
 export type IconProps = SVGProps<SVGSVGElement>;
 
@@ -193,6 +194,20 @@ export const IconOrbit: React.FC<IconProps> = (p) => (
 
 /* ------------------------------------------------------------- UI glyphs */
 
+/** Someone speaking: the AI voice. */
+export const IconAiVoice: React.FC<IconProps> = (p) => (
+    <Ico {...p}>
+        <circle cx="9" cy="8" r="3.8" />
+        <path d="M2.5 20.5c.4-4 2.9-6 6.5-6s6.1 2 6.5 6M16 5.3a4.6 4.6 0 0 1 0 5.4M19 2.8a8.6 8.6 0 0 1 0 10.4" />
+    </Ico>
+);
+
+export const IconTakes: React.FC<IconProps> = (p) => (
+    <Ico {...p}>
+        <path d="M3.5 10.5v3M7.75 7v10M12 3.5v17M16.25 8v8M20.5 10.5v3" strokeWidth={1.9} />
+    </Ico>
+);
+
 export const IconSettings: React.FC<IconProps> = (p) => (
     <Ico {...p}>
         <circle cx="12" cy="12" r="2.9" />
@@ -204,6 +219,13 @@ export const IconHeadphones: React.FC<IconProps> = (p) => (
     <Ico {...p}>
         <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
         <path d="M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" />
+    </Ico>
+);
+
+export const IconHeadphonesOff: React.FC<IconProps> = (p) => (
+    <Ico {...p}>
+        <path d="M4 14v-2a8 8 0 0 1 1.3-4.4M8.4 4.9A8 8 0 0 1 20 12v4" />
+        <path d="M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v2M4 4l16 16" />
     </Ico>
 );
 
@@ -276,6 +298,47 @@ export const IconSearch: React.FC<IconProps> = (p) => (
 export const IconStar: React.FC<IconProps> = (p) => (
     <Ico {...p}>
         <path d="M12 3.5l2.6 5.5 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.9l6-.9z" />
+    </Ico>
+);
+
+const COMIC_STAR = "M29.1 12.7L37 24.1L50.9 24.3L42.4 35.3L46.6 48.6L33.5 44L22.1 52L22.5 38.1L11.3 29.9L24.6 25.9z";
+
+/** Printed dots, growing towards the lower right, where the star is in shade. */
+const COMIC_DOTS = Array.from({ length: 80 }, (_, i) => {
+    const row = Math.floor(i / 10);
+    const x = 12 + (i % 10) * 4.4 + (row % 2) * 2.2;
+    const y = 20 + row * 3.9;
+    return { x, y, r: Math.min(2, ((x - 31) * 0.75 + (y - 31) * 0.85) * 0.12 + 0.35) };
+}).filter((dot) => dot.r > 0.4);
+
+/** A star as in a comic: thick ink, a hard shadow, printed dots and a shine, cut out
+ * with a white edge so that the ink also shows on the dark theme. */
+export function IconComicStar(props: IconProps) {
+    const clip = useId();
+    return (
+        <svg {...BASE} viewBox="4 5 56 56" stroke="#000" strokeWidth={3.4} {...props}>
+            <clipPath id={clip}>
+                <path d={COMIC_STAR} />
+            </clipPath>
+            <path d={COMIC_STAR} stroke="#fff" strokeWidth={7.4} />
+            <path d={COMIC_STAR} stroke="#fff" strokeWidth={7.4} transform="translate(3.2 3.4)" />
+            <path d={COMIC_STAR} fill="#000" transform="translate(3.2 3.4)" />
+            <path d={COMIC_STAR} fill="#ffd60a" />
+            <g clipPath={`url(#${clip})`} stroke="none" fill="#ff8a00">
+                {COMIC_DOTS.map(({ x, y, r }) => (
+                    <circle key={`${x} ${y}`} cx={x} cy={y} r={r} />
+                ))}
+            </g>
+            <path d={COMIC_STAR} />
+            <path d="M28.6 20.5l-1.5 6.7-4.7 1.5M18.8 30.4h.01" stroke="#fff" strokeWidth={2.6} />
+        </svg>
+    );
+}
+
+/** The GitHub mark. */
+export const IconGitHub: React.FC<IconProps> = (p) => (
+    <Ico fill="currentColor" stroke="none" {...p}>
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.006 0c2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
     </Ico>
 );
 
@@ -356,6 +419,14 @@ export const IconExport: React.FC<IconProps> = (p) => (
     </Ico>
 );
 
+export const IconScissors: React.FC<IconProps> = (p) => (
+    <Ico {...p}>
+        <circle cx="6" cy="6.5" r="2.7" />
+        <circle cx="6" cy="17.5" r="2.7" />
+        <path d="M8.3 8 20 17.5M8.3 16 20 6.5" />
+    </Ico>
+);
+
 export const IconCheck: React.FC<IconProps> = (p) => (
     <Ico {...p}>
         <path d="M5 12.5 9.5 17 19 7" />
@@ -371,8 +442,29 @@ export const IconSparkles: React.FC<IconProps> = (p) => (
 
 /* --------------------------------------------------------- dispatcher map */
 
+const IconNone: React.FC<IconProps> = (p) => (
+    <Ico {...p}>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M6.4 17.6 17.6 6.4" />
+    </Ico>
+);
+
+const voiceIcon = (paths: string[]): React.FC<IconProps> => (p) => (
+    <Ico {...p}>
+        {paths.map((path) => {
+            const thick = path.startsWith("!");
+            return <path key={path} d={thick ? path.slice(1) : path} strokeWidth={thick ? 2.2 : undefined} />;
+        })}
+    </Ico>
+);
+
+const voiceIcons = Object.fromEntries(
+    Object.entries(VOICE_ICON_PATHS).map(([name, paths]) => [name, voiceIcon(paths)]),
+) as Record<VoiceIconName, React.FC<IconProps>>;
+
 /** Maps every `EffectIconName` to its glyph so strips render generically. */
 export const effectIcons: Record<EffectIconName, React.FC<IconProps>> = {
+    none: IconNone,
     wave: IconWave,
     depth: IconDepth,
     balloon: IconBalloon,
@@ -394,7 +486,13 @@ export const effectIcons: Record<EffectIconName, React.FC<IconProps>> = {
     cyber: IconCyber,
     dive: IconDive,
     orbit: IconOrbit,
+    ...voiceIcons,
 };
+
+/** The icons to choose from for a voice or preset, those made for voices first. */
+export const ICON_CHOICES = [
+    ...new Set([...Object.keys(voiceIcons), ...Object.keys(effectIcons)] as EffectIconName[]),
+].filter((name) => name !== "none");
 
 /** Generic effect-icon dispatcher: `<EffIcon name="robot" />`. */
 export function EffIcon({ name, ...rest }: IconProps & { name: EffectIconName }) {

@@ -253,10 +253,10 @@ class FastGenerator(nn.Module):
         self.per_stage = len(self.blocks) // len(self.ups)
         self.post = _conv2d(dec.conv_post)
 
-    def forward(self, x, f0=None, g=None, phase=0.0):  # type: ignore[no-untyped-def]
+    def forward(self, x, f0=None, g=None, phase=0.0, grain=None):  # type: ignore[no-untyped-def]
         wave = None
         if self.source is not None:
-            wave = self.source(f0, self.upp, phase)[0].transpose(1, 2).unsqueeze(2)
+            wave = self.source(f0, self.upp, phase, grain)[0].transpose(1, 2).unsqueeze(2)
         x = self.pre(x.unsqueeze(2).contiguous(memory_format=LAST))
         for i, up in enumerate(self.ups):
             x = up(F.leaky_relu(x, 0.1))

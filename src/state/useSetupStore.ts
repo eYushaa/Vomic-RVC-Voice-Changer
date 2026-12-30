@@ -5,6 +5,7 @@
  */
 
 import { create } from "zustand";
+import { errorText } from "@/lib/errors";
 import { bridge, isTauri, subscribe } from "@/core/audio/tauri-bridge";
 import { VOMIC_EVENTS, type SetupPlan, type SetupProgress } from "@/core/audio/types";
 import { useSettingsStore } from "./useSettingsStore";
@@ -18,9 +19,6 @@ interface SetupState {
     start: () => Promise<void>;
     cancel: () => void;
 }
-
-const words = (err: unknown): string =>
-    err && typeof err === "object" && "message" in err ? String(err.message) : String(err);
 
 let cancelled = false;
 
@@ -50,7 +48,7 @@ export const useSetupStore = create<SetupState>((set, get) => ({
                 await settings.save();
             }
         } catch (err) {
-            if (!cancelled) set({ error: words(err) });
+            if (!cancelled) set({ error: errorText(err) });
         } finally {
             off();
             await get().check();

@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { storage } from "@/state/persist";
 import { useAppStore } from "@/state/useAppStore";
+import { useSettingsStore } from "@/state/useSettingsStore";
+import { STEPS } from "./steps";
 
 const DONE = "tourDone";
 
@@ -21,8 +23,13 @@ export const useTour = create<TourState>((set) => ({
         useTour.getState().go(0);
     },
     go: (step) => {
-        // Opened for its own step only: it would hide the rest.
-        useAppStore.getState().setAiVoiceOpen(false);
+        const { panel } = STEPS[step] ?? {};
+        if (useSettingsStore.getState().settings.appearance.layout === "side") {
+            if (panel !== undefined) useAppStore.getState().setSidePanel(panel);
+        } else {
+            // Opened for its own step only: it would hide the rest.
+            useAppStore.getState().setAiVoiceOpen(false);
+        }
         set({ step });
     },
     close: () => set({ step: null }),

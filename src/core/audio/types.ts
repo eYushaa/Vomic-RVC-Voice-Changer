@@ -134,6 +134,7 @@ export const VOMIC_EVENTS = {
     shortcut: "vomic://shortcut",
     setup: "vomic://setup",
     api: "vomic://api",
+    tray: "vomic://tray",
 } as const;
 
 export type VomicEvent = (typeof VOMIC_EVENTS)[keyof typeof VOMIC_EVENTS];

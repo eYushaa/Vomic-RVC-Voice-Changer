@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { fromEngine, t } from "@/i18n";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import type { ServerStatus } from "@/core/audio/types";
 import { Field, Toggle } from "@/components/ui";
@@ -28,10 +29,10 @@ export function ServerTab() {
     }, []);
 
     const address = `http://127.0.0.1:${server.port}`;
-    const copy = (text: string, what: string) =>
+    const copy = (text: string, what: "address" | "key") =>
         void navigator.clipboard.writeText(text).then(
-            () => pushToast({ kind: "success", message: `${what} copied.` }),
-            () => pushToast({ kind: "error", message: `Could not copy the ${what.toLowerCase()}.` }),
+            () => pushToast({ kind: "success", message: t(`server.${what}.copied`) }),
+            () => pushToast({ kind: "error", message: t(`server.${what}.failed`) }),
         );
     const commitPort = () => {
         const next = Number(port);
@@ -42,17 +43,17 @@ export function ServerTab() {
     return (
         <>
             <Toggle
-                label="Local server"
+                label={t("server.local")}
                 checked={server.enabled}
                 onChange={(enabled) => patch({ server: { enabled, key: server.key || newKey() } })}
             />
             {server.enabled && status?.problem && (
-                <p role="alert" style={{ color: "var(--vm-rec)", fontSize: "var(--vm-fs-desc)" }}>{status.problem}</p>
+                <p role="alert" style={{ color: "var(--vm-rec)", fontSize: "var(--vm-fs-desc)" }}>{fromEngine(status.problem)}</p>
             )}
-            <Field label="Port" orientation="inline">
+            <Field label={t("server.port")} orientation="inline">
                 <input
                     inputMode="numeric"
-                    aria-label="Port"
+                    aria-label={t("server.port")}
                     value={port}
                     onChange={(e) => setPort(e.target.value)}
                     onBlur={commitPort}
@@ -63,21 +64,21 @@ export function ServerTab() {
             </Field>
             {server.enabled && (
                 <>
-                    <Field label="Address" orientation="inline">
+                    <Field label={t("server.address")} orientation="inline">
                         <div className="flex items-center gap-2">
                             <span className="vomic-tech select-text">{address}</span>
-                            <Small onClick={() => copy(address, "Address")} label="Copy address">Copy</Small>
+                            <Small onClick={() => copy(address, "address")} label={t("server.address.copy")}>{t("common.copy")}</Small>
                         </div>
                     </Field>
-                    <Field label="Key" orientation="inline">
+                    <Field label={t("server.key")} orientation="inline">
                         <div className="flex items-center gap-2">
                             <span className="vomic-tech">{`${server.key.slice(0, 6)}…`}</span>
-                            <Small onClick={() => copy(server.key, "Key")} label="Copy key">Copy</Small>
-                            <Small onClick={() => patch({ server: { key: newKey() } })}>New key</Small>
+                            <Small onClick={() => copy(server.key, "key")} label={t("server.key.copy")}>{t("common.copy")}</Small>
+                            <Small onClick={() => patch({ server: { key: newKey() } })}>{t("server.key.new")}</Small>
                         </div>
                     </Field>
                     <div>
-                        <Small onClick={() => void bridge.openUrl(`${address}/`).catch(() => undefined)}>Open guide</Small>
+                        <Small onClick={() => void bridge.openUrl(`${address}/`).catch(() => undefined)}>{t("server.guide")}</Small>
                     </div>
                 </>
             )}

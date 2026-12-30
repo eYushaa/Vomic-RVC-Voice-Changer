@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { t } from "@/i18n";
 import { overlayTransition, spring } from "@/design/motion";
 import { IconClose } from "@/components/icons";
 
@@ -47,9 +48,9 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
                         aria-label={title}
                         className="relative flex max-h-full w-full flex-col overflow-hidden rounded-[var(--vm-radius-surface)] border border-[var(--vm-line)]"
                         style={{ maxWidth: width, background: "var(--vm-surface-raised)", boxShadow: "0 24px 60px rgba(0,0,0,0.24)" }}
-                        initial={{ opacity: 0, scale: 0.97, y: 8 }}
+                        initial={{ opacity: 0, scale: 0.8, y: 60 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.98, y: 6 }}
+                        exit={{ opacity: 0, scale: 0.92, y: 24, transition: { duration: 0.14 } }}
                         transition={spring.enter}
                         onClick={(e) => e.stopPropagation()}
                     >
@@ -58,7 +59,7 @@ export function Modal({ open, onClose, title, children, width = 460, footer }: M
                                 <h2 className="vomic-heading" style={{ fontSize: "var(--vm-fs-effect)" }}>
                                     {title}
                                 </h2>
-                                <button className="vomic-iconbtn no-drag" aria-label="Close dialog" onClick={onClose}>
+                                <button className="vomic-iconbtn no-drag" aria-label={t("common.dialog.close")} onClick={onClose}>
                                     <IconClose width={16} height={16} />
                                 </button>
                             </div>

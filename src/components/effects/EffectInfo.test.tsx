@@ -27,6 +27,13 @@ describe("EffectInfo", () => {
         expect(useAppStore.getState().effectIntensity.highpitch).toBeCloseTo(0.4, 5);
     });
 
+    it("has nothing to adjust without an effect", () => {
+        render(<EffectInfo effect={getEffect("none")!} />);
+        expect(screen.getByText("No Effect")).toBeInTheDocument();
+        expect(screen.queryByRole("slider")).toBeNull();
+        expect(screen.queryByRole("button", { name: /advanced/i })).toBeNull();
+    });
+
     it("updates advanced parameter sliders immediately while open without mutating the catalog", () => {
         const highPitch = getEffect("highpitch")!;
         const originalShift = highPitch.chain

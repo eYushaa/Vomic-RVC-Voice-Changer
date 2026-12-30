@@ -1,7 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { DEFAULT_SHORTCUTS, useSettingsStore, type ShortcutBinding } from "@/state/useSettingsStore";
-import { useAppStore } from "@/state/useAppStore";
+import { fromEngine, languages, t, type TextKey } from "@/i18n";
+import { describeError } from "@/lib/errors";
+import { DEFAULT_SHORTCUTS, useSettingsStore, type MotionKind, type ShortcutBinding } from "@/state/useSettingsStore";
+import { useAppStore, type SettingsTab } from "@/state/useAppStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
+import { MOTION_KINDS } from "@/design/moves";
+import { depthsFor, fitting, FORMATS, ratesFor } from "@/core/audio/recordingFormat";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
 import { syncEngineStatus, useAudioController } from "@/core/audio/useAudioController";
 import type { AudioDevice, HardwareInfo } from "@/core/audio/types";
@@ -19,27 +23,28 @@ import { formatLatency } from "@/lib/format";
 import { useTour } from "@/components/tour/useTour";
 import { storage } from "@/state/persist";
 
-type Tab = "audio" | "appearance" | "ai" | "recording" | "shortcuts" | "server" | "privacy" | "extra";
+type Tab = SettingsTab;
 
 const TABS: { key: Tab; label: string }[] = [
-    { key: "audio", label: "Audio" },
-    { key: "appearance", label: "Appearance" },
-    { key: "ai", label: "AI & Performance" },
-    { key: "recording", label: "Recording" },
-    { key: "shortcuts", label: "Shortcuts" },
-    { key: "server", label: "Server" },
-    { key: "privacy", label: "Privacy" },
-    ...(extras.settings ? [{ key: "extra" as const, label: extras.settings.label }] : []),
+    { key: "audio", get label() { return t("settings.audio"); } },
+    { key: "appearance", get label() { return t("settings.appearance"); } },
+    { key: "ai", get label() { return t("settings.ai"); } },
+    { key: "recording", get label() { return t("settings.recording"); } },
+    { key: "shortcuts", get label() { return t("settings.shortcuts"); } },
+    { key: "server", get label() { return t("settings.server"); } },
+    { key: "privacy", get label() { return t("settings.privacy"); } },
+    ...(extras.settings ? [{ key: "extra" as const, get label() { return extras.settings!.label; } }] : []),
 ];
 
 /** Full settings surface covering every field in the spec. */
 export function SettingsView() {
-    const [tab, setTab] = useState<Tab>("audio");
+    const tab = useAppStore((s) => s.settingsTab);
+    const setTab = useAppStore((s) => s.setSettingsTab);
     return (
         <div className="flex h-full min-h-0 gap-[var(--vm-margin)] px-[var(--vm-margin)] pb-4 pt-2">
             <aside className="flex w-[180px] shrink-0 flex-col gap-1">
                 <h1 className="vomic-heading mb-2" style={{ fontSize: "var(--vm-fs-heading)" }}>
-                    Settings
+                    {t("nav.settings")}
                 </h1>
                 {TABS.map((t) => {
                     const on = tab === t.key;
@@ -48,7 +53,7 @@ export function SettingsView() {
                             key={t.key}
                             onClick={() => setTab(t.key)}
                             aria-current={on ? "true" : undefined}
-                            className="rounded-[var(--vm-radius-control)] px-3 py-2 text-left no-drag transition-colors"
+                            className="rounded-[var(--vm-radius-control)] px-3 py-2 text-start no-drag transition-colors"
                             style={{
                                 background: on ? "var(--vm-strip-hover)" : "transparent",
                                 color: on ? "var(--vm-ink)" : "var(--vm-ink-2)",
@@ -61,14 +66,14 @@ export function SettingsView() {
                 })}
             </aside>
 
-            <section className="min-h-0 flex-1 overflow-y-auto pr-2">
+            <section className="min-h-0 flex-1 overflow-y-auto pe-2">
                 {tab === "audio" && <AudioTab />}
                 {tab === "appearance" && <AppearanceTab />}
                 {tab === "ai" && <AiTab />}
                 {tab === "recording" && <RecordingTab />}
                 {tab === "shortcuts" && <ShortcutsTab />}
                 {tab === "server" && (
-                    <Panel title="Server" description="For other programs on this computer.">
+                    <Panel title={t("settings.server")} description={t("settings.server.about")}>
                         <ServerTab />
                     </Panel>
                 )}
@@ -110,9 +115,9 @@ function AudioTab() {
     const testDevice = async () => {
         try {
             await controller.restart();
-            pushToast({ kind: "success", message: "Microphone active — speak to test." });
+            pushToast({ kind: "success", message: t("settings.test.active") });
         } catch (err) {
-            pushToast({ kind: "error", message: err instanceof Error ? err.message : "Device test failed." });
+            pushToast({ kind: "error", message: describeError(err) || t("settings.test.failed") });
         }
     };
 
@@ -139,7 +144,7 @@ function AudioTab() {
                 .then(() => syncEngineStatus())
                 .then((vm) => {
                     if (enabled && vm && typeof vm === "object" && "unavailable" in vm) {
-                        pushToast({ kind: "info", message: vm.unavailable.reason });
+                        pushToast({ kind: "info", message: fromEngine(vm.unavailable.reason) });
                     }
                 });
         } else {
@@ -148,40 +153,40 @@ function AudioTab() {
     };
 
     return (
-        <Panel title="Audio" description="Device, gain and monitoring.">
-            <Field label="Input device">
+        <Panel title={t("settings.audio")} description={t("settings.audio.about")}>
+            <Field label={t("settings.input")}>
                 <Select
                     value={settings.audio.inputDeviceId ?? ""}
                     onChange={(v) => void controller.selectInputDevice(v || null)}
-                    placeholder="Default microphone"
+                    placeholder={t("common.default.microphone")}
                     options={devices.inputs.map((d) => ({ value: d.id, label: d.name }))}
                 />
             </Field>
-            <Field label="Output device">
+            <Field label={t("settings.output")}>
                 <Select
                     value={settings.audio.outputDeviceId ?? ""}
                     onChange={(v) => void controller.selectOutputDevice(v || null)}
-                    placeholder="Default output"
+                    placeholder={t("common.default.output")}
                     options={devices.outputs.map((d) => ({ value: d.id, label: d.name }))}
                 />
             </Field>
-            <Field label="Device test" hint="Restarts capture with current audio settings so you can verify input.">
+            <Field label={t("settings.test")} hint={t("settings.test.about")}>
                 <button
                     className="rounded-[var(--vm-radius-pill)] px-3 py-1.5 text-[var(--vm-accent-ink)] no-drag"
                     style={{ background: "var(--vm-accent)", fontSize: "var(--vm-fs-desc)" }}
                     onClick={() => void testDevice()}
                 >
-                    Test microphone
+                    {t("settings.test.button")}
                 </button>
             </Field>
             <div className="flex items-center gap-3">
-                <span className="vomic-label">Live input</span>
+                <span className="vomic-label">{t("settings.live")}</span>
                 <LevelMeter />
                 <span className="vomic-tech" style={{ opacity: 0.6 }}>{formatLatency(latency)}</span>
             </div>
             <div className="grid grid-cols-2 gap-6">
                 <Segmented
-                    label="Sample rate"
+                    label={t("format.rate")}
                     soon
                     value={settings.audio.sampleRate}
                     onChange={handleSampleRateChange}
@@ -192,7 +197,7 @@ function AudioTab() {
                     ]}
                 />
                 <Segmented
-                    label="Buffer"
+                    label={t("settings.buffer")}
                     soon
                     size="sm"
                     value={settings.audio.bufferFrames}
@@ -205,7 +210,7 @@ function AudioTab() {
                 />
             </div>
             <Slider
-                label="Input gain"
+                label={t("settings.gain.input")}
                 value={settings.audio.inputGain}
                 min={0}
                 max={2}
@@ -220,7 +225,7 @@ function AudioTab() {
                 onCommit={(v) => isTauri() && void bridge.setGain(v, settings.audio.outputGain).catch(() => undefined)}
             />
             <Slider
-                label="Output gain"
+                label={t("settings.gain.output")}
                 value={settings.audio.outputGain}
                 min={0}
                 max={2}
@@ -235,13 +240,13 @@ function AudioTab() {
                 onCommit={(v) => isTauri() && void bridge.setGain(settings.audio.inputGain, v).catch(() => undefined)}
             />
             <Toggle
-                label="Monitoring"
-                description="Hear your changed voice in your headphones."
+                label={t("settings.monitoring")}
+                description={t("settings.monitoring.about")}
                 checked={settings.audio.monitoring}
                 onChange={() => controller.toggleMonitoring()}
             />
             <Slider
-                label="Monitoring volume"
+                label={t("bar.monitoring.volume")}
                 value={settings.audio.monitoringVolume}
                 min={0}
                 max={1}
@@ -252,8 +257,8 @@ function AudioTab() {
                 onChange={(v) => controller.setMonitoringVolume(v)}
             />
             <Toggle
-                label="Virtual microphone"
-                description="Route the processed signal to a virtual device other apps can use."
+                label={t("settings.virtual")}
+                description={t("settings.virtual.about")}
                 checked={settings.audio.virtualMicEnabled}
                 onChange={handleVirtualMicToggle}
             />
@@ -263,35 +268,70 @@ function AudioTab() {
 
 /* ------------------------------------------------------------- appearance */
 
+const MOTION_LABELS: Record<MotionKind, string> = {
+    get pages() { return t("settings.motion.pages"); },
+    get lists() { return t("settings.motion.lists"); },
+    get controls() { return t("settings.motion.controls"); },
+    get recording() { return t("settings.motion.recording"); },
+};
+
 function AppearanceTab() {
     const settings = useSettingsStore((s) => s.settings);
     const patch = useSettingsStore((s) => s.patch);
     return (
-        <Panel title="Appearance" description="Theme, motion and scale.">
+        <Panel title={t("settings.appearance")} description={t("settings.appearance.about")}>
+            <Field label={t("settings.language")}>
+                <Select
+                    aria-label={t("settings.language")}
+                    value={settings.appearance.language}
+                    onChange={(language) => patch({ appearance: { language } })}
+                    options={[{ value: "system", label: t("common.system") }, ...languages]}
+                />
+            </Field>
             <Segmented
-                label="Theme"
+                label={t("settings.theme")}
                 value={settings.appearance.theme}
                 onChange={(v) => {
                     patch({ appearance: { theme: v } });
                     useAppStore.getState().setTheme(v);
                 }}
                 options={[
-                    { value: "light", label: "Light" },
-                    { value: "dark", label: "Dark" },
-                    { value: "system", label: "System" },
+                    { value: "light", label: t("settings.theme.light") },
+                    { value: "dark", label: t("settings.theme.dark") },
+                    { value: "system", label: t("common.system") },
+                ]}
+            />
+            <Segmented
+                label={t("settings.layout")}
+                value={settings.appearance.layout ?? "classic"}
+                onChange={(layout) => patch({ appearance: { layout } })}
+                options={[
+                    { value: "classic", label: t("settings.layout.classic") },
+                    { value: "side", label: t("settings.layout.sidebar") },
                 ]}
             />
             <Toggle
-                label="Reduced motion"
-                description="Minimise animation throughout the app."
-                checked={settings.appearance.reducedMotion}
-                onChange={(v) => {
-                    patch({ appearance: { reducedMotion: v } });
-                    useAppStore.getState().setReducedMotion(v);
+                label={t("settings.motion")}
+                checked={!settings.appearance.reducedMotion}
+                onChange={(on) => {
+                    patch({ appearance: { reducedMotion: !on } });
+                    useAppStore.getState().setReducedMotion(!on);
                 }}
             />
+            {!settings.appearance.reducedMotion && (
+                <div className="flex flex-col gap-3 border-s-2 border-[var(--vm-line-strong)] ps-4">
+                    {MOTION_KINDS.map((kind) => (
+                        <Toggle
+                            key={kind}
+                            label={MOTION_LABELS[kind]}
+                            checked={settings.appearance.motion[kind]}
+                            onChange={(on) => patch({ appearance: { motion: { [kind]: on } } })}
+                        />
+                    ))}
+                </div>
+            )}
             <Slider
-                label="Interface scale"
+                label={t("settings.scale")}
                 value={settings.appearance.interfaceScale}
                 min={0.8}
                 max={1.4}
@@ -304,7 +344,7 @@ function AppearanceTab() {
                 }}
             />
             <Slider
-                label="Visualisation sensitivity"
+                label={t("settings.sensitivity")}
                 value={settings.appearance.visualizationSensitivity}
                 min={0.4}
                 max={2}
@@ -317,18 +357,18 @@ function AppearanceTab() {
                 }}
             />
             <Toggle
-                label="Accent follows effect"
-                description="Tint the canvas and microphone with the active effect's colour."
+                label={t("settings.accent")}
+                description={t("settings.accent.about")}
                 checked={settings.appearance.accentFollowsEffect}
                 onChange={(v) => patch({ appearance: { accentFollowsEffect: v } })}
             />
-            <Field label="Guided tour" hint="Shows how to use Vomic, step by step.">
+            <Field label={t("settings.tour")} hint={t("settings.tour.about")}>
                 <button
                     className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-3 py-1.5 text-ink-2 no-drag"
                     style={{ fontSize: "var(--vm-fs-desc)" }}
                     onClick={() => useTour.getState().start()}
                 >
-                    Start tour
+                    {t("settings.tour.start")}
                 </button>
             </Field>
         </Panel>
@@ -336,6 +376,12 @@ function AppearanceTab() {
 }
 
 /* ---------------------------------------------------------------- ai perf */
+
+const PRESET_NAME: Record<PerfPreset, TextKey> = {
+    lowLatency: "settings.preset.low",
+    balanced: "settings.preset.balanced",
+    highQuality: "settings.preset.high",
+};
 
 const PRESET_RVC: Record<PerfPreset, Partial<RvcSettings>> = {
     lowLatency: { chunkMs: 40, crossfadeMs: 18, bufferMs: 80, filterRadius: 3, precision: "fp16" },
@@ -362,24 +408,20 @@ function AiTab() {
     const rvc = settings.ai.rvc;
 
     return (
-        <Panel title="AI & Performance" description="RVC models, sidecar configuration and inference tuning.">
+        <Panel title={t("settings.ai")} description={t("settings.ai.about")}>
             <RvcPanel />
             <Segmented
-                label="Performance preset"
+                label={t("settings.preset")}
                 value={settings.ai.perfPreset}
                 onChange={(v) => updateRvcSettings(presetRvc(v, hardware), v)}
-                options={[
-                    { value: "lowLatency", label: "Low latency" },
-                    { value: "balanced", label: "Balanced" },
-                    { value: "highQuality", label: "High quality" },
-                ]}
+                options={(["lowLatency", "balanced", "highQuality"] as const).map((value) => ({ value, label: t(PRESET_NAME[value]) }))}
             />
             <Segmented
-                label="Inference device"
+                label={t("settings.device")}
                 value={rvc.device}
                 onChange={(v) => updateRvcSettings({ device: v })}
                 options={[
-                    { value: "auto", label: "Auto" },
+                    { value: "auto", label: t("common.auto") },
                     { value: "cuda", label: "CUDA" },
                     { value: "cpu", label: "CPU" },
                     { value: "directml", label: "DirectML", soon: true },
@@ -390,12 +432,12 @@ function AiTab() {
                     className="rounded-[var(--vm-radius-control)] border border-[var(--vm-line)] p-3"
                     style={{ background: "var(--vm-strip)", fontSize: "var(--vm-fs-desc)" }}
                 >
-                    <div className="vomic-label mb-1">Hardware recommendation</div>
+                    <div className="vomic-label mb-1">{t("settings.hardware")}</div>
                     <div className="text-ink-2">
-                        {hardware.cpu} · {hardware.cores} cores · {hardware.gpu ?? "no GPU detected"}
+                        {hardware.cpu} · {t("settings.hardware.cores", { count: hardware.cores })} · {hardware.gpu ?? t("settings.hardware.noGpu")}
                     </div>
                     <div className="text-ink-2">
-                        Recommended: <strong>{hardware.recommendedDevice.toUpperCase()}</strong> · {hardware.recommendedPreset}
+                        {t("settings.hardware.recommended")} <strong>{hardware.recommendedDevice.toUpperCase()}</strong> · {t(PRESET_NAME[hardware.recommendedPreset])}
                     </div>
                     <button
                         className="mt-2 rounded-[var(--vm-radius-pill)] px-3 py-1 text-[var(--vm-accent-ink)] no-drag"
@@ -410,12 +452,12 @@ function AiTab() {
                             )
                         }
                     >
-                        Apply recommendation
+                        {t("settings.hardware.apply")}
                     </button>
                 </div>
             )}
             <Segmented
-                label="Precision"
+                label={t("ai.precision")}
                 size="sm"
                 value={rvc.precision}
                 onChange={(v) => updateRvcSettings({ precision: v })}
@@ -426,23 +468,23 @@ function AiTab() {
             />
             <F0Choice />
             <div className="grid grid-cols-2 gap-6">
-                <Slider label="Pitch (Transpose)" value={rvc.transpose} min={-24} max={24} step={1} digits={0} unit="st" onChange={(v) => updateRvcSettings({ transpose: v })} />
-                <Slider label="Index rate" value={rvc.indexRate} min={0} max={1} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ indexRate: v })} />
-                <Slider label="Protect" value={rvc.protect} min={0} max={0.5} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ protect: v })} />
-                <Slider label="RMS mix" value={rvc.rmsMixRate} min={0} max={1} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ rmsMixRate: v })} />
-                <Slider label="Filter radius" value={rvc.filterRadius} min={0} max={7} step={1} digits={0} onChange={(v) => updateRvcSettings({ filterRadius: v })} />
-                <Slider label="Chunk" value={rvc.chunkMs} min={10} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings(chunkSettings(v))} />
-                <Slider label="Look-ahead" value={rvc.crossfadeMs} min={0} max={120} step={1} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ crossfadeMs: v })} />
-                <Slider label="Buffer" soon value={rvc.bufferMs} min={40} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ bufferMs: v })} />
+                <Slider label={t("settings.rvc.pitch")} value={rvc.transpose} min={-24} max={24} step={1} digits={0} unit="st" onChange={(v) => updateRvcSettings({ transpose: v })} />
+                <Slider label={t("settings.rvc.index")} value={rvc.indexRate} min={0} max={1} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ indexRate: v })} />
+                <Slider label={t("settings.rvc.protect")} value={rvc.protect} min={0} max={0.5} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ protect: v })} />
+                <Slider label={t("settings.rvc.rms")} value={rvc.rmsMixRate} min={0} max={1} step={0.01} digits={2} onChange={(v) => updateRvcSettings({ rmsMixRate: v })} />
+                <Slider label={t("settings.rvc.filter")} value={rvc.filterRadius} min={0} max={7} step={1} digits={0} onChange={(v) => updateRvcSettings({ filterRadius: v })} />
+                <Slider label={t("settings.rvc.chunk")} value={rvc.chunkMs} min={10} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings(chunkSettings(v))} />
+                <Slider label={t("ai.lookahead")} value={rvc.crossfadeMs} min={0} max={120} step={1} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ crossfadeMs: v })} />
+                <Slider label={t("settings.buffer")} soon value={rvc.bufferMs} min={40} max={400} step={10} digits={0} unit="ms" onChange={(v) => updateRvcSettings({ bufferMs: v })} />
             </div>
             <Toggle
-                label="AI voice first on the graphics card"
-                description="Keeps the delay low while a game or another AI program uses the card. NVIDIA drivers can freeze with this in rare cases, mostly when video memory is nearly full. Switch it off if that happens."
+                label={t("settings.gpuFirst")}
+                description={t("settings.gpuFirst.about")}
                 checked={rvc.gpuFirst}
                 onChange={(v) => updateRvcSettings({ gpuFirst: v })}
             />
             <Toggle
-                label="Auto-load last model"
+                label={t("settings.autoload")}
                 checked={settings.ai.autoLoadModel}
                 onChange={(v) => patch({ ai: { autoLoadModel: v } })}
             />
@@ -457,23 +499,19 @@ function RecordingTab() {
     const patch = useSettingsStore((s) => s.patch);
     const pushToast = useAppStore((s) => s.pushToast);
 
-    const applyOutputFormat = (
-        format: typeof settings.recording.format,
-        bitDepth: typeof settings.recording.bitDepth,
-        sampleRate: number,
-    ) => {
-        patch({ recording: { format, bitDepth, sampleRate } });
-        if (isTauri()) {
-            void bridge.setOutputFormat(format, bitDepth, sampleRate).catch(() => undefined);
-        }
+    const { format, bitDepth, sampleRate } = settings.recording;
+    const choose = (part: Partial<Pick<typeof settings.recording, "format" | "bitDepth" | "sampleRate">>) => {
+        const next = fitting({ format, bitDepth, sampleRate, ...part });
+        patch({ recording: next });
+        if (isTauri()) void bridge.setOutputFormat(next.format, next.bitDepth, next.sampleRate).catch(() => undefined);
     };
 
     const pickDir = async () => {
         if (!isTauri()) {
-            pushToast({ kind: "info", message: "Folder picking uses the native backend." });
+            pushToast({ kind: "info", message: t("settings.folder.native") });
             return;
         }
-        const dir = await bridge.pickDirectory().catch(() => null);
+        const dir = await bridge.pickDirectory(t("settings.folder.title")).catch(() => null);
         if (dir) patch({ recording: { directory: dir } });
     };
 
@@ -486,72 +524,51 @@ function RecordingTab() {
         }
         if (dir) {
             void bridge.revealInFolder(dir).catch(() =>
-                pushToast({ kind: "error", message: "Could not open recordings folder." }),
+                pushToast({ kind: "error", message: t("settings.folder.failed") }),
             );
         }
     };
 
     return (
-        <Panel title="Recording" description="Format, quality and destination.">
+        <Panel title={t("settings.recording")} description={t("settings.recording.about")}>
+            <Segmented label={t("format.title")} value={format} onChange={(v) => choose({ format: v })} options={FORMATS} />
+            {depthsFor(format).length > 0 && (
+                <Segmented label={t("format.depth")} size="sm" value={bitDepth} onChange={(v) => choose({ bitDepth: v })} options={depthsFor(format)} />
+            )}
+            <Segmented label={t("format.rate")} size="sm" value={sampleRate} onChange={(v) => choose({ sampleRate: v })} options={ratesFor(format)} />
+            {format === "mp3" && (
+                <Slider
+                    label={t("format.quality")}
+                    value={settings.recording.quality}
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    digits={0}
+                    unit="%"
+                    onChange={(v) => patch({ recording: { quality: v } })}
+                />
+            )}
             <Segmented
-                label="Format"
-                value={settings.recording.format}
-                onChange={(v) => applyOutputFormat(v, settings.recording.bitDepth, settings.recording.sampleRate)}
+                label={t("settings.after")}
+                value={settings.recording.afterStop}
+                onChange={(afterStop) => {
+                    patch({ recording: { afterStop } });
+                    if (afterStop !== "microphone") useAppStore.getState().setStageTake(null);
+                }}
                 options={[
-                    { value: "wav", label: "WAV" },
-                    { value: "flac", label: "FLAC", soon: true },
-                    { value: "mp3", label: "MP3", soon: true },
-                    { value: "ogg", label: "OGG", soon: true },
+                    { value: "list", label: t("settings.after.list") },
+                    { value: "microphone", label: t("settings.after.microphone") },
+                    { value: "none", label: t("settings.after.none") },
                 ]}
             />
-            <Segmented
-                label="Bit depth"
-                size="sm"
-                value={settings.recording.bitDepth}
-                onChange={(v) =>
-                    applyOutputFormat(
-                        settings.recording.format,
-                        v as 16 | 24 | 32,
-                        settings.recording.sampleRate,
-                    )
-                }
-                options={[
-                    { value: 16, label: "16-bit" },
-                    { value: 24, label: "24-bit" },
-                    { value: 32, label: "32-bit" },
-                ]}
-            />
-            <Segmented
-                label="Sample rate"
-                soon
-                size="sm"
-                value={settings.recording.sampleRate}
-                onChange={(v) => applyOutputFormat(settings.recording.format, settings.recording.bitDepth, v)}
-                options={[
-                    { value: 44100, label: "44.1k" },
-                    { value: 48000, label: "48k" },
-                    { value: 96000, label: "96k" },
-                ]}
-            />
-            <Slider
-                label="Lossy quality"
-                soon
-                value={settings.recording.quality}
-                min={0}
-                max={1}
-                step={0.01}
-                digits={0}
-                unit="%"
-                onChange={(v) => patch({ recording: { quality: v } })}
-            />
-            <Field label="Destination folder" hint={settings.recording.directory ?? "Default (system recordings folder)"}>
+            <Field label={t("settings.folder")} hint={settings.recording.directory ?? t("settings.folder.default")}>
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-3 py-1.5 text-ink-2 no-drag"
                         style={{ fontSize: "var(--vm-fs-desc)" }}
                         onClick={() => void pickDir()}
                     >
-                        Choose folder
+                        {t("common.folder.choose")}
                     </button>
                     {isTauri() && (
                         <button
@@ -559,7 +576,7 @@ function RecordingTab() {
                             style={{ fontSize: "var(--vm-fs-desc)" }}
                             onClick={() => void openDir()}
                         >
-                            Open folder
+                            {t("common.folder.open")}
                         </button>
                     )}
                     {settings.recording.directory && (
@@ -568,12 +585,12 @@ function RecordingTab() {
                             style={{ fontSize: "var(--vm-fs-micro)" }}
                             onClick={() => patch({ recording: { directory: null } })}
                         >
-                            Reset
+                            {t("common.reset")}
                         </button>
                     )}
                 </div>
             </Field>
-            <Field label="Filename template" hint="Tokens: {date} {time} {effect}">
+            <Field label={t("settings.template")} hint={t("settings.template.about")}>
                 <input
                     value={settings.recording.filenameTemplate}
                     onChange={(e) => patch({ recording: { filenameTemplate: e.target.value } })}
@@ -582,14 +599,14 @@ function RecordingTab() {
                 />
             </Field>
             <Toggle
-                label="Record processed"
-                description="Capture the effect-processed signal."
+                label={t("settings.processed")}
+                description={t("settings.processed.about")}
                 checked={settings.recording.recordProcessed}
                 onChange={(v) => patch({ recording: { recordProcessed: v } })}
             />
             <Toggle
-                label="Also keep original"
-                description="Additionally save the dry microphone signal."
+                label={t("settings.original")}
+                description={t("settings.original.about")}
                 checked={settings.recording.keepOriginal}
                 onChange={(v) => patch({ recording: { keepOriginal: v } })}
             />
@@ -604,11 +621,11 @@ function ShortcutsTab() {
     const setShortcut = useSettingsStore((s) => s.setShortcut);
     const patch = useSettingsStore((s) => s.patch);
     return (
-        <Panel title="Shortcuts" description="Global and in-app key bindings.">
+        <Panel title={t("settings.shortcuts")} description={t("settings.shortcuts.about")}>
             {shortcuts.map((s: ShortcutBinding) => (
-                <Field key={s.id} label={s.label} orientation="inline">
+                <Field key={s.id} label={t(`shortcut.${s.id}` as TextKey)} orientation="inline">
                     <ShortcutRecorder
-                        label={s.label}
+                        label={t(`shortcut.${s.id}` as TextKey)}
                         value={s.accelerator}
                         onCapture={(accel) => setShortcut(s.id, accel)}
                         onClear={() => setShortcut(s.id, "")}
@@ -622,7 +639,7 @@ function ShortcutsTab() {
                     style={{ fontSize: "var(--vm-fs-desc)" }}
                     onClick={() => patch({ shortcuts: DEFAULT_SHORTCUTS })}
                 >
-                    Reset to defaults
+                    {t("settings.shortcuts.reset")}
                 </button>
             </div>
         </Panel>
@@ -637,37 +654,37 @@ function PrivacyTab() {
     const [confirmClear, setConfirmClear] = useState(false);
 
     return (
-        <Panel title="Privacy" description="Data and microphone transparency.">
-            <Field label="Clear microphone status" hint="Resets any cached device permission state.">
+        <Panel title={t("settings.privacy")} description={t("settings.privacy.about")}>
+            <Field label={t("privacy.mic")} hint={t("privacy.mic.about")}>
                 <button
                     className="rounded-[var(--vm-radius-pill)] border border-[var(--vm-line-strong)] px-3 py-1.5 text-ink-2 no-drag"
                     style={{ fontSize: "var(--vm-fs-desc)" }}
                     onClick={() => {
                         void getAudioEngine().stop();
-                        pushToast({ kind: "success", message: "Microphone status cleared." });
+                        pushToast({ kind: "success", message: t("privacy.mic.done") });
                     }}
                 >
-                    Clear mic status
+                    {t("privacy.mic.button")}
                 </button>
             </Field>
-            <Field label="Clear local data" hint="Removes saved settings, presets and cached state.">
+            <Field label={t("privacy.data")} hint={t("privacy.data.about")}>
                 <button
                     className="rounded-[var(--vm-radius-pill)] px-3 py-1.5 no-drag"
                     style={{ background: "var(--vm-rec)", color: "#fff", fontSize: "var(--vm-fs-desc)" }}
                     onClick={() => setConfirmClear(true)}
                 >
-                    Clear local data
+                    {t("privacy.data")}
                 </button>
             </Field>
 
             <Modal
                 open={confirmClear}
                 onClose={() => setConfirmClear(false)}
-                title="Clear all local data?"
+                title={t("privacy.data.ask")}
                 footer={
                     <>
-                        <button className="vomic-iconbtn no-drag" onClick={() => setConfirmClear(false)} aria-label="Cancel">
-                            <span style={{ padding: "0 8px" }}>Cancel</span>
+                        <button className="vomic-iconbtn no-drag" onClick={() => setConfirmClear(false)} aria-label={t("common.cancel")}>
+                            <span style={{ padding: "0 8px" }}>{t("common.cancel")}</span>
                         </button>
                         <button
                             className="rounded-[var(--vm-radius-control)] px-4 py-1.5 no-drag"
@@ -684,18 +701,17 @@ function PrivacyTab() {
                                     presets: [],
                                     favorites: [],
                                 });
-                                pushToast({ kind: "success", message: "Local data cleared." });
+                                pushToast({ kind: "success", message: t("privacy.data.done") });
                                 setConfirmClear(false);
                             }}
                         >
-                            Clear data
+                            {t("privacy.data.button")}
                         </button>
                     </>
                 }
             >
                 <p className="text-ink-2" style={{ fontSize: "var(--vm-fs-desc)" }}>
-                    This resets settings to defaults and removes locally stored presets. Recordings and models on
-                    disk are not deleted.
+                    {t("privacy.data.explain")}
                 </p>
             </Modal>
         </Panel>

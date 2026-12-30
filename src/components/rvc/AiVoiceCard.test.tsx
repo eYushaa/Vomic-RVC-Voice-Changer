@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
     rvcSetupStart: vi.fn(async () => undefined),
     rvcFindIndex: vi.fn(async (_path: string): Promise<string | null> => null),
     rvcImportModel: vi.fn(async (_path: string, look: object) => ({ id: "new", ...look })),
+    rvcDeleteModel: vi.fn(async (_id: string) => undefined),
     rvcUpdateModel: vi.fn(async (id: string, look: object) => ({ id, loaded: true, ...look })),
     pick: vi.fn(async (_options: object): Promise<string | null> => null),
 }));
@@ -151,6 +152,41 @@ describe("AiVoiceCard", () => {
         fireEvent.click(button("Save"));
         await waitFor(() => expect(mocks.rvcLoadModel).toHaveBeenCalledWith("Nova"));
         expect(mocks.rvcUpdateModel).toHaveBeenCalledWith("Nova", expect.objectContaining({ name: "Nova", indexPath: "D:\\added_Nova.index" }));
+    });
+
+    it("deletes a voice only after asking", async () => {
+        const nova = model("Nova", true);
+        mocks.list = [model("Astra2"), nova];
+        useLibraryStore.setState({ models: mocks.list as RvcModel[] });
+        useSettingsStore.getState().patch({ ai: { rvcEnabled: true, rvcModelId: "Nova" } });
+        render(<AiVoiceCard />);
+        fireEvent.click(button(/AI Voice/));
+        fireEvent.click(button("Delete Astra2"));
+        fireEvent.click(button("Cancel"));
+        await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+        expect(mocks.rvcDeleteModel).not.toHaveBeenCalled();
+
+        // The files could not be deleted: the voice and the dialog stay.
+        mocks.rvcDeleteModel.mockRejectedValueOnce({ message: "Could not delete" });
+        fireEvent.click(button("Delete Astra2"));
+        fireEvent.click(button("Delete"));
+        await waitFor(() => expect(button("Delete")).toHaveProperty("disabled", false));
+        expect(screen.getByRole("radio", { name: "Astra2" })).toBeTruthy();
+
+        mocks.list = [nova];
+        fireEvent.click(button("Delete"));
+        await waitFor(() => expect(screen.queryByRole("radio", { name: "Astra2" })).toBeNull());
+        expect(mocks.rvcDeleteModel).toHaveBeenLastCalledWith("Astra2");
+        expect(useSettingsStore.getState().settings.ai.rvcEnabled).toBe(true);
+        expect(mocks.rvcLoadModel).not.toHaveBeenCalled();
+
+        // The voice in use takes the switch with it.
+        await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+        mocks.list = [];
+        fireEvent.click(button("Delete Nova"));
+        fireEvent.click(button("Delete"));
+        await waitFor(() => expect(mocks.rvcSetEnabled).toHaveBeenLastCalledWith(false));
+        expect(useSettingsStore.getState().settings.ai.rvcEnabled).toBe(false);
     });
 
     it("switches voices and offers 10 ms chunks", async () => {

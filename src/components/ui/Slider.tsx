@@ -52,12 +52,12 @@ export function Slider({
     return (
         <div className={["flex flex-col gap-1.5", className].filter(Boolean).join(" ")}>
             {(label || unit) && (
-                <div className="flex items-baseline justify-between">
-                    {label && <span className="vomic-label">{label}</span>}
+                <div className="flex items-baseline justify-between gap-2">
+                    {label && <span className="vomic-label min-w-0 truncate">{label}</span>}
                     {soon ? (
                         <Soon />
                     ) : (
-                        <span className="vomic-tech text-ink-2">{formatValue(displayValue, digits, unit)}</span>
+                        <span className="vomic-tech shrink-0 text-ink-2">{formatValue(displayValue, digits, unit)}</span>
                     )}
                 </div>
             )}
@@ -75,7 +75,7 @@ export function Slider({
                 onPointerUp={commit}
                 onKeyUp={commit}
                 style={{
-                    background: `linear-gradient(to right, var(--vm-accent) 0%, var(--vm-accent) ${pct}%, var(--vm-line-strong) ${pct}%, var(--vm-line-strong) 100%)`,
+                    background: `linear-gradient(var(--vm-forward), var(--vm-accent) 0%, var(--vm-accent) ${pct}%, var(--vm-line-strong) ${pct}%, var(--vm-line-strong) 100%)`,
                 }}
             />
         </div>

@@ -3,8 +3,9 @@
 //! matches frontend contract in src/core/audio/tauri-bridge.ts
 
 use crate::error::{Result, VomicError};
+use crate::recording::convert::{convert, Target};
+use crate::recording::recorder::deliver;
 use crate::recording::waveform;
-use crate::recording::writer;
 use crate::state::AppState;
 use crate::types::{AudioFormat, AudioStartConfig, GainPair, RecordingMeta, RecordingOptions};
 use std::path::PathBuf;
@@ -47,6 +48,14 @@ pub async fn start_recording(
             .map_err(|e| VomicError::Audio(format!("audio start task failed: {e}")))??;
     }
 
+    if !state.recorder.is_recording() {
+        *state.take_target.write() = Some(Target {
+            format: opts.format,
+            bit_depth: opts.bit_depth,
+            sample_rate: opts.sample_rate,
+            quality: settings.recording.quality,
+        });
+    }
     // The takes come at the rate of the microphone. Any other number in the file
     // would play them at the wrong speed and pitch.
     opts.sample_rate = state.audio.status().sample_rate;
@@ -84,7 +93,8 @@ pub fn resume_recording(state: State<'_, AppState>) -> Result<()> {
     state.recorder.resume()
 }
 
-/// `stop_recording() -> RecordingMeta`.
+/// `stop_recording() -> RecordingMeta`. A take that could not be written in the
+/// chosen format comes back as the WAV it was recorded as.
 ///
 /// Detaches the sink, joins the writer (which flushes + closes every file), then
 /// persists a fully-finalized meta so the take appears in the library exactly
@@ -94,6 +104,7 @@ pub async fn stop_recording(app: AppHandle, state: State<'_, AppState>) -> Resul
     state.audio.set_recording_active(false);
     state.audio.set_recording_sink(None);
     let recorder = state.recorder.clone();
+    let target = *state.take_target.read();
     let mut meta = tauri::async_runtime::spawn_blocking(move || -> Result<RecordingMeta> {
         let mut meta = recorder.stop(Some(app))?;
         let path = PathBuf::from(&meta.path);
@@ -105,6 +116,11 @@ pub async fn stop_recording(app: AppHandle, state: State<'_, AppState>) -> Resul
         }
         meta.peaks = waveform::compute_peaks(&path).unwrap_or_default();
         meta.bytes = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
+        if let Some(target) = target {
+            if let Err(e) = deliver(&mut meta, target) {
+                log::warn!("the take stays a WAV: {e}");
+            }
+        }
         Ok(meta)
     })
     .await
@@ -145,28 +161,30 @@ pub async fn trim_recording(
         .get_recording(&id)?
         .ok_or_else(|| VomicError::Io(format!("recording not found: {id}")))?;
     let src = PathBuf::from(&meta.path);
-    let stem = src
-        .file_stem()
-        .map(|s| s.to_string_lossy().to_string())
-        .unwrap_or_else(|| "trim".into());
-    let dst = src.with_file_name(format!("{stem}-trim.{}", meta.format.extension()));
-    let (frames, bytes, peaks) =
-        tauri::async_runtime::spawn_blocking(move || -> Result<(u64, u64, Vec<f32>)> {
-            let frames = waveform::trim(&src, &dst, start, end)?;
-            let bytes = std::fs::metadata(&dst).map(|m| m.len()).unwrap_or(0);
-            let peaks = waveform::compute_peaks(&dst).unwrap_or_default();
-            Ok((frames, bytes, peaks))
-        })
-        .await
-        .map_err(|e| VomicError::Io(format!("trim task failed: {e}")))??;
+    let stem = src.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "recording".into());
+    let folder = src.parent().map(PathBuf::from).unwrap_or_default();
+    let dst = waveform::free_path(&folder, &format!("{stem}-trim"), meta.format.extension());
+    meta.path = dst.to_string_lossy().to_string();
+    // Belongs to the whole take and goes when that is deleted.
+    meta.original_path = None;
+    let target = Target {
+        format: meta.format,
+        bit_depth: meta.bit_depth,
+        sample_rate: meta.sample_rate,
+        quality: state.settings.snapshot().recording.quality,
+    };
+    let (written, bytes) = tauri::async_runtime::spawn_blocking(move || -> Result<_> {
+        let written = convert(&src, &dst, target, Some((start, end)))?;
+        Ok((written, std::fs::metadata(&dst).map(|m| m.len()).unwrap_or(0)))
+    })
+    .await
+    .map_err(|e| VomicError::Io(format!("trim task failed: {e}")))??;
 
-    let dst_final = PathBuf::from(&meta.path)
-        .with_file_name(format!("{stem}-trim.{}", meta.format.extension()));
     meta.id = uuid::Uuid::new_v4().to_string();
-    meta.path = dst_final.to_string_lossy().to_string();
-    meta.duration_ms = frames as f64 / meta.sample_rate.max(1) as f64 * 1000.0;
+    meta.duration_ms = written.frames as f64 / written.sample_rate as f64 * 1000.0;
+    meta.sample_rate = written.sample_rate;
     meta.bytes = bytes;
-    meta.peaks = peaks;
+    meta.peaks = written.peaks;
     meta.name = format!("{}-trim", meta.name);
     state.db.insert_recording(&meta)?;
     Ok(meta)
@@ -211,11 +229,7 @@ pub async fn export_recording(
     let src = PathBuf::from(&meta.path);
     let exports = state.dirs.data.join("exports");
 
-    if !writer::is_supported(format) || format != AudioFormat::Wav {
-        // We can only guarantee WAV. Return a clear typed error; the frontend
-        // can offer a WAV export instead.
-        return Err(writer::unsupported_error(format));
-    }
+    let target = Target { format, bit_depth, sample_rate, quality: state.settings.snapshot().recording.quality };
 
     let out = tauri::async_runtime::spawn_blocking(move || -> Result<String> {
         std::fs::create_dir_all(&exports)?;
@@ -231,9 +245,12 @@ pub async fn export_recording(
                 }
                 p
             }
-            _ => exports.join(format!("{stem}.wav")),
+            _ => exports.join(format!("{stem}.{}", format.extension())),
         };
-        crate::recording::export::export_wav(&src, &dst, bit_depth, sample_rate)?;
+        if src == dst {
+            return Err(VomicError::Io("choose another name than that of the recording itself".into()));
+        }
+        convert(&src, &dst, target, None)?;
         Ok(dst.to_string_lossy().to_string())
     })
     .await

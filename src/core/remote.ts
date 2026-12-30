@@ -14,7 +14,8 @@ import type { AudioController } from "@/core/audio/useAudioController";
 import { allEffects } from "@/core/effects/catalog";
 import { resolveEffectDefinition } from "@/core/effects/resolve";
 import { setNoiseFilter } from "@/components/effects/noiseFilter";
-import { describeError, loadRvcModel, preferredModel, setRvcEnabled, updateRvcSettings } from "@/components/rvc/useRvc";
+import { errorText } from "@/lib/errors";
+import { loadRvcModel, preferredModel, setRvcEnabled, updateRvcSettings } from "@/components/rvc/useRvc";
 import { useAppStore } from "@/state/useAppStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
@@ -170,7 +171,7 @@ export function useRemote(controller: AudioController): void {
         const stores = [useAppStore, useSettingsStore, useLibraryStore].map((s) => s.subscribe(() => void publish()));
         const events = subscribe(VOMIC_EVENTS.api, ({ id, change }) => {
             void applyRemote(change, controller)
-                .then(() => null, describeError)
+                .then(() => null, errorText)
                 // Whoever asked gets the new state with the answer.
                 .then(async (error) => {
                     await publish();

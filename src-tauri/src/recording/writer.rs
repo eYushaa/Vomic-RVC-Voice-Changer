@@ -1,17 +1,14 @@
-//! File writers for recorded audio.
+//! The file a take is written to while it is being recorded.
 //!
-//! WAV (16/24-bit PCM and 32-bit float) is implemented with `hound` and is the
-//! always-available path. Lossy/lossless compressed containers (FLAC/MP3/OGG)
-//! need an *encoder* crate; none is bundled, so those requests return a typed
-//! [`VomicError::Unsupported`] while still producing a WAV file — never a
-//! silent failure.
+//! Always WAV: it needs no work, and what is there can still be read if the
+//! computer stops. Another format is made of it when the take is finished, see
+//! [`super::convert`].
 
 use crate::error::{Result, VomicError};
-use crate::types::AudioFormat;
 use hound::{SampleFormat, WavSpec, WavWriter};
 use std::fs::File;
 use std::io::BufWriter;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 /// A streaming WAV writer over an owned, buffered file.
 pub struct WavSink {
@@ -99,24 +96,4 @@ impl WavSink {
             .map_err(|e| VomicError::Io(format!("wav finalize: {e}")))?;
         Ok(frames)
     }
-}
-
-/// Canonical output path for a recording.
-pub fn output_path(directory: &Path, stem: &str, format: AudioFormat) -> PathBuf {
-    directory.join(format!("{stem}.{}", format.extension()))
-}
-
-/// Report whether a container can be written natively.
-pub fn is_supported(format: AudioFormat) -> bool {
-    matches!(format, AudioFormat::Wav)
-}
-
-/// Error used when a non-WAV container is requested.
-pub fn unsupported_error(format: AudioFormat) -> VomicError {
-    VomicError::Unsupported(format!(
-        "{} encoding is not available in this build; WAV (16/24-bit PCM or 32-bit float) \
-         is written instead. Install an encoder backend to enable {} export.",
-        format.extension().to_uppercase(),
-        format.extension().to_uppercase()
-    ))
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { t } from "@/i18n";
 import {
     BADGE,
     BADGE_V,
@@ -75,7 +76,7 @@ export function Microphone({ available = true }: MicrophoneProps) {
     useEffect(() => requestPaint(), [muted]);
 
     return (
-        <div className="relative flex h-full w-full items-center justify-center">
+        <div className="pointer-events-none relative flex h-full w-full items-center justify-center">
             <svg
                 viewBox={`0 0 ${MIC_VIEWBOX.width} ${MIC_VIEWBOX.height}`}
                 className="h-full w-full max-h-full transition-opacity"
@@ -155,7 +156,7 @@ export function Microphone({ available = true }: MicrophoneProps) {
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="flex flex-col items-center gap-2 text-ink-3">
                         <IconMicOff width={30} height={30} />
-                        <span className="vomic-label">Microphone unavailable</span>
+                        <span className="vomic-label">{t("mic.unavailable")}</span>
                     </div>
                 </div>
             )}

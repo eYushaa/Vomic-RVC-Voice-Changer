@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { t } from "@/i18n";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useAppStore } from "@/state/useAppStore";
 import { bridge, isTauri, subscribe } from "@/core/audio/tauri-bridge";
@@ -106,7 +107,7 @@ export function useHotkeys(actions: HotkeyActions): void {
             .filter((s) => s.accelerator.trim().length > 0)
             .map((s) => ({ id: s.id, accelerator: s.accelerator }));
         void bridge.globalShortcutsSet(list).catch(() => {
-            pushToast({ kind: "error", message: "Could not register global shortcuts." });
+            pushToast({ kind: "error", message: t("shortcut.failed") });
         });
     }, [shortcuts, pushToast]);
 

@@ -6,14 +6,15 @@
  * uninstalls all exercise the real store + bridge paths — without inventing any
  * processing. It is clearly data, not behaviour.
  */
+import { t } from "@/i18n";
 
 import type { DiscoverItem } from "@/core/effects/types";
 
 export const FALLBACK_DISCOVER: DiscoverItem[] = [
     {
         id: "pack-vintage-collection",
-        name: "Vintage Broadcast",
-        description: "Six tape-and-valve voices inspired by 1960s radio drama.",
+        get name() { return t("pack.vintage-collection.name"); },
+        get description() { return t("pack.vintage-collection.description"); },
         accent: "#B78A5B",
         icon: "tape",
         creator: "Vomic Labs",
@@ -33,8 +34,8 @@ export const FALLBACK_DISCOVER: DiscoverItem[] = [
     },
     {
         id: "pack-creature-voices",
-        name: "Creature Voices",
-        description: "Monster, demon and alien chains tuned for character work.",
+        get name() { return t("pack.creature-voices.name"); },
+        get description() { return t("pack.creature-voices.description"); },
         accent: "#D84F52",
         icon: "fang",
         creator: "Night Workshop",
@@ -54,8 +55,8 @@ export const FALLBACK_DISCOVER: DiscoverItem[] = [
     },
     {
         id: "pack-ai-narrator",
-        name: "AI Narrator",
-        description: "RVC checkpoint for a warm documentary narrator, with index file.",
+        get name() { return t("pack.ai-narrator.name"); },
+        get description() { return t("pack.ai-narrator.description"); },
         accent: "#5269E8",
         icon: "chip",
         creator: "Echo Systems",
@@ -75,8 +76,8 @@ export const FALLBACK_DISCOVER: DiscoverItem[] = [
     },
     {
         id: "pack-master-chain",
-        name: "Master Chain",
-        description: "Professional cleanup stack: denoise, EQ, compressor and limiter.",
+        get name() { return t("pack.master-chain.name"); },
+        get description() { return t("pack.master-chain.description"); },
         accent: "#4B6B8A",
         icon: "sliders",
         creator: "Studio Tools",
@@ -96,8 +97,8 @@ export const FALLBACK_DISCOVER: DiscoverItem[] = [
     },
     {
         id: "pack-cinematic-rooms",
-        name: "Cinematic Rooms",
-        description: "Eight convolution-style spaces from booth to cathedral.",
+        get name() { return t("pack.cinematic-rooms.name"); },
+        get description() { return t("pack.cinematic-rooms.description"); },
         accent: "#355C79",
         icon: "cathedral",
         creator: "Aural Spaces",
@@ -117,8 +118,8 @@ export const FALLBACK_DISCOVER: DiscoverItem[] = [
     },
     {
         id: "pack-retro-arcade",
-        name: "Retro Arcade",
-        description: "8-bit, glitch and cyber chains for game VO and streams.",
+        get name() { return t("pack.retro-arcade.name"); },
+        get description() { return t("pack.retro-arcade.description"); },
         accent: "#4FA84F",
         icon: "chip",
         creator: "Pixel Voice",

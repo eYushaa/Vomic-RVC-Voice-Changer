@@ -9,7 +9,9 @@
 import { create } from "zustand";
 import type { EffectCategory } from "@/core/effects/types";
 
+export type SidePanel = "voice" | "noise" | "effects" | "recordings";
 export type ViewName = "effects" | "recordings" | "voicelab" | "discover" | "settings";
+export type SettingsTab = "audio" | "appearance" | "ai" | "recording" | "shortcuts" | "server" | "privacy" | "extra";
 export type ThemeMode = "light" | "dark" | "system";
 export type CategoryFilter = EffectCategory | "all" | "favorites" | "downloaded";
 
@@ -54,6 +56,10 @@ interface AppState {
     searchQuery: string;
     setSearchQuery: (query: string) => void;
 
+    /** Panel that is open in the "Sidebar" layout. */
+    sidePanel: SidePanel | null;
+    setSidePanel: (panel: SidePanel | null) => void;
+
     /** Whether the AI Voice card shows its voices and settings. */
     aiVoiceOpen: boolean;
     setAiVoiceOpen: (open: boolean) => void;
@@ -91,6 +97,17 @@ interface AppState {
     setRecording: (recording: boolean) => void;
     setPaused: (paused: boolean) => void;
     setElapsedMs: (ms: number) => void;
+    /** A finished take is being written in its format. */
+    savingTake: boolean;
+    setSavingTake: (saving: boolean) => void;
+    /** The take that was just finished, on its way to the list or already there. */
+    newTake: { id: string; landed: boolean } | null;
+    setNewTake: (take: { id: string; landed: boolean } | null) => void;
+    /** The take that stands behind the microphone to be listened to. */
+    stageTake: string | null;
+    settingsTab: SettingsTab;
+    setSettingsTab: (tab: SettingsTab) => void;
+    setStageTake: (id: string | null) => void;
 
     /* virtual mic */
     virtualMic: VirtualMicStatus;
@@ -171,6 +188,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     setCategoryFilter: (filter) => set({ categoryFilter: filter }),
     searchQuery: "",
     setSearchQuery: (query) => set({ searchQuery: query }),
+    sidePanel: "voice",
+    setSidePanel: (sidePanel) => set({ sidePanel, aiVoiceOpen: sidePanel === "voice" }),
     aiVoiceOpen: false,
     setAiVoiceOpen: (open) => set({ aiVoiceOpen: open }),
 
@@ -202,6 +221,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     setRecording: (recording) => set({ isRecording: recording, isPaused: false, elapsedMs: recording ? get().elapsedMs : 0 }),
     setPaused: (paused) => set({ isPaused: paused }),
     setElapsedMs: (ms) => set({ elapsedMs: Math.max(0, ms) }),
+    savingTake: false,
+    setSavingTake: (savingTake) => set({ savingTake }),
+    newTake: null,
+    setNewTake: (newTake) => set({ newTake }),
+    stageTake: null,
+    settingsTab: "audio",
+    setSettingsTab: (settingsTab) => set({ settingsTab }),
+    setStageTake: (stageTake) => set({ stageTake }),
 
     virtualMic: "off",
     setVirtualMic: (status) => set({ virtualMic: status }),

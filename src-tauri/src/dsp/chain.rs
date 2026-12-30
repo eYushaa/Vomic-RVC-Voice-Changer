@@ -332,15 +332,9 @@ impl ChainEngine {
     pub fn process(&mut self, buf: &mut [f32]) {
         // Install a newly-built chain on a block boundary so the swap is atomic.
         if let Some(built) = self.build_pending().unwrap_or(None) {
-            let mut previous = self.active.take();
-            // An empty previous chain is a passthrough; there is nothing to
-            // fade away from, so drop it and swap instantly.
-            if let Some(prev) = &previous {
-                if prev.is_empty() {
-                    previous = None;
-                }
-            }
-            self.previous = previous;
+            // An empty chain ("No Effect") is faded from like any other: the
+            // voice was heard through it, and a sudden change would click.
+            self.previous = self.active.take();
             self.active = Some(built);
             self.fade = if self.previous.is_some() { 0.0 } else { 1.0 };
             self.switching = self.previous.is_some();
@@ -435,6 +429,30 @@ mod tests {
         let mut buf = vec![0.3f32; 128];
         chain.process(&mut buf, 1.0);
         assert!((buf[0] - 0.3).abs() < 1e-6);
+    }
+
+    #[test]
+    fn no_effect_changes_nothing_and_is_left_without_a_click() {
+        let mut eng = ChainEngine::new(48000.0, 256);
+        eng.queue_json("[]", 1.0);
+        for k in 0..40 {
+            let voice: Vec<f32> = (0..256).map(|i| ((k * 256 + i) as f32 * 0.07).sin()).collect();
+            let mut buf = voice.clone();
+            eng.process(&mut buf);
+            assert_eq!(buf, voice);
+        }
+
+        // The limiter starts with silence in its look-ahead.
+        eng.queue_json(&serde_json::to_string(&[gain_module()]).unwrap(), 1.0);
+        let mut last = 0.5f32;
+        for _ in 0..20 {
+            let mut buf = vec![0.5f32; 256];
+            eng.process(&mut buf);
+            for v in buf {
+                assert!((v - last).abs() < 0.05, "{last} {v}");
+                last = v;
+            }
+        }
     }
 
     #[test]

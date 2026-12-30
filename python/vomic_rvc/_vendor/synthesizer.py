@@ -693,14 +693,16 @@ class SineGen(nn.Module):
         rad += rand_ini
         return torch.sin(2 * np.pi * rad)
 
-    def forward(self, f0: torch.Tensor, upp: int, phase=0.0):
+    def forward(self, f0: torch.Tensor, upp: int, phase=0.0, grain=None):
         with torch.no_grad():
             f0_buf = f0.unsqueeze(-1)
             sine_waves = self._f02sine(f0_buf, upp, phase) * self.sine_amp
             uv = self._f02uv(f0_buf)
             uv = F.interpolate(uv.transpose(2, 1), scale_factor=float(upp), mode="nearest").transpose(2, 1)
             noise_amp = uv * self.noise_std + (1 - uv) * self.sine_amp / 3.0
-            noise = noise_amp * torch.randn_like(sine_waves)
+            if grain is None:
+                grain = torch.randn_like(sine_waves)
+            noise = noise_amp * grain.view(1, -1, 1).to(sine_waves)
             sine_waves = sine_waves * uv + noise
         return sine_waves, uv, noise
 
@@ -723,8 +725,8 @@ class SourceModuleHnNSF(nn.Module):
         self.l_linear = nn.Linear(harmonic_num + 1, 1)
         self.l_tanh = nn.Tanh()
 
-    def forward(self, x: torch.Tensor, upp: int = 1, phase=0.0):
-        sine_wavs, uv, _ = self.l_sin_gen(x, upp, phase)
+    def forward(self, x: torch.Tensor, upp: int = 1, phase=0.0, grain=None):
+        sine_wavs, uv, _ = self.l_sin_gen(x, upp, phase, grain)
         sine_wavs = sine_wavs.to(dtype=self.l_linear.weight.dtype)
         sine_merge = self.l_tanh(self.l_linear(sine_wavs))
         noise = torch.randn_like(uv) * self.sine_amp / 3.0
@@ -801,8 +803,9 @@ class GeneratorNSF(nn.Module):
         f0: torch.Tensor,
         g: Optional[torch.Tensor] = None,
         phase=0.0,
+        grain=None,
     ) -> torch.Tensor:
-        har_source, _, _ = self.m_source(f0, self.upp, phase)
+        har_source, _, _ = self.m_source(f0, self.upp, phase, grain)
         har_source = har_source.transpose(1, 2)
         x = self.conv_pre(x)
         if g is not None:
@@ -987,15 +990,18 @@ class _SynthesizerBase(nn.Module):
         noise: Optional[torch.Tensor] = None,
         phase=0.0,
         beyond: int = 0,
+        grain: Optional[torch.Tensor] = None,
     ):
         """Synthesise audio. ``tail`` decodes only the last ``tail`` frames
         (100 Hz); encoder and flow still see the full context, so streaming gets
         long context without paying for vocoding it again. ``beyond`` frames
         after those are context in the same way: seen, but not decoded.
 
-        A stream passes ``noise`` (the latent noise, shaped like the latent) and
+        A stream passes ``noise`` (the latent noise, shaped like the latent),
         ``phase`` (of the pitch oscillator at the first decoded frame, in
-        cycles), so that chunks which overlap in time render the same audio."""
+        cycles) and ``grain`` (the noise mixed into that oscillator, one value
+        per decoded sample), so that chunks which overlap in time render the
+        same audio."""
         def sample(mean):
             return torch.randn_like(mean) if noise is None else noise.to(mean)
 
@@ -1012,7 +1018,7 @@ class _SynthesizerBase(nn.Module):
                 z_dec, nsff0 = z_dec[:, :, :-beyond], nsff0[:, :-beyond]
             if tail is not None and tail < z_dec.shape[-1]:
                 z_dec, nsff0 = z_dec[:, :, -tail:], nsff0[:, -tail:]
-            o = self.dec(z_dec, nsff0, g=g, phase=phase)
+            o = self.dec(z_dec, nsff0, g=g, phase=phase, grain=grain)
             return o, x_mask, (z, z_p, m_p, logs_p)
         else:
             sid_arg = args[0]

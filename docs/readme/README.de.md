@@ -30,14 +30,31 @@ Für Discord, Spiele und Streams. 35 Effekte, ein Rauschfilter und eine Aufnahme
 <td width="50%" valign="top"><h3>🎧 Virtuelles Mikrofon</h3>Schicke die neue Stimme über VB-CABLE an Discord, OBS oder Spiele.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>⏺️ Aufnahme</h3>Nimm die veränderte Stimme, das Original oder beides als WAV auf.</td>
+<td width="50%" valign="top"><h3>⏺️ Aufnahme</h3>Nimm die veränderte Stimme, das Original oder beides als WAV, FLAC oder MP3 auf.</td>
 <td width="50%" valign="top"><h3>🔌 <a href="../API.md">Lokale API</a></h3>Bots, Spiele und Stream Decks können über HTTP und WebSocket Stimmen wechseln, live mithören und Dateien umwandeln.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><h3>🪟 Bleibt im Infobereich</h3>Schließe das Fenster, deine Stimme läuft weiter.</td>
 <td width="50%" valign="top"><h3>🔒 Privat</h3>Kein Konto, keine Cloud. Aufnahmen und Modelle bleiben auf deinem Computer.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><h3>🌍 Zehn Sprachen</h3>Deutsch, Englisch, Französisch, Türkisch, Russisch, Japanisch, Chinesisch, Arabisch, Persisch und Hebräisch.</td>
+<td width="50%" valign="top"><h3>🧭 Zwei Layouts</h3>Das klassische Fenster oder eine Seitenleiste mit Stimmen, Rauschfilter, Effekten und Aufnahmen.</td>
+</tr>
 </table>
+
+## 🆕 Neu in 2.0.2
+
+- Natürlichere KI-Stimme: Bei kurzen Chunks lag ein leises, roboterhaftes Surren unter der Stimme. Es ist weg.
+- Aufnahmen sind stereo und lassen sich als WAV, FLAC oder MP3 speichern.
+- Die App spricht zehn Sprachen und richtet sich nach deinem Computer.
+- Zwei Layouts: **Klassisch** oder **Seitenleiste** mit allem hinter Symbolen am linken Rand.
+- Klicke auf eine Wellenform oder ziehe darüber, um ab dieser Stelle zu hören. Eine fertige Aufnahme kann auch hinter dem Mikrofon zum Abspielen bereitstehen.
+- KI-Stimmen lassen sich löschen, und 21 neue Symbole helfen, sie zu unterscheiden.
+- Über das Symbol neben der Uhr schaltest du die **KI-Stimme** ein und aus und öffnest die Einstellungen.
+- Mehr Animationen, die sich abschalten lassen, und kein Stocken mehr beim Öffnen von Seiten und Bereichen.
+
+<p align="center"><img src="../images/sidebar.png" alt="Vomic" width="80%"></p>
 
 <details open>
 <summary><h2>📊 Echter Benchmark</h2></summary>
@@ -223,8 +240,8 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 | **Aufnahme** | ✅ | — |
 | **API für andere Programme** | ✅ | ✅ |
 | **Nutzung im Browser eines anderen Geräts** | — | ✅ |
-| **Sprachen der Oberfläche** | Englisch | 14 Sprachen |
-| **Download** | 39 MB, dazu 3,3 GB für KI-Stimmen | 11 MB, dazu 360 MB |
+| **Sprachen der Oberfläche** | 10 Sprachen | 14 Sprachen |
+| **Download** | 40 MB, dazu 3,3 GB für KI-Stimmen | 11 MB, dazu 360 MB |
 | **Lizenz** | MIT | MIT |
 
 <sub>„—“ bedeutet, dass die Dokumentation des Programms es nicht erwähnt.</sub>
@@ -243,7 +260,7 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 
 ## 🚀 Installation
 
-1. Lade `Vomic_2.0.1_x64-setup.exe` unter [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) herunter und starte die Datei. Administratorrechte sind nicht nötig. Die Datei ist nicht signiert, daher kann Windows eine Warnung anzeigen.
+1. Lade `Vomic_2.0.2_x64-setup.exe` unter [Releases](https://github.com/eYushaa/Vomic-RVC-Voice-Changer/releases) herunter und starte die Datei. Administratorrechte sind nicht nötig. Die Datei ist nicht signiert, daher kann Windows eine Warnung anzeigen.
 2. Starte Vomic. Eine kurze Tour zeigt dir alles Wichtige.
 
 ## 📖 So benutzt du es
@@ -251,28 +268,28 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 ### 🎙️ Erste Schritte
 
 1. Wähle unten links dein Mikrofon und sprich. Die Pegelanzeige sollte sich bewegen.
-2. Klicke in der Liste auf einen Effekt, er wirkt sofort. **Intensity** bestimmt die Stärke, **Advanced** öffnet die Details.
+2. Klicke in der Liste auf einen Effekt, er wirkt sofort. **Intensität** bestimmt die Stärke, **Erweitert** öffnet die Details.
 3. Um dich selbst zu hören, setze Kopfhörer auf und klicke unten rechts auf das Kopfhörersymbol.
-4. Schalte **Noise filter** ein, wenn Lüfter, Tastatur oder Raumgeräusche zu hören sind. Eine niedrige Stärke lässt deine Stimme am natürlichsten.
+4. Schalte den **Rauschfilter** ein, wenn Lüfter, Tastatur oder Raumgeräusche zu hören sind. Eine niedrige Stärke lässt deine Stimme am natürlichsten.
 
 ### 🎭 Mit einer KI-Stimme sprechen
 
 <p align="center"><img src="../images/ai-voice.png" alt="Mit einer KI-Stimme sprechen" width="80%"></p>
 
-1. Für KI-Stimmen öffnest du die Karte **AI Voice** und klickst einmal auf **Set up AI Voice**. Mit einer NVIDIA-Karte werden etwa 3,3 GB geladen.
-2. Klicke auf **Add voice** und wähle ein RVC-Modell. Liegt eine `.index`-Datei daneben, findet Vomic sie von selbst.
+1. Für KI-Stimmen öffnest du die Karte **KI-Stimme** und klickst einmal auf **KI-Stimme einrichten**. Mit einer NVIDIA-Karte werden etwa 3,3 GB geladen.
+2. Klicke auf **Stimme hinzufügen** und wähle ein RVC-Modell. Liegt eine `.index`-Datei daneben, findet Vomic sie von selbst.
 3. Schalte die Karte ein und sprich. Sie zeigt an, wie viele Millisekunden die Stimme hinter dir liegt.
-4. Ändere **Pitch**, bis die Stimme natürlich klingt. Darüber kannst du jeden Effekt aus der Liste legen.
+4. Ändere die **Tonhöhe**, bis die Stimme natürlich klingt. Darüber kannst du jeden Effekt aus der Liste legen.
 
 | Einstellung | Wirkung |
 | :-- | :-- |
-| **Pitch** | In Halbtönen. Von tief zu hoch etwa +12, umgekehrt etwa −12 ausprobieren. |
-| **Likeness** | Bringt den Klang näher an die Stimme, mit der das Modell trainiert wurde. Braucht eine `.index`-Datei. |
-| **Chunk** | 10 hat die geringste Verzögerung. Stockt die Stimme, nimm 20 oder 40. |
-| **Pitch detection (F0)** | RMVPE ist am genauesten, FCPE belastet die Grafikkarte am wenigsten. Harvest und CREPE eignen sich nur für lange Blöcke. |
-| **Precision** | FP16 ist schneller und klingt gleich. |
-| **Protect consonants** | Hält Atem und Laute wie „s“ und „t“ natürlich. Wirkt zusammen mit einer `.index`-Datei. |
-| **Look-ahead** | Mehr klingt glatter, erhöht aber die Verzögerung. |
+| **Tonhöhe** | In Halbtönen. Von tief zu hoch etwa +12, umgekehrt etwa −12 ausprobieren. |
+| **Ähnlichkeit** | Bringt den Klang näher an die Stimme, mit der das Modell trainiert wurde. Braucht eine `.index`-Datei. |
+| **Block** | 10 hat die geringste Verzögerung. Stockt die Stimme, nimm 20 oder 40. |
+| **Tonhöhenerkennung (F0)** | RMVPE ist am genauesten, FCPE belastet die Grafikkarte am wenigsten. Harvest und CREPE eignen sich nur für lange Blöcke. |
+| **Genauigkeit** | FP16 ist schneller und klingt gleich. |
+| **Konsonanten schützen** | Hält Atem und Laute wie „s“ und „t“ natürlich. Wirkt zusammen mit einer `.index`-Datei. |
+| **Vorausschau** | Mehr klingt glatter, erhöht aber die Verzögerung. |
 
 ### 🎧 Discord, OBS und Spiele
 
@@ -290,16 +307,18 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 <p align="center"><img src="../images/recordings.png" alt="Aufnehmen" width="80%"></p>
 
 - Klicke zum Starten auf den roten Knopf und zum Beenden noch einmal.
-- Unter **Recordings** kannst du Aufnahmen abspielen, umbenennen, markieren, kürzen, exportieren und löschen.
-- Soll auch deine unveränderte Stimme gespeichert werden, schalte unter *Settings → Recording* **Also keep original** ein.
+- Unter **Aufnahmen** kannst du Aufnahmen abspielen, umbenennen, markieren, kürzen, exportieren und löschen.
+- Klicke auf eine Wellenform oder ziehe darüber, um ab dieser Stelle zu hören.
+- Was nach dem Stoppen passiert, bestimmst du: *Einstellungen → Aufnahme* → **Nach der Aufnahme**.
+- Soll auch deine unveränderte Stimme gespeichert werden, schalte unter *Einstellungen → Aufnahme* **Original behalten** ein.
 
 ### 🎛️ Eigene Effekte bauen
 
 <p align="center"><img src="../images/voice-lab.png" alt="Eigene Effekte bauen" width="80%"></p>
 
-1. Öffne **Voice Lab** und klicke auf **New preset**.
-2. Mit **Add module** fügst du Bausteine wie Echo, Tonhöhe oder Equalizer hinzu. Die Pfeile ändern die Reihenfolge.
-3. Mit **Original** und **Processed** vergleichst du beides beim Sprechen.
+1. Öffne das **Stimmlabor** und klicke auf **Neues Preset**.
+2. Mit **Modul hinzufügen** fügst du Bausteine wie Echo, Tonhöhe oder Equalizer hinzu. Die Pfeile ändern die Reihenfolge.
+3. Mit **Original** und **Bearbeitet** vergleichst du beides beim Sprechen.
 
 ### ⌨️ Tastenkürzel
 
@@ -313,7 +332,7 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Push-to-Talk |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Einstellungen öffnen |
 
-Ändern kannst du sie unter *Settings → Shortcuts*.
+Ändern kannst du sie unter *Einstellungen → Tastenkürzel*.
 
 ### 🩹 Wenn etwas nicht klappt
 
@@ -321,7 +340,7 @@ Vomic lief mit FP16. w-okada läuft auf dieser Karte nur mit FP32. Die Texte hat
 - **Die Pegelanzeige bewegt sich nicht.** Erlaube Desktop-Apps in Windows den Zugriff unter *Einstellungen → Datenschutz und Sicherheit → Mikrofon*.
 - **Die KI-Stimme stockt.** Wähle einen längeren Block (Chunk), stelle die Genauigkeit auf FP16 und schließe andere Programme, die die Grafikkarte nutzen.
 - **Ich höre ein Echo.** Benutze Kopfhörer oder schalte das Mithören aus.
-- **Vomic läuft nach dem Schließen weiter.** Das ist Absicht. Klicke mit der rechten Maustaste auf das Symbol neben der Uhr und wähle **Quit**.
+- **Vomic läuft nach dem Schließen weiter.** Das ist Absicht. Klicke mit der rechten Maustaste auf das Symbol neben der Uhr und wähle **Beenden**.
 
 ## 🤝 Verantwortungsvoll nutzen
 

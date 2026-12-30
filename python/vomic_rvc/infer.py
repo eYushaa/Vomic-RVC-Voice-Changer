@@ -21,6 +21,7 @@ backend (see :mod:`vomic_rvc.pipeline`) rather than calling this module.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Optional
 
 from vomic_rvc import awake
@@ -383,6 +384,7 @@ class RvcInferencer:
         ahead = held - fade
         # Chunks share noise and pitch phase, so they are nearly aligned already.
         search = sr // 500
+        beside = sr // 200  # what the bands of a fade are told apart with
         need = n + search + held
 
         # Window length in 20 ms feature frames. It is the same for every chunk,
@@ -401,7 +403,9 @@ class RvcInferencer:
                 for net in self._live.values():
                     net.restart()
             history = _fit(st.history if goes_on else audio[:0], window)
-            st = _Stream(rate=sr, history=history, overlap=st.overlap if goes_on else None)
+            st = _Stream(rate=sr, history=history)
+            if goes_on:
+                st.overlap, st.offset = self._stream.overlap, self._stream.offset
             self._stream = st
         known = st.history[: max(0, window - len(better))]
         st.history = np.concatenate([known, better, audio])[-window:]
@@ -409,24 +413,30 @@ class RvcInferencer:
         st.x16 = x16 = _advance_16k(st.x16, st.history, changed, sr, frames20 * CONTENT_HOP)
         # 50 ms of extra decoded audio absorbs the vocoder's edge effects.
         tail = min(int(np.ceil(need / sr * 100.0)) + 5, frames20 * 2)
-        raw = self._synthesise_live(x16, params, tail, n * 100 / sr)
+        join = (held + (search - fade) / 2) * 100 / sr
+        raw = self._synthesise_live(x16, params, tail, n * 100 / sr, join)
         tail_len = int(round(tail * sr / 100.0))
         out = _fit(rs.resample_cubic(raw, self._models.sample_rate, sr), tail_len)
         # What is used, and before it as much as the loudness meter looks back.
         out = out[-min(tail_len, need + sr // 50 + 1) :]
         out = _match_dynamics(st.history[-len(out) :], out, sr, params.rms_mix_rate)
-        seg = out[len(out) - need : len(out) - ahead]
+        start = len(out) - need
 
         ramp = np.sin(0.5 * np.pi * (np.arange(fade) + 0.5) / fade).astype(np.float32) ** 2
-        offset = 0
-        if st.overlap is not None and len(st.overlap) == fade:
-            offset = _sola_offset(seg[: fade + search], st.overlap)
-            seg = seg[offset:].copy()
-            seg[:fade] = seg[:fade] * ramp + st.overlap * (1.0 - ramp)
+        if st.overlap is not None and len(st.overlap) == fade + 2 * beside:
+            old = st.overlap[beside:-beside]
+            st.offset = _sola_offset(out[start : start + fade + search], old, st.offset)
+            start += st.offset
+            seg = out[start : start + n].copy()
+            joined = _blend(st.overlap, out[start - beside : start + fade + beside], ramp, sr)
         else:
-            seg = seg.copy()
-            seg[:fade] *= ramp
-        st.overlap = seg[n : n + fade].copy()
+            st.offset = search // 2
+            start += st.offset
+            seg = out[start : start + n].copy()
+            joined = out[start : start + fade] * ramp
+        seg[:fade] = joined[:n]
+        after = out[start + n - beside : start + n + fade + beside]
+        st.overlap = np.pad(after, (0, fade + 2 * beside - len(after)))
 
         lead = awake.lead_for(params.chunk_ms)
         if self._awake is not None and lead:
@@ -546,8 +556,9 @@ class RvcInferencer:
                 )
         return audio.squeeze().float().cpu().numpy()
 
-    def _synthesise_live(self, x16, params: ConvertParams, tail: int, hop: float):  # type: ignore[no-untyped-def]
-        """:meth:`_synthesise` for a stream: ``hop`` new 10 ms frames per call.
+    def _synthesise_live(self, x16, params: ConvertParams, tail: int, hop: float, join: float):  # type: ignore[no-untyped-def]
+        """:meth:`_synthesise` for a stream: ``hop`` new 10 ms frames per call,
+        of which the next one is joined on ``join`` frames before the end.
 
         Uses a recorded network of exactly this size (:mod:`vomic_rvc.live`).
         Pitch methods other than RMVPE and FCPE, and chunks that are not a whole
@@ -556,23 +567,23 @@ class RvcInferencer:
         tracker = getattr(self._f0, "_model", None)
         if hop != int(hop) or (self._models.use_f0 and not hasattr(tracker, "pitch")):
             return self._synthesise(x16, params, tail=tail)
-        net = self._live_net(tracker, len(x16) // 160, tail, int(hop), params.filter_radius)
+        net = self._live_net(tracker, len(x16) // 160, tail, int(hop), params.filter_radius, join)
         return net.run(
             x16, 2.0 ** (params.transpose / 12.0), params.index_rate, params.protect
         )
 
-    def _live_net(self, tracker, frames: int, tail: int, hop: int, radius: int):  # type: ignore[no-untyped-def]
+    def _live_net(self, tracker, frames: int, tail: int, hop: int, radius: int, join: float):  # type: ignore[no-untyped-def]
         from vomic_rvc.live import LiveNet, StreamState, pitch_window
 
         median = radius if radius % 2 else radius - 1
-        key = (id(tracker), frames, tail, hop, median)
+        key = (id(tracker), frames, tail, hop, median, join)
         net = self._live.pop(key, None)
         if net is None:
             if self._live_state is None:
                 self._live_state = StreamState(self._models)
             net = LiveNet(
                 self._models, tracker, self._live_state,
-                frames=frames, tail=tail, hop=hop, median=median,
+                frames=frames, tail=tail, hop=hop, median=median, join=join,
                 f0_frames=pitch_window(hop, getattr(tracker, "context", F0_CONTEXT_FRAMES)),
             )
             self._live_pool = net.record(self._live_pool)
@@ -613,7 +624,8 @@ class _Stream:
 
     rate: int
     history: object  # the last ``window`` input samples
-    overlap: object = None  # synthesized audio awaiting the next crossfade
+    overlap: object = None  # synthesized audio around the next crossfade
+    offset: int = 0  # where in the search range the last chunk was joined on
     x16: object = None  # ``history`` at the content encoder's rate
 
 
@@ -652,14 +664,54 @@ def _fit(x, length: int, at_end: bool = False):  # type: ignore[no-untyped-def]
     return np.pad(x, (0, pad) if at_end else (pad, 0))
 
 
-def _sola_offset(head, overlap) -> int:  # type: ignore[no-untyped-def]
-    """Shift at which ``head`` lines up best with the previous overlap."""
+def _sola_offset(head, overlap, last: int) -> int:  # type: ignore[no-untyped-def]
+    """Shift at which ``head`` lines up with the previous overlap.
+
+    Usually it does where the ``last`` chunk did. Another place is taken only if
+    it fits clearly better: what fits the low tones by a hair is off by half a
+    wave for the treble, and moving 50 times a second makes the voice rough.
+    """
     import numpy as np  # noqa: WPS433
 
     fade = len(overlap)
     corr = np.correlate(head, overlap, mode="valid")
     energy = np.cumsum(np.concatenate([[0.0], np.asarray(head, dtype=np.float64) ** 2]))
-    return int(np.argmax(corr / np.sqrt(energy[fade:] - energy[:-fade] + 1e-8)))
+    fit = corr / np.sqrt((energy[fade:] - energy[:-fade] + 1e-8) * (float(np.dot(overlap, overlap)) + 1e-8))
+    best = int(np.argmax(fit))
+    return last if last < len(fit) and fit[last] > fit[best] - 0.1 else best
+
+
+@lru_cache(maxsize=16)
+def _bands(length: int, rate: int):  # type: ignore[no-untyped-def]
+    """Shares of five bands in every frequency; they add up to one."""
+    import numpy as np  # noqa: WPS433
+
+    hertz = np.fft.rfftfreq(length, 1.0 / rate)
+    edges = np.array([1200.0, 2500.0, 5000.0, 9000.0])[:, None]
+    above = 1.0 / (1.0 + np.exp(-(hertz - edges) / (0.06 * edges)))
+    steps = np.concatenate([np.ones((1, len(hertz))), above, np.zeros((1, len(hertz)))])
+    return (steps[:-1] - steps[1:]).astype(np.float32)
+
+
+def _blend(old, new, ramp, rate: int):  # type: ignore[no-untyped-def]
+    """Fade from ``old`` to ``new``; both reach a little beyond ``ramp``.
+
+    Two renders of the same moment are alike in the low tones but less so in the
+    treble, and a fade between unlike sounds dips in the middle. With 10 ms
+    chunks that is a flutter at 100 Hz: a buzz under the voice. So every band
+    gets back what it loses.
+    """
+    import numpy as np  # noqa: WPS433
+    from scipy.fft import irfft, rfft  # noqa: WPS433
+
+    beside = (len(old) - len(ramp)) // 2
+    share = _bands(len(old), rate)
+    parts = irfft(rfft(np.stack([old, new]))[:, None] * share, len(old))
+    a, b = parts[..., beside : beside + len(ramp)]
+    alike = (a * b).sum(axis=1) / np.sqrt((a**2).sum(axis=1) * (b**2).sum(axis=1) + 1e-12)
+    alike = np.clip(alike, 0.0, 1.0)[:, None]
+    power = ramp**2 + (1.0 - ramp) ** 2 + 2.0 * alike * ramp * (1.0 - ramp)
+    return ((a * (1.0 - ramp) + b * ramp) / np.sqrt(power)).sum(axis=0).astype(np.float32)
 
 
 def _quiet_cuts(x, part: int, hop: int) -> list:  # type: ignore[no-untyped-def]

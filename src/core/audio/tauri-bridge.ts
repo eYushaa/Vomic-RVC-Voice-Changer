@@ -225,7 +225,10 @@ export const bridge = {
     getSettings: (): Promise<string> => call("get_settings"),
     putSettings: (json: string): Promise<void> => call("put_settings", { json }),
 
-    pickDirectory: (): Promise<string | null> => call("pick_directory"),
+    pickDirectory: (title: string): Promise<string | null> => call("pick_directory", { title }),
+    /** The menu next to the clock. `voice`: whether the AI voice is on, or `null` when there is none to switch. */
+    setTray: (texts: { open: string; voice: string; settings: string; quit: string }, voice: boolean | null): Promise<void> =>
+        call("set_tray", { texts, voice }),
     revealInFolder: (path: string): Promise<void> => call("reveal_in_folder", { path }),
     openUrl: (url: string): Promise<void> => call("open_url", { url }),
     appPaths: (): Promise<Record<string, string>> => call("app_paths"),
@@ -269,4 +272,5 @@ export interface VomicEventMap {
     [VOMIC_EVENTS.shortcut]: ShortcutEvent;
     [VOMIC_EVENTS.setup]: SetupProgress;
     [VOMIC_EVENTS.api]: ApiRequest;
+    [VOMIC_EVENTS.tray]: "voice" | "settings";
 }

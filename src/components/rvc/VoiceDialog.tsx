@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
-import { EffIcon, IconClose, effectIcons } from "@/components/icons";
+import { t } from "@/i18n";
+import { EffIcon, ICON_CHOICES, IconClose } from "@/components/icons";
 import { Field, Modal } from "@/components/ui";
 import { bridge } from "@/core/audio/tauri-bridge";
 import type { EffectIconName, RvcModel, VoiceLook } from "@/core/effects/types";
 
-const ICONS = Object.keys(effectIcons) as EffectIconName[];
 const line = "rounded-[var(--vm-radius-control)] border border-[var(--vm-line-strong)] px-3 no-drag";
 
 /** File name of a path; Vomic's own copies carry the voice's id in front. */
 function fileName(path: string): string {
     const name = path.split(/[\\/]/).pop() ?? path;
     const own = name.replace(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-?/, "");
-    return own === ".index" ? "Added" : own;
+    return own === ".index" ? t("ai.file.added") : own;
 }
 
 async function pickFile(title: string, name: string, extensions: string[]): Promise<string | null> {
@@ -20,31 +20,31 @@ async function pickFile(title: string, name: string, extensions: string[]): Prom
     return typeof picked === "string" && picked ? picked : null;
 }
 
-function FileRow({ label, path, onChoose, onClear }: {
-    label: string;
+function FileRow({ kind, path, onChoose, onClear }: {
+    kind: "model" | "index";
     path: string | null;
     onChoose: () => void;
     onClear?: () => void;
 }) {
     return (
-        <Field label={label}>
+        <Field label={t(`ai.file.${kind}`)}>
             <div className="flex items-center gap-2">
                 <button
                     type="button"
-                    aria-label={`Choose ${label.toLowerCase()}`}
+                    aria-label={t(`ai.file.${kind}.choose`)}
                     title={path ? fileName(path) : undefined}
                     onClick={onChoose}
-                    className={`${line} flex h-9 min-w-0 flex-1 items-center justify-between gap-3 text-left`}
+                    className={`${line} flex h-9 min-w-0 flex-1 items-center justify-between gap-3 text-start`}
                 >
                     <span className={`truncate ${path ? "text-ink" : "text-ink-3"}`} style={{ fontSize: "var(--vm-fs-desc)" }}>
-                        {path ? fileName(path) : "None"}
+                        {path ? fileName(path) : t("common.none")}
                     </span>
                     <span className="shrink-0 text-ink-2" style={{ fontSize: "var(--vm-fs-micro)" }}>
-                        Choose
+                        {t("common.choose")}
                     </span>
                 </button>
                 {path && onClear && (
-                    <button type="button" className="vomic-iconbtn no-drag" aria-label={`Remove ${label.toLowerCase()}`} onClick={onClear}>
+                    <button type="button" className="vomic-iconbtn no-drag" aria-label={t("ai.file.index.remove")} onClick={onClear}>
                         <IconClose width={14} height={14} />
                     </button>
                 )}
@@ -66,7 +66,7 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
     const [modelPath, setModelPath] = useState<string | null>(null);
     const [indexPath, setIndexPath] = useState(voice?.indexPath ?? null);
     const [name, setName] = useState(voice?.name ?? "");
-    const [icon, setIcon] = useState<EffectIconName>(voice?.icon ?? "circuit");
+    const [icon, setIcon] = useState<EffectIconName>(voice?.icon ?? "mic");
     const [saving, setSaving] = useState(false);
     // What was typed or chosen by hand is not replaced by what a file suggests.
     const typed = useRef(false);
@@ -77,7 +77,7 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
     const ready = !saving && name.trim() !== "" && (voice !== null || modelPath !== null);
 
     const chooseModel = async () => {
-        const path = await pickFile("Choose model", "RVC model", ["pth", "pt", "bin"]);
+        const path = await pickFile(t("ai.file.model.choose"), "RVC model", ["pth", "pt", "bin"]);
         if (!path) return;
         wanted.current = path;
         setModelPath(path);
@@ -88,7 +88,7 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
         if (wanted.current === path && !chosen.current) setIndexPath(found);
     };
     const chooseIndex = async () => {
-        const path = await pickFile("Choose index", "RVC index", ["index"]);
+        const path = await pickFile(t("ai.file.index.choose"), "RVC index", ["index"]);
         if (!path) return;
         chosen.current = true;
         setIndexPath(path);
@@ -108,11 +108,11 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
         <Modal
             open
             onClose={close}
-            title={voice ? "Edit voice" : "Add voice"}
+            title={voice ? t("ai.voice.editTitle") : t("ai.voice.addTitle")}
             footer={
                 <>
                     <button type="button" className="px-3 py-1.5 text-ink-2 hover:text-ink no-drag" disabled={saving} onClick={close}>
-                        Cancel
+                        {t("common.cancel")}
                     </button>
                     <button
                         type="submit"
@@ -121,7 +121,7 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
                         className="rounded-[var(--vm-radius-control)] px-4 py-1.5 text-[var(--vm-accent-ink)] no-drag disabled:opacity-50"
                         style={{ background: "var(--vm-accent)" }}
                     >
-                        {voice ? (saving ? "Saving…" : "Save") : saving ? "Adding…" : "Add"}
+                        {voice ? (saving ? t("common.saving") : t("common.save")) : saving ? t("common.adding") : t("common.add")}
                     </button>
                 </>
             }
@@ -134,9 +134,9 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
                     void save();
                 }}
             >
-                {!voice && <FileRow label="Model" path={modelPath} onChoose={() => void chooseModel()} />}
+                {!voice && <FileRow kind="model" path={modelPath} onChoose={() => void chooseModel()} />}
                 <FileRow
-                    label="Index"
+                    kind="index"
                     path={indexPath}
                     onChoose={() => void chooseIndex()}
                     onClear={() => {
@@ -144,9 +144,9 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
                         setIndexPath(null);
                     }}
                 />
-                <Field label="Name">
+                <Field label={t("common.name")}>
                     <input
-                        aria-label="Name"
+                        aria-label={t("common.name")}
                         value={name}
                         maxLength={60}
                         spellCheck={false}
@@ -158,9 +158,9 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
                         style={{ fontSize: "var(--vm-fs-desc)" }}
                     />
                 </Field>
-                <Field label="Icon">
-                    <div className="grid grid-cols-7 gap-1.5" role="radiogroup" aria-label="Icon">
-                        {ICONS.map((key) => {
+                <Field label={t("common.icon")}>
+                    <div className="grid grid-cols-7 gap-1.5" role="radiogroup" aria-label={t("common.icon")}>
+                        {ICON_CHOICES.map((key) => {
                             const selected = key === icon;
                             return (
                                 <button
@@ -177,7 +177,7 @@ export function VoiceDialog({ voice, onClose, onSave }: VoiceDialogProps) {
                                         color: selected ? "var(--vm-accent-ink)" : "var(--vm-ink-2)",
                                     }}
                                 >
-                                    <EffIcon name={key} width={18} height={18} />
+                                    <EffIcon name={key} width={23} height={23} />
                                 </button>
                             );
                         })}

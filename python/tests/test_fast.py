@@ -64,6 +64,17 @@ def test_fast_synthesizer_is_the_same(cls, resblock):
 
 
 @pytest.mark.parametrize("quick", [False, True])
+def test_given_noise_makes_two_renders_the_same(quick):
+    net = _small(SynthesizerTrnMs768NSFsid, "1")
+    if quick:
+        fast.accelerate_synthesizer(net)
+    args = (torch.randn(1, 16, 20), torch.zeros(1, 20))  # unvoiced: noise only
+    g, grain = torch.zeros(1, 8, 1), torch.randn(20, 160)
+    a, b, c = (net.dec(*args, g=g, grain=n) for n in (grain, grain, None))
+    assert torch.equal(a, b) and not torch.equal(a, c)
+
+
+@pytest.mark.parametrize("quick", [False, True])
 def test_frames_beyond_the_decoded_ones_are_only_context(quick):
     net = _small(SynthesizerTrnMs768NSFsid, "1")
     if quick:

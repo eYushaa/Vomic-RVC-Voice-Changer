@@ -181,6 +181,7 @@ pub fn run() {
             commands::settings::get_settings,
             commands::settings::put_settings,
             commands::settings::pick_directory,
+            commands::settings::set_tray,
             commands::settings::reveal_in_folder,
             commands::settings::open_url,
             commands::settings::app_paths,

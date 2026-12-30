@@ -15,6 +15,7 @@
  * smoothing/aggregation behaviour is verifiable without a real audio device.
  */
 
+import { t } from "@/i18n";
 import type { AudioAnalysisSnapshot, DeviceList } from "./types";
 import { VOMIC_EVENTS, type RecordingEvent, type PerfStats, type ModelLoadProgress } from "./types";
 import { bridge, isTauri, subscribe, type AudioStartConfig, type UnlistenFn } from "./tauri-bridge";
@@ -259,7 +260,7 @@ export class WebAudioEngine implements AudioEngine {
     async start(): Promise<void> {
         if (this.running()) return;
         if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-            throw new Error("Microphone capture is not available in this environment.");
+            throw new Error(t("mic.unsupported"));
         }
         this.stream = await navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },

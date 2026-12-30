@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./motion.css";
 
 @tailwind base;
 @tailwind components;
@@ -111,22 +112,22 @@
         z-index: var(--vm-z-bg);
         pointer-events: none;
         opacity: var(--vm-grain-opacity);
-        background-image: var(--vm-grain-image);
+        /* Plain dots, no blend mode: blending the whole window on every frame
+           takes time from the graphics card that AI Voice needs. */
+        background-image: var(--vm-grain-dark);
         background-size: 180px 180px;
-        mix-blend-mode: multiply;
     }
 
     [data-theme="dark"] .vomic-grain {
-        mix-blend-mode: screen;
-        opacity: var(--vm-grain-opacity);
+        background-image: var(--vm-grain-light);
     }
 
     .vomic-ambient {
         position: absolute;
         inset: 0;
-        z-index: var(--vm-z-ambient);
+        z-index: var(--vm-z-bg);
         pointer-events: none;
-        background: radial-gradient(62% 58% at 72% 46%,
+        background: radial-gradient(62% 58% at var(--vm-ambient-x, 72%) 46%,
                 rgb(var(--vm-accent-rgb) / 0.16) 0%,
                 rgb(var(--vm-accent-rgb) / 0.05) 42%,
                 transparent 72%);
@@ -170,6 +171,12 @@
         letter-spacing: var(--vm-track-tech);
         font-variant-numeric: tabular-nums;
         color: var(--vm-ink-2);
+    }
+
+    /* Numbers and names of files keep their order in a right-to-left language. */
+    .vomic-tech,
+    .tabular {
+        unicode-bidi: plaintext;
     }
 
     .vomic-hairline {
@@ -276,7 +283,7 @@
     .vomic-device-trigger {
         border-radius: var(--vm-radius-small);
         padding: 3px 6px 3px 7px;
-        margin-left: -7px;
+        margin-inline-start: -7px;
         color: var(--vm-ink);
         font-size: var(--vm-fs-desc);
         font-weight: 450;

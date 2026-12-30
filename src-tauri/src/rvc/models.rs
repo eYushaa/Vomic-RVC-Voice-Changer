@@ -179,7 +179,7 @@ pub fn import(
         name: stem.clone(),
         description: String::new(),
         accent: "#6D6AE0".into(),
-        icon: "circuit".into(),
+        icon: "mic".into(),
         width: 0.7,
         created_at: now.clone(),
         updated_at: now,
@@ -193,6 +193,22 @@ pub fn import(
         tags: Vec::new(),
         favorite: false,
     })
+}
+
+/// Delete a voice's files, but only Vomic's own copies.
+pub fn remove(model: &RvcModel, models_dir: &Path) -> Result<()> {
+    for path in model.index_path.iter().chain([&model.model_path]).map(Path::new) {
+        if !path.starts_with(models_dir) {
+            continue;
+        }
+        match std::fs::remove_file(path) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+                return Err(VomicError::Rvc(format!("Could not delete \"{}\": {e}", model.name)));
+            }
+            _ => {}
+        }
+    }
+    Ok(())
 }
 
 /// Validate a stored model's integrity against a known digest.
@@ -261,6 +277,29 @@ mod tests {
         assert!(import(&src, Some(&text), &models, None).is_err());
         assert!(import(&src, Some(&tmp.join("gone.index")), &models, None).is_err());
         assert_eq!(std::fs::read_dir(&models).unwrap().count(), before);
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn deleting_a_voice_leaves_the_files_it_came_from() {
+        let tmp = std::env::temp_dir().join(format!("vomic-test-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&tmp).unwrap();
+        let (src, index, models) = (tmp.join("voice.pth"), tmp.join("voice.index"), tmp.join("models"));
+        std::fs::write(&src, b"x").unwrap();
+        std::fs::write(&index, index_bytes(b"IwFl", 9)).unwrap();
+        let voice = import(&src, Some(&index), &models, None).unwrap();
+        let other = import(&src, None, &models, None).unwrap();
+
+        remove(&voice, &models).unwrap();
+        assert!(!Path::new(&voice.model_path).exists());
+        assert!(!Path::new(voice.index_path.as_ref().unwrap()).exists());
+        assert!(src.exists() && index.exists() && Path::new(&other.model_path).exists());
+        remove(&voice, &models).unwrap(); // already gone is fine
+
+        // A file outside of Vomic's folder is not its to delete.
+        let foreign = RvcModel { model_path: src.to_string_lossy().to_string(), ..other };
+        remove(&foreign, &models).unwrap();
+        assert!(src.exists());
         let _ = std::fs::remove_dir_all(&tmp);
     }
 

@@ -24,7 +24,8 @@ use crate::audio::engine::RecBlock;
 use crate::error::{Result, VomicError};
 use crate::events;
 use crate::recording::waveform::{self, PeakAccumulator};
-use crate::recording::writer::{self, WavSink};
+use crate::recording::convert::{convert, Target};
+use crate::recording::writer::WavSink;
 use crate::types::{
     AudioFormat, RecordSource, RecorderState, RecordingEvent, RecordingMeta, RecordingOptions,
 };
@@ -35,6 +36,10 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tauri::AppHandle;
+
+/// Every file is stereo, with the voice at the same level on both sides: some
+/// players and editors put a mono file on the left side only.
+const CHANNELS: u16 = 2;
 
 /// Shared control surface for the recorder.
 struct RecState {
@@ -163,42 +168,31 @@ impl Recorder {
         let want_dry = matches!(opts.source, RecordSource::Original | RecordSource::Both);
         let want_wet = matches!(opts.source, RecordSource::Processed | RecordSource::Both);
 
-        // WAV is the only natively encodable container in this build; fall back
-        // to WAV (with the correct extension) instead of failing silently.
-        let write_format = if writer::is_supported(opts.format) {
-            opts.format
-        } else {
-            AudioFormat::Wav
-        };
-        let base = if opts.format == write_format {
-            target.clone()
-        } else {
-            target.with_extension(write_format.extension())
-        };
-        let ext = write_format.extension();
+        // The take is a WAV until it is finished; [`deliver`] makes the rest of it.
+        let base = target;
         let stem = base
             .file_stem()
             .map(|s| s.to_string_lossy().to_string())
             .unwrap_or_else(|| "recording".into());
-        let dry_path = base.with_file_name(format!("{stem}-original.{ext}"));
+        let dry_path = base.with_file_name(format!("{stem}-original.wav"));
 
         // Build only the sinks the take needs. `Both` → two files; otherwise one.
         let (primary_path, original_path, wet_sink, dry_sink) = match (want_wet, want_dry) {
             (true, true) => (
                 base.clone(),
                 Some(dry_path.clone()),
-                Some(WavSink::create(&base, opts.sample_rate, 1, opts.bit_depth)?),
+                Some(WavSink::create(&base, opts.sample_rate, CHANNELS, opts.bit_depth)?),
                 Some(WavSink::create(
                     &dry_path,
                     opts.sample_rate,
-                    1,
+                    CHANNELS,
                     opts.bit_depth,
                 )?),
             ),
             (true, false) => (
                 base.clone(),
                 None,
-                Some(WavSink::create(&base, opts.sample_rate, 1, opts.bit_depth)?),
+                Some(WavSink::create(&base, opts.sample_rate, CHANNELS, opts.bit_depth)?),
                 None,
             ),
             (false, true) => (
@@ -208,7 +202,7 @@ impl Recorder {
                 Some(WavSink::create(
                     &dry_path,
                     opts.sample_rate,
-                    1,
+                    CHANNELS,
                     opts.bit_depth,
                 )?),
             ),
@@ -216,7 +210,7 @@ impl Recorder {
             (false, false) => (
                 base.clone(),
                 None,
-                Some(WavSink::create(&base, opts.sample_rate, 1, opts.bit_depth)?),
+                Some(WavSink::create(&base, opts.sample_rate, CHANNELS, opts.bit_depth)?),
                 None,
             ),
         };
@@ -235,10 +229,10 @@ impl Recorder {
             accent,
             path: primary_path.to_string_lossy().to_string(),
             original_path: original_path.map(|p| p.to_string_lossy().to_string()),
-            format: write_format,
+            format: AudioFormat::Wav,
             sample_rate: opts.sample_rate,
             bit_depth: opts.bit_depth,
-            channels: 1,
+            channels: CHANNELS,
             bytes: 0,
             peaks: Vec::new(),
             favorite: false,
@@ -468,6 +462,45 @@ fn write_loop(
     }
 }
 
+/// Turns a finished take into the format, bit depth and sample rate that are
+/// wanted. If that does not work out the WAV stays, which is why it is only
+/// removed once the new file is there.
+pub fn deliver(meta: &mut RecordingMeta, target: Target) -> Result<()> {
+    if (meta.format, meta.bit_depth, meta.sample_rate) == (target.format, target.bit_depth, target.sample_rate) {
+        return Ok(());
+    }
+    let ext = target.format.extension();
+    let mut made = Vec::new();
+    for path in std::iter::once(&meta.path).chain(&meta.original_path).map(PathBuf::from) {
+        let part = path.with_extension(format!("part.{ext}"));
+        match convert(&path, &part, target, None) {
+            Ok(written) => made.push((path, part, written)),
+            Err(e) => {
+                for (_, part, _) in made {
+                    let _ = std::fs::remove_file(part);
+                }
+                return Err(e);
+            }
+        }
+    }
+    let mut paths = Vec::new();
+    for (path, part, written) in made {
+        let new = path.with_extension(ext);
+        std::fs::rename(&part, &new)?;
+        if new != path {
+            let _ = std::fs::remove_file(&path);
+        }
+        (meta.sample_rate, meta.bit_depth) = (written.sample_rate, written.bit_depth);
+        paths.push(new.to_string_lossy().to_string());
+    }
+    let mut paths = paths.into_iter();
+    meta.path = paths.next().unwrap_or_default();
+    meta.original_path = paths.next();
+    meta.format = target.format;
+    meta.bytes = std::fs::metadata(&meta.path).map(|m| m.len()).unwrap_or(0);
+    Ok(())
+}
+
 /// Load a WAV's peaks lazily for list rendering.
 pub fn peaks_for(path: &std::path::Path) -> Vec<f32> {
     waveform::compute_peaks(path).unwrap_or_default()
@@ -565,6 +598,75 @@ mod tests {
         assert_eq!(wav_count(&dir), 1);
         assert!(meta.original_path.is_none());
         let _ = rec.stop(None).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn every_track_is_stereo_with_the_voice_on_both_sides() {
+        for source in [RecordSource::Processed, RecordSource::Original, RecordSource::Both] {
+            let dir = tmp_dir("stereo");
+            let rec = Recorder::new();
+            start(&rec, &dir, source);
+            let voice: Vec<f32> = (0..480).map(|i| (i as f32 * 0.05).sin() * 0.5).collect();
+            let block = RecBlock { processed: voice.clone(), original: Some(voice.clone()), sample_rate: 48000 };
+            rec.sink().unwrap().send(block).unwrap();
+            let meta = rec.stop(None).unwrap();
+            assert_eq!(meta.channels, 2);
+            for path in std::iter::once(&meta.path).chain(&meta.original_path) {
+                let mut wav = hound::WavReader::open(path).unwrap();
+                assert_eq!(wav.spec().channels, 2, "{path}");
+                assert_eq!(wav.duration(), 480, "as long as what was spoken");
+                let samples: Vec<i16> = wav.samples().map(|s| s.unwrap()).collect();
+                assert!(samples.chunks(2).all(|frame| frame[0] == frame[1]));
+                assert!(samples.iter().any(|&s| s > 10_000));
+            }
+            let _ = std::fs::remove_dir_all(&dir);
+        }
+    }
+
+    #[test]
+    fn a_finished_take_becomes_what_was_chosen() {
+        let formats: &[AudioFormat] =
+            if cfg!(windows) { &[AudioFormat::Wav, AudioFormat::Flac, AudioFormat::Mp3] } else { &[AudioFormat::Wav] };
+        for &format in formats {
+            let dir = tmp_dir("deliver");
+            let rec = Recorder::new();
+            start(&rec, &dir, RecordSource::Both);
+            let voice: Vec<f32> = (0..48_000).map(|i| (i as f32 * 0.05).sin() * 0.5).collect();
+            for part in voice.chunks(4_800) {
+                let block = RecBlock { processed: part.to_vec(), original: Some(part.to_vec()), sample_rate: 48000 };
+                rec.sink().unwrap().send(block).unwrap();
+            }
+            let mut meta = rec.stop(None).unwrap();
+            let target = Target { format, bit_depth: 24, sample_rate: 44_100, quality: 0.8 };
+            deliver(&mut meta, target).unwrap();
+            assert_eq!((meta.format, meta.sample_rate), (format, 44_100));
+            let ext = format.extension();
+            let mut names: Vec<_> =
+                std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+            names.sort();
+            assert_eq!(names, [format!("take-original.{ext}"), format!("take.{ext}")], "and nothing else");
+            assert!(meta.path.ends_with(&format!("take.{ext}")) && meta.bytes > 5_000);
+            assert!(meta.original_path.unwrap().ends_with(&format!("take-original.{ext}")));
+            let _ = std::fs::remove_dir_all(&dir);
+        }
+    }
+
+    #[test]
+    fn a_take_stays_a_wav_if_the_format_cannot_be_written() {
+        let dir = tmp_dir("stays");
+        let rec = Recorder::new();
+        start(&rec, &dir, RecordSource::Processed);
+        rec.sink()
+            .unwrap()
+            .send(RecBlock { processed: vec![0.1; 480], original: None, sample_rate: 48000 })
+            .unwrap();
+        let mut meta = rec.stop(None).unwrap();
+        let target = Target { format: AudioFormat::Ogg, bit_depth: 16, sample_rate: 48_000, quality: 0.8 };
+        assert!(deliver(&mut meta, target).is_err());
+        assert_eq!(meta.format, AudioFormat::Wav);
+        assert!(Path::new(&meta.path).exists());
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

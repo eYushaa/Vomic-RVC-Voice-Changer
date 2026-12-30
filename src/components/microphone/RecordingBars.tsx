@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { addPainter, loudness } from "@/core/audio/frames";
 import { useAppStore } from "@/state/useAppStore";
+import { useSettingsStore } from "@/state/useSettingsStore";
 import { BAR_STEP, BarTrack } from "./barTrack";
 import { MIC_VIEWBOX } from "./geometry";
 
@@ -13,8 +14,10 @@ const TALLEST = 120;
 
 /** While recording, the voice comes out from behind the microphone as a row of bars. */
 export function RecordingBars() {
-    const recording = useAppStore((s) => s.isRecording);
-    return <AnimatePresence>{recording && <Bars key="bars" />}</AnimatePresence>;
+    // If the take is to stay here, so do the bars until it is there.
+    const stays = useSettingsStore((s) => s.settings.recording.afterStop === "microphone");
+    const shown = useAppStore((s) => s.isRecording || (stays && s.savingTake));
+    return <AnimatePresence>{shown && <Bars key="bars" />}</AnimatePresence>;
 }
 
 function Bars() {

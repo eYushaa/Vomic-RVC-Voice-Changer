@@ -1,17 +1,23 @@
-import { useEffect, useMemo } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo } from "react";
+import { setLanguage, useLanguage } from "@/i18n";
+import { Calm } from "@/design/Calm";
 import { AppShell } from "@/components/shell";
 import { EffectsView } from "@/components/effects/EffectsView";
 import { RecordingsView } from "@/components/recordings/RecordingsView";
+import { TakeFlight } from "@/components/recordings/TakeFlight";
 import { VoiceLabView } from "@/components/voicelab/VoiceLabView";
 import { DiscoverView } from "@/components/discover/DiscoverView";
 import { SettingsView } from "@/components/settings/SettingsView";
 import { Tour } from "@/components/tour/Tour";
+import { LayoutChooser } from "@/components/shell/LayoutChooser";
+import { StarNotice } from "@/components/shell/StarNotice";
 import { StartupSplash } from "@/components/shell/StartupSplash";
 import { Toaster } from "@/components/ui";
 import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
 import { useHotkeys } from "@/hooks/useHotkeys";
+import { useTray } from "@/hooks/useTray";
 import { syncEngineStatus, useAudioController } from "@/core/audio/useAudioController";
 import { bridge, isTauri, subscribe } from "@/core/audio/tauri-bridge";
 import { VOMIC_EVENTS } from "@/core/audio/types";
@@ -23,6 +29,11 @@ import { allEffects, getEffect } from "@/core/effects/catalog";
 export default function App() {
     const view = useAppStore((s) => s.view);
     const controller = useAudioController();
+    const language = useLanguage((s) => s.language);
+    const chosenLanguage = useSettingsStore((s) => (s.loaded ? s.settings.appearance.language : "system"));
+
+    useLayoutEffect(() => setLanguage(chosenLanguage), [chosenLanguage]);
+    useTray();
     useRemote(controller);
 
     // Hydrate persisted settings + RVC model library once on mount, then push to engine.
@@ -135,12 +146,18 @@ export default function App() {
     }, [view]);
 
     return (
-        <>
-            <AppShell view={content} viewKey={view} />
-            <Tour />
+        <Calm kind="pages">
+            {/* Another language draws all of it anew, so nothing keeps its old words. */}
+            <Fragment key={language}>
+                <AppShell view={content} viewKey={view} />
+                <Tour />
+                <LayoutChooser />
+                <Toaster />
+                <StarNotice />
+                <TakeFlight />
+                {extras.Overlay && <extras.Overlay />}
+            </Fragment>
             <StartupSplash />
-            <Toaster />
-            {extras.Overlay && <extras.Overlay />}
-        </>
+        </Calm>
     );
 }

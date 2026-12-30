@@ -12,7 +12,7 @@ configuration in [`src-tauri/tauri.conf.json`](../src-tauri/tauri.conf.json) and
 | --- | --- |
 | Product name | `Vomic` |
 | Identifier | `com.vomic.app` |
-| Version | `2.0.1` (from `tauri.conf.json` / `Cargo.toml`) |
+| Version | `2.0.2` (from `tauri.conf.json` / `Cargo.toml`) |
 | Category | `Music` |
 | Bundle target | `nsis` |
 | WebView2 install mode | `embedBootstrapper`, silent |
@@ -135,7 +135,7 @@ enterprise policy. For distribution:
 2. **Sign the installer(s)** after bundling, e.g. with `signtool`:
    ```powershell
    signtool sign /tr http://timestamp.digicert.com /td sha256 /fd sha256 ^
-       "src-tauri\target\release\bundle\nsis\Vomic_2.0.1_x64-setup.exe"
+       "src-tauri\target\release\bundle\nsis\Vomic_2.0.2_x64-setup.exe"
    ```
 3. **Sign the main executable** too (`Vomic.exe`) for consistency.
 4. Tauri 2 can perform signing during the bundle step via its Windows signing

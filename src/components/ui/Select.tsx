@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { t } from "@/i18n";
 import { IconCheck, IconChevron } from "@/components/icons";
 import { spring } from "@/design/motion";
 
@@ -39,7 +40,7 @@ export function Select({
     const baseId = useId();
 
     const selected = options.find((o) => o.value === value) ?? null;
-    const triggerText = selected?.label ?? placeholder ?? "Select";
+    const triggerText = selected?.label ?? placeholder ?? t("common.select");
 
     const close = (focusTrigger: boolean) => {
         setOpen(false);
@@ -111,7 +112,7 @@ export function Select({
                 <button
                     type="button"
                     data-trigger
-                    className="flex w-full items-center justify-between gap-2 rounded-[var(--vm-radius-control)] border px-3 py-2 text-left transition-colors"
+                    className="flex w-full items-center justify-between gap-2 rounded-[var(--vm-radius-control)] border px-3 py-2 text-start transition-colors"
                     style={{
                         background: "var(--vm-surface)",
                         borderColor: "var(--vm-line)",
@@ -153,7 +154,7 @@ export function Select({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -3, scale: 0.99 }}
                             transition={spring.enter}
-                            className="absolute left-0 right-0 z-[var(--vm-z-overlay)] mt-1.5 max-h-[280px] overflow-y-auto rounded-[var(--vm-radius-control)] border p-1.5"
+                            className="absolute start-0 end-0 z-[var(--vm-z-overlay)] mt-1.5 max-h-[280px] overflow-y-auto rounded-[var(--vm-radius-control)] border p-1.5"
                             style={{
                                 background: "var(--vm-surface-raised)",
                                 borderColor: "var(--vm-line)",
@@ -194,7 +195,7 @@ export function Select({
                                     className="px-2.5 py-3 text-ink-3"
                                     style={{ fontSize: "var(--vm-fs-desc)" }}
                                 >
-                                    No options.
+                                    {t("common.options.none")}
                                 </div>
                             )}
                         </motion.div>

@@ -1,0 +1,256 @@
+/* What moves without React. Nothing of it with "Reduced motion": every rule
+   that starts an animation stands behind :root:not([data-still~="controls"]). */
+
+:root {
+    --vm-swing: cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+/* ---- Buttons give way and spring back ---- */
+.vomic-iconbtn svg,
+.vomic-play svg,
+.vomic-railbtn svg {
+    transition: transform 260ms var(--vm-swing);
+}
+
+:root:not([data-still~="controls"]) :is(.vomic-iconbtn, .vomic-railbtn):not(:disabled):hover svg {
+    transform: scale(1.18);
+}
+
+:root:not([data-still~="controls"]) .vomic-iconbtn[aria-label="Settings"]:hover svg {
+    transform: rotate(120deg) scale(1.12);
+    transition-duration: 520ms;
+}
+
+:root:not([data-still~="controls"]) :is(.vomic-iconbtn[aria-label^="Delete"], .vomic-iconbtn[aria-label="Toggle theme"]):hover svg {
+    transform: rotate(-14deg) scale(1.18);
+}
+
+:root:not([data-still~="controls"]) :is(.vomic-iconbtn, .vomic-railbtn):not(:disabled):active svg {
+    transform: scale(0.72);
+    transition-duration: 80ms;
+}
+
+.vomic-press,
+.vomic-play {
+    transition: transform 260ms var(--vm-swing), color var(--vm-dur-quick);
+}
+
+:root:not([data-still~="controls"]) .vomic-play:hover {
+    transform: scale(1.1);
+}
+
+:root:not([data-still~="controls"]) :is(.vomic-press, .vomic-play):active {
+    transform: scale(0.86);
+    transition-duration: 80ms;
+}
+
+/* ---- Switches ---- */
+.vomic-toggle > span {
+    transition: transform 380ms var(--vm-swing), width 160ms, margin 160ms;
+}
+
+:root:not([data-still~="controls"]) .vomic-toggle:active > span {
+    width: 21px !important;
+}
+
+:root:not([data-still~="controls"]) .vomic-toggle[aria-checked="true"]:active > span {
+    margin-inline-start: -5px;
+}
+
+.vomic-slide {
+    transition: transform 420ms cubic-bezier(0.34, 1.4, 0.5, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-still~="controls"] :is(.vomic-slide, .vomic-press, .vomic-play, .vomic-toggle > span, .vomic-iconbtn svg, .vomic-railbtn svg) {
+    transition: none;
+}
+
+/* ---- Once, when something appears ---- */
+:root:not([data-still~="pages"]) .vomic-jump {
+    animation: vomic-jump 620ms var(--vm-ease-out);
+}
+
+:root:not([data-still~="controls"]) .group:hover .vomic-wiggle {
+    animation: vomic-wiggle 460ms ease-in-out;
+}
+
+:root:not([data-still~="controls"]) .vomic-pop {
+    animation: vomic-pop 480ms var(--vm-swing);
+}
+
+:root:not([data-still~="controls"]) .vomic-spin-in {
+    animation: vomic-spin-in 560ms var(--vm-swing);
+}
+
+:root:not([data-still~="recording"]) .vomic-hit {
+    animation: vomic-hit 700ms var(--vm-ease-out);
+}
+
+.vomic-ripple,
+.vomic-shock,
+.vomic-sweep {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.vomic-ripple {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--vm-ink);
+    border-radius: 999px;
+}
+
+:root:not([data-still~="pages"]) .vomic-ripple {
+    animation: vomic-ring 560ms var(--vm-ease-out);
+}
+
+.vomic-shock {
+    inset: 0;
+    border: 2.5px solid var(--vm-rec);
+    border-radius: 999px;
+}
+
+:root:not([data-still~="recording"]) .vomic-shock {
+    animation: vomic-shock 720ms var(--vm-ease-out);
+}
+
+.vomic-sweep {
+    inset: 0 auto 0 0;
+    width: 38%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.42), transparent);
+}
+
+:root:not([data-still~="controls"]) .vomic-sweep {
+    animation: vomic-sweep 780ms 90ms var(--vm-ease-in-out);
+}
+
+:is(.vomic-ring-out, .vomic-ring-in) {
+    opacity: 0;
+    transform-origin: 200px 204px;
+}
+
+.vomic-ring-out {
+    animation: vomic-ring-out 1100ms var(--vm-ease-out);
+}
+
+.vomic-ring-in {
+    animation: vomic-ring-in 620ms cubic-bezier(0.55, 0, 0.9, 0.5);
+}
+
+/* Lists: the rows come in one after the other, a new take is squeezed by its landing. */
+:root:not([data-still~="lists"]) .vomic-row-in {
+    animation: vomic-row-in 460ms var(--vm-ease-out) backwards;
+}
+
+:root:not([data-still~="lists"]) .vomic-unfold {
+    animation: vomic-unfold 620ms cubic-bezier(0.34, 1.6, 0.5, 1) backwards;
+}
+
+:root:not([data-still~="recording"]) .vomic-land {
+    animation: vomic-land 560ms ease-out;
+}
+
+:root:not([data-still~="pages"]) .vomic-panel-in {
+    animation: vomic-panel-in 420ms cubic-bezier(0.3, 1.32, 0.5, 1);
+}
+
+/* ---- For as long as it is there ---- */
+:root:not([data-still~="recording"]) .vomic-orbit {
+    animation: vomic-orbit 1300ms linear infinite;
+}
+
+:root:not([data-still~="recording"]) .vomic-beat {
+    animation: vomic-beat 1000ms ease-in-out infinite;
+}
+
+:root:not([data-still~="recording"]) .vomic-idle-bars {
+    animation: vomic-idle-bars 1500ms ease-in-out infinite;
+}
+
+@keyframes vomic-row-in {
+    from { opacity: 0; transform: translateX(calc(var(--vm-way) * -44px)); }
+}
+
+@keyframes vomic-unfold {
+    from { transform: scaleY(0); }
+}
+
+@keyframes vomic-land {
+    0% { transform: translateY(10px) scale(0.86); }
+    40% { transform: translateY(-4px) scale(1.045); }
+    72% { transform: translateY(1px) scale(0.985); }
+}
+
+@keyframes vomic-panel-in {
+    from { opacity: 0; transform: translateY(var(--from, 0)); }
+    45% { opacity: 1; }
+}
+
+@keyframes vomic-jump {
+    0% { transform: translateY(0) scale(1.15, 0.75); }
+    30% { transform: translateY(-9px) scale(0.9, 1.15); }
+    55% { transform: translateY(0) scale(1.18, 0.82); }
+    75% { transform: translateY(-3px) scale(0.97, 1.05); }
+    100% { transform: none; }
+}
+
+@keyframes vomic-wiggle {
+    25% { transform: rotate(-14deg) scale(1.12); }
+    60% { transform: rotate(11deg) scale(1.12); }
+}
+
+@keyframes vomic-pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes vomic-spin-in {
+    from { transform: rotate(-180deg) scale(0); }
+    to { transform: none; }
+}
+
+@keyframes vomic-hit {
+    0% { transform: scale(1.35, 0.7); }
+    35% { transform: scale(0.88, 1.2); }
+    65% { transform: scale(1.08, 0.94); }
+    100% { transform: none; }
+}
+
+@keyframes vomic-ring {
+    from { opacity: 0.6; transform: scale(0.3); }
+    to { opacity: 0; transform: scale(1.25); }
+}
+
+@keyframes vomic-shock {
+    from { opacity: 0.8; transform: scale(0.7); }
+    to { opacity: 0; transform: scale(2.3); }
+}
+
+@keyframes vomic-sweep {
+    0% { opacity: 1; transform: translateX(-110%); }
+    100% { opacity: 1; transform: translateX(290%); }
+}
+
+@keyframes vomic-ring-out {
+    from { opacity: 0.55; transform: scale(0.15); }
+    to { opacity: 0; transform: scale(1.15); }
+}
+
+@keyframes vomic-ring-in {
+    from { opacity: 0; transform: scale(1.05); }
+    70% { opacity: 0.5; }
+    to { opacity: 0; transform: scale(0.12); }
+}
+
+@keyframes vomic-orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes vomic-beat {
+    50% { transform: scale(0.66); }
+}
+
+@keyframes vomic-idle-bars {
+    50% { transform: scaleY(0.55); }
+}

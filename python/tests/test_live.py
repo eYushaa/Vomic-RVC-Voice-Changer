@@ -83,6 +83,30 @@ def test_pitch_history_follows_the_audio(hop):
     assert torch.allclose(got, torch.arange(end - frames, end).float(), atol=0.1)
 
 
+@pytest.mark.parametrize("join", [0.7, 1.1, 2.0])
+def test_oscillator_goes_on_at_the_join_when_the_pitch_is_corrected(join):
+    """The next chunk knows better what the pitch just was. The renders may
+    differ there, but not at the place where one goes over into the other."""
+    rng, tail, frames = np.random.default_rng(5), 12, 210
+    state = types.SimpleNamespace(phase=torch.zeros(1, dtype=torch.float64))
+    models = types.SimpleNamespace(device="cpu", is_half=False, use_f0=True, phone_dim=768)
+
+    def phase_at(start, f0, age):  # of the oscillator as the vocoder runs it
+        turns = np.repeat(f0[frames - tail : frames].numpy().astype(float) / 48000, 480)
+        return float(start) + turns[: round((tail - age) * 480)].sum()
+
+    before = None
+    for hop in (1, 2, 1, 4, 2):
+        net = LiveNet(models, None, state, frames=frames, tail=tail, hop=hop,
+                      f0_frames=32, median=3, join=join)
+        f0 = torch.from_numpy(rng.uniform(150, 300, frames + 8).astype(np.float32))
+        start = net._roll_phase(f0)
+        if before is not None:
+            apart = phase_at(start, f0, join + hop) - before
+            assert abs(apart - round(apart)) < 1e-3
+        before = phase_at(start, f0, join)
+
+
 def test_rough_index_search_keeps_the_nearest_features():
     """The search compares 128 of 768 dimensions first; nothing may get lost."""
     rng = np.random.default_rng(3)

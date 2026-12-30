@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { t } from "@/i18n";
 import { IconCheck, IconChevron } from "@/components/icons";
 import { spring } from "@/design/motion";
 import type { AudioDevice } from "@/core/audio/types";
@@ -40,7 +41,7 @@ export function DeviceMenu({
     value,
     onSelect,
     allowDefault = true,
-    defaultLabel = "System default",
+    defaultLabel = t("common.default.system"),
     placeholder,
     switching = false,
     disabled = false,
@@ -142,7 +143,7 @@ export function DeviceMenu({
             <button
                 type="button"
                 data-trigger
-                className="vomic-device-trigger flex max-w-[min(220px,100%)] min-w-0 items-center gap-1.5"
+                className="vomic-device-trigger flex max-w-[calc(100%+7px)] min-w-0 items-center gap-1.5"
                 aria-haspopup="listbox"
                 aria-expanded={open}
                 aria-controls={`${baseId}-list`}
@@ -151,7 +152,7 @@ export function DeviceMenu({
                 onClick={() => setOpen((v) => !v)}
                 onKeyDown={onTriggerKeyDown}
             >
-                <span className="min-w-0 truncate">{triggerText}</span>
+                <span dir="auto" className="min-w-0 max-w-[180px] truncate">{triggerText}</span>
                 {switching && <span className="vomic-device-pending" aria-hidden="true" />}
                 <motion.span
                     className="flex shrink-0"
@@ -176,7 +177,7 @@ export function DeviceMenu({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: side === "up" ? 3 : -3, scale: 0.99 }}
                         transition={spring.enter}
-                        className={`absolute z-[var(--vm-z-overlay)] max-h-[min(320px,60vh)] w-[272px] overflow-y-auto rounded-[var(--vm-radius-control)] border p-1.5 ${align === "end" ? "right-0" : "left-0"
+                        className={`absolute z-[var(--vm-z-overlay)] max-h-[min(320px,60vh)] w-[272px] overflow-y-auto rounded-[var(--vm-radius-control)] border p-1.5 ${align === "end" ? "end-0" : "start-0"
                             }`}
                         style={{
                             background: "var(--vm-surface-raised)",
@@ -232,7 +233,7 @@ export function DeviceMenu({
                                                         : (placeholder ?? defaultLabel)}
                                             </span>
                                             {showDefaultTag && (
-                                                <span className="vomic-device-tag">Default</span>
+                                                <span className="vomic-device-tag">{t("common.default")}</span>
                                             )}
                                         </span>
                                         {technical && <span className="vomic-tech block">{technical}</span>}
@@ -243,7 +244,7 @@ export function DeviceMenu({
 
                         {devices.length === 0 && (
                             <div className="px-2.5 py-3 text-ink-3" style={{ fontSize: "var(--vm-fs-desc)" }}>
-                                No devices found.
+                                {t("common.devices.none")}
                             </div>
                         )}
                     </motion.div>

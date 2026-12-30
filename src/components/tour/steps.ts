@@ -1,7 +1,8 @@
 import type { ComponentType } from "react";
+import { t } from "@/i18n";
 import { addPainter, loudness } from "@/core/audio/frames";
 import { bridge, isTauri } from "@/core/audio/tauri-bridge";
-import { useAppStore } from "@/state/useAppStore";
+import { useAppStore, type SidePanel } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import {
     AiScene, EffectScene, FinishScene, MicScene, MonitorScene, NoiseScene, OutputScene, RecordScene, WelcomeScene,
@@ -13,6 +14,8 @@ export interface TourStep {
     Scene: ComponentType;
     /** `data-tour` of the control the step is about. */
     target?: string;
+    /** What the "Sidebar" layout has open for this step; null for nothing. */
+    panel?: SidePanel | null;
     /** What to do, and what it says once that is done. */
     task?: [todo: string, done: string];
     /** Calls `done` as soon as the task is done. Returns how to stop watching. */
@@ -32,16 +35,16 @@ export const isCable = (name: string) => /cable.*input/i.test(name);
 
 export const STEPS: TourStep[] = [
     {
-        title: "Welcome to Vomic",
-        text: "Your voice in, any voice out. Try it yourself, it takes a minute.",
+        get title() { return t("tour.welcome"); },
+        get text() { return t("tour.welcome.text"); },
         Scene: WelcomeScene,
     },
     {
-        title: "Your microphone",
-        text: "Choose the one you speak into.",
+        get title() { return t("tour.microphone"); },
+        get text() { return t("tour.microphone.text"); },
         Scene: MicScene,
         target: "microphone",
-        task: ["Say something", "Heard you"],
+        get task(): [string, string] { return [t("tour.microphone.task"), t("tour.microphone.done")]; },
         watch: (done) => {
             let spoken = 0;
             return addPainter((snap, dt) => {
@@ -52,46 +55,49 @@ export const STEPS: TourStep[] = [
         },
     },
     {
-        title: "Effects",
-        text: "Scroll through and click one. It works right away.",
+        get title() { return t("tour.effects"); },
+        get text() { return t("tour.effects.text"); },
         Scene: EffectScene,
         target: "effects",
-        task: ["Choose an effect", "Your voice has changed"],
+        panel: "effects",
+        get task(): [string, string] { return [t("tour.effects.task"), t("tour.effects.done")]; },
         watch: (done) => {
             const before = useAppStore.getState().activeEffectId;
             return when(useAppStore, (s) => s.activeEffectId !== before)(done);
         },
     },
     {
-        title: "Hear yourself",
-        text: "Put headphones on, then switch on monitoring.",
+        get title() { return t("tour.monitoring"); },
+        get text() { return t("tour.monitoring.text"); },
         Scene: MonitorScene,
         target: "monitoring",
-        task: ["Click the headphones", "This is how you sound"],
+        get task(): [string, string] { return [t("tour.monitoring.task"), t("tour.monitoring.done")]; },
         watch: when(useAppStore, (s) => s.monitoring),
     },
     {
-        title: "Noise filter",
-        text: "Removes fans, keys and room noise.",
+        get title() { return t("tour.noise"); },
+        get text() { return t("tour.noise.text"); },
         Scene: NoiseScene,
         target: "noise",
-        task: ["Switch it on", "Only your voice is left"],
+        panel: "noise",
+        get task(): [string, string] { return [t("tour.noise.task"), t("tour.noise.done")]; },
         watch: when(useSettingsStore, (s) => s.settings.audio.noiseFilter),
     },
     {
-        title: "AI Voice",
-        text: "Speak as someone else, live. Works with any RVC voice (.pth).",
+        get title() { return t("tour.ai"); },
+        get text() { return t("tour.ai.text"); },
         Scene: AiScene,
         target: "ai-voice",
-        task: ["Open the card", "Add a voice here"],
+        panel: null, // opening it is the task
+        get task(): [string, string] { return [t("tour.ai.task"), t("tour.ai.done")]; },
         watch: when(useAppStore, (s) => s.aiVoiceOpen),
     },
     {
-        title: "Discord and games",
-        text: "Send your voice to CABLE Input. In the other app, choose CABLE Output as microphone.",
+        get title() { return t("tour.output"); },
+        get text() { return t("tour.output.text"); },
         Scene: OutputScene,
         target: "output",
-        task: ["Choose CABLE Input", "Others hear your new voice"],
+        get task(): [string, string] { return [t("tour.output.task"), t("tour.output.done")]; },
         watch: (done) => {
             let stop: (() => void) | null = () => undefined;
             const devices = isTauri() ? bridge.listDevices() : Promise.resolve({ outputs: [] });
@@ -108,11 +114,11 @@ export const STEPS: TourStep[] = [
         },
     },
     {
-        title: "Record",
-        text: "Click to start, click again to stop.",
+        get title() { return t("tour.record"); },
+        get text() { return t("tour.record.text"); },
         Scene: RecordScene,
         target: "record",
-        task: ["Record a short take", "Saved under Recordings"],
+        get task(): [string, string] { return [t("tour.record.task"), t("tour.record.done")]; },
         watch: (done) => {
             let recording = useAppStore.getState().isRecording;
             return useAppStore.subscribe((s) => {
@@ -122,8 +128,8 @@ export const STEPS: TourStep[] = [
         },
     },
     {
-        title: "You're all set",
-        text: "You can take this tour again from Settings, under Appearance.",
+        get title() { return t("tour.finish"); },
+        get text() { return t("tour.finish.text"); },
         Scene: FinishScene,
     },
 ];

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "@/i18n";
 import { eventToAccelerator } from "@/hooks/useHotkeys";
 
 export interface ShortcutRecorderProps {
@@ -33,7 +34,7 @@ export function ShortcutRecorder({ value, onCapture, onClear, label }: ShortcutR
     return (
         <button
             type="button"
-            aria-label={`Record shortcut for ${label}`}
+            aria-label={t("settings.shortcuts.record", { name: label })}
             className="min-w-[130px] rounded-[var(--vm-radius-control)] border px-3 py-1.5 text-center no-drag"
             style={{
                 borderColor: recording ? "var(--vm-accent)" : "var(--vm-line)",
@@ -46,7 +47,7 @@ export function ShortcutRecorder({ value, onCapture, onClear, label }: ShortcutR
             onKeyDown={recording ? onKeyDown : undefined}
             onBlur={() => setRecording(false)}
         >
-            {recording ? "Press keys…" : value || "Unset"}
+            {recording ? t("settings.shortcuts.press") : value || t("settings.shortcuts.unset")}
         </button>
     );
 }

@@ -82,7 +82,32 @@ export type EffectCategory =
     | "ai"
     | "custom";
 
+/** Made to tell AI voices apart; see `voiceIcons.ts`. */
+export type VoiceIconName =
+    | "woman"
+    | "man"
+    | "girl"
+    | "boy"
+    | "beard"
+    | "grandma"
+    | "grandpa"
+    | "headset"
+    | "robot"
+    | "angel"
+    | "devil"
+    | "skull"
+    | "cat"
+    | "crown"
+    | "mic"
+    | "note"
+    | "heart"
+    | "star"
+    | "flame"
+    | "bolt"
+    | "moon";
+
 export type EffectIconName =
+    | "none"
     | "wave"
     | "depth"
     | "balloon"
@@ -103,14 +128,15 @@ export type EffectIconName =
     | "cathedral"
     | "cyber"
     | "dive"
-    | "orbit";
+    | "orbit"
+    | VoiceIconName;
 
 export interface EffectDefinition {
     id: string;
     name: string;
     /** One-line description shown under the microphone. */
     description: string;
-    /** Longer blurb for the Discover / Voice Lab surface. */
+    /** More words the search finds it by. Not shown. */
     blurb?: string;
     category: EffectCategory;
     /** Signature accent colour, `#rrggbb`. */

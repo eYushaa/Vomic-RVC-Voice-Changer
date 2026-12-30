@@ -19,10 +19,10 @@ describe("effect catalog", () => {
         expect(new Set(ids).size).toBe(ids.length);
     });
 
-    it("has unique, 1-based indices", () => {
+    it("has unique indices", () => {
         const indices = allEffects.map((e) => e.index);
         expect(new Set(indices).size).toBe(indices.length);
-        expect(Math.min(...indices)).toBeGreaterThanOrEqual(1);
+        expect(Math.min(...indices)).toBeGreaterThanOrEqual(0);
     });
 
     it("keeps every width inside the 0.5-0.9 range", () => {
@@ -44,9 +44,9 @@ describe("effect catalog", () => {
         expect(allEffects.some((e) => e.category === "ai")).toBe(false);
     });
 
-    it("has a non-empty chain with valid modules for every effect", () => {
+    it("has a chain with valid modules for every effect, and an empty one only without an effect", () => {
         for (const e of allEffects) {
-            expect(e.chain.length).toBeGreaterThan(0);
+            expect(e.chain.length > 0).toBe(e.id !== "none");
             for (const m of e.chain) {
                 expect(m.id.length).toBeGreaterThan(0);
                 expect(m.label.length).toBeGreaterThan(0);

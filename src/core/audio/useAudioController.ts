@@ -16,17 +16,21 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import { t } from "@/i18n";
+import { describeError } from "@/lib/errors";
 import { useAppStore } from "@/state/useAppStore";
 import { useSettingsStore } from "@/state/useSettingsStore";
 import { useLibraryStore } from "@/state/useLibraryStore";
 import { getAudioEngine } from "./useAnalysis";
 import { bridge, isTauri, subscribe } from "./tauri-bridge";
-import { togglePlayback } from "./playback";
+import { stopPlayback, togglePlayback } from "./playback";
+import { welcomeTake } from "./takes";
 import {
     VOMIC_EVENTS,
     type BackendVirtualMicStatus,
     type DeviceList,
     type RecordingEvent,
+    type RecordingMeta,
 } from "./types";
 import type { VirtualMicStatus } from "@/state/useAppStore";
 import type { WebAudioEngine } from "./engine";
@@ -130,6 +134,8 @@ export function __resetRecordingSubscription(): void {
 let startInFlight: Promise<void> | null = null;
 /** Guards against a double-click issuing two `start_recording` calls. */
 let recordBusy = false;
+/** What the take being recorded is to be written as. */
+let takeFormat: RecordingMeta["format"] | null = null;
 /** Deduplicates effect-swap IPC calls across the multiple mounted hooks. */
 let lastPushedEffectId: string | null = null;
 
@@ -149,17 +155,9 @@ function pushActiveEffectToBridge(force = false): void {
     void bridge.setEffect(effect.id, chain, intensity).catch(() => undefined);
 }
 
-/** Tauri rejects with plain strings/objects, not Error — surface the real reason. */
 function describeStartError(err: unknown): string {
-    const detail =
-        err instanceof Error
-            ? err.message
-            : typeof err === "string"
-              ? err
-              : err && typeof err === "object" && "message" in err
-                ? String((err as { message: unknown }).message)
-                : "";
-    return detail ? `Could not start the microphone: ${detail}` : "Could not start the microphone.";
+    const detail = describeError(err);
+    return detail ? t("mic.start.failed.why", { detail }) : t("mic.start.failed");
 }
 
 export function useAudioController(): AudioController {
@@ -275,7 +273,7 @@ export function useAudioController(): AudioController {
             } catch (err) {
                 pushToast({
                     kind: "error",
-                    message: err instanceof Error ? err.message : "Could not switch device.",
+                    message: describeError(err) || t("mic.switch.failed"),
                 });
             } finally {
                 useAppStore.getState().setDeviceSwitching(false);
@@ -296,7 +294,7 @@ export function useAudioController(): AudioController {
             if (vm === "disabled" && !useAppStore.getState().monitoring) {
                 pushToast({
                     kind: "info",
-                    message: "Monitoring is off. Press the headphones button to hear your voice on this device.",
+                    message: t("monitoring.off"),
                 });
             }
         },
@@ -315,9 +313,9 @@ export function useAudioController(): AudioController {
         if (isTauri()) {
             void bridge
                 .setMonitoring(next, app.monitoringVolume)
-                .catch(() => pushToast({ kind: "error", message: "Monitoring is handled by the audio backend." }));
+                .catch(() => pushToast({ kind: "error", message: t("monitoring.backend") }));
         } else {
-            pushToast({ kind: "info", message: "Monitoring requires the native audio backend." });
+            pushToast({ kind: "info", message: t("monitoring.native") });
         }
     }, [pushToast]);
 
@@ -336,7 +334,7 @@ export function useAudioController(): AudioController {
         const settings = useSettingsStore.getState().settings;
 
         if (!isTauri()) {
-            pushToast({ kind: "info", message: "Recording uses the native audio backend." });
+            pushToast({ kind: "info", message: t("record.native") });
             return;
         }
         // A rapid double-click must not spawn a second take.
@@ -347,13 +345,15 @@ export function useAudioController(): AudioController {
             if (app.isRecording) {
                 // Flip UI state optimistically so Stop responds in <5 ms while peaks finalize.
                 app.setRecording(false);
+                app.setSavingTake(true);
                 try {
                     const meta = await bridge.stopRecording();
-                    if (meta) useLibraryStore.getState().addRecording(meta);
-                    pushToast({ kind: "success", message: "Recording saved." });
+                    if (meta) welcomeTake(meta, takeFormat ?? meta.format);
                 } catch (err) {
                     app.setRecording(true);
                     throw err;
+                } finally {
+                    app.setSavingTake(false);
                 }
                 return;
             }
@@ -374,17 +374,13 @@ export function useAudioController(): AudioController {
                 filenameTemplate: settings.recording.filenameTemplate,
                 directory: settings.recording.directory,
             });
+            takeFormat = settings.recording.format;
+            stopPlayback();
+            app.setStageTake(null);
             app.setRecording(true);
         } catch (err) {
             // Surface the real backend message instead of a generic failure.
-            const message =
-                err instanceof Error
-                    ? err.message
-                    : typeof err === "string"
-                        ? err
-                        : app.isRecording
-                            ? "Could not stop recording."
-                            : "Could not start recording.";
+            const message = describeError(err) || t(app.isRecording ? "record.stop.failed" : "record.start.failed");
             pushToast({ kind: "error", message });
             // Keep UI state truthful if the native call failed outright.
             if (!app.isRecording) app.setRecording(false);
@@ -404,7 +400,7 @@ export function useAudioController(): AudioController {
         void (next ? bridge.pauseRecording() : bridge.resumeRecording()).catch((err) => {
             useAppStore.getState().pushToast({
                 kind: "error",
-                message: err instanceof Error ? err.message : "Could not change pause state.",
+                message: describeError(err) || t("record.pause.failed"),
             });
         });
     }, []);
@@ -412,10 +408,16 @@ export function useAudioController(): AudioController {
     const playLastRecording = useCallback(() => {
         const recordings = useLibraryStore.getState().recordings;
         const last = recordings[0];
-        if (!last) {
-            pushToast({ kind: "info", message: "No recordings yet." });
+        if (useLibraryStore.getState().playingId) {
+            stopPlayback();
             return;
         }
+        if (!last) {
+            pushToast({ kind: "info", message: t("record.none") });
+            return;
+        }
+        const app = useAppStore.getState();
+        if (app.view === "effects" && useSettingsStore.getState().settings.recording.afterStop === "microphone") app.setStageTake(last.id);
         void togglePlayback(last);
     }, [pushToast]);
 

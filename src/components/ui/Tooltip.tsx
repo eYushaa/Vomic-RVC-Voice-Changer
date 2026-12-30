@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, useId, useState, type ReactNode } from "react";
+import { cloneElement, isValidElement, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export interface TooltipProps {
     label: string;
@@ -6,6 +6,8 @@ export interface TooltipProps {
     side?: "top" | "bottom";
     align?: "center" | "start" | "end";
 }
+
+const MARGIN = 8;
 
 const ALIGN_CLASS: Record<NonNullable<TooltipProps["align"]>, string> = {
     center: "left-1/2 -translate-x-1/2",
@@ -24,6 +26,17 @@ const ALIGN_CLASS: Record<NonNullable<TooltipProps["align"]>, string> = {
 export function Tooltip({ label, children, side = "top", align = "center" }: TooltipProps) {
     const [open, setOpen] = useState(false);
     const id = useId();
+    const tip = useRef<HTMLSpanElement>(null);
+
+    // Never past the edge of the window.
+    useLayoutEffect(() => {
+        const el = tip.current;
+        if (!open || !el) return;
+        el.style.marginLeft = "";
+        const { left, right } = el.getBoundingClientRect();
+        const over = Math.max(0, MARGIN - left) - Math.max(0, right - (window.innerWidth - MARGIN));
+        if (over !== 0) el.style.marginLeft = `${over}px`;
+    }, [open, label]);
 
     // Describe the *focusable* child, not the generic wrapper, so screen
     // readers associate the hint with the actual button.
@@ -44,6 +57,7 @@ export function Tooltip({ label, children, side = "top", align = "center" }: Too
         >
             {described}
             <span
+                ref={tip}
                 id={id}
                 // A closed tooltip must not exist in the accessibility tree.
                 role={open ? "tooltip" : undefined}
